@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>第一阶段 F 究竟要大于 10、16 还是 100 | Xiaoshi Zhou</title>
+    <meta name="description" content="读实证论文时，常会看到这样一句：「第一阶段 F 大于 10，所以不是弱工具。」也有人说要大于 16，还有人说要大于 100。">
+    <link rel="canonical" href="https://900112.xyz/metrics/first-stage-f/">
+    <link rel="alternate" hreflang="zh-CN" href="https://900112.xyz/metrics/first-stage-f/">
+    <link rel="alternate" hreflang="en" href="https://900112.xyz/metrics/first-stage-f/en/">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <link rel="stylesheet" href="../../assets/vendor/katex/katex.min.css">
+    <script>document.documentElement.classList.add("math-wait");</script>
+    <noscript><style>html.math-wait .essay-body { opacity: 1; }</style></noscript>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../">Xiaoshi Zhou</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../about/">About</a>
+        <a href="../../research/">Research</a>
+        <a href="../../publications/">Publications</a>
+        <a href="../../teaching/">Teaching</a>
+        <a aria-current="page" href="../">Metrics</a>
+        <a href="../../resources/">Resources</a>
+        <a href="../../learning/">AI Learning</a>
+        <a href="../../cv/">CV</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="essay">
+        <header class="essay-header">
+          <div class="series-kicker">
+            <p class="eyebrow"><a href="../">Metrics</a></p>
+            <p class="lang-switch">
+              <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a>
+              <span aria-hidden="true">/</span>
+              <a href="en/" hreflang="en" lang="en">English</a>
+            </p>
+          </div>
+          <h1>第一阶段 F 究竟要大于 10、16 还是 100</h1>
+          <p class="essay-meta"><time class="date" datetime="2026-12-02">2026-12-02</time></p>
+        </header>
+        <div class="essay-body">
+          <p>读实证论文时，常会看到这样一句：「第一阶段 F 大于 10，所以不是弱工具。」也有人说要大于 16，还有人说要大于 100。这不是三个不同的 F，而是对同一个问题的三种回答：如果你仍然用常用的 1.96 去做 5% 检验，第一阶段 F 要多大，这个检验才比较靠得住。</p>
+          <p>先把工具变量在算什么写清楚。你想知道 X 对 Y 的影响，记为 β。比如多读一年书，将来收入会不会更高。这里 Y 是收入，X 是读书年数。可是能多读书的人，往往还带着别的差别，比如能力或家庭条件。这些差别进了误差项 u，就会和 X 一起变动。这时称 X 是内生的。直接把 Y 对 X 做回归，也就是普通最小二乘（OLS），会把这些别的差别误记到 β 上。</p>
+          <p>办法是找一个工具变量 Z。它要满足两个条件。一是相关性：Z 确实推动 X。二是外生性：Z 不进入误差项 u，只通过 X 影响 Y。入学名额如果用抽签，抽签就可以充当 Z。它会推动一些人多读一点书，但并不直接发工资。把关系写成</p>
+          <div class="essay-eq">$$Y=\beta X+u$$</div>
+          <p>因为外生性，Z 与 u 的协方差为 0。协方差衡量两个变量是否一起变动。于是</p>
+          <div class="essay-eq">$$\mathrm{Cov}(Y,Z)=\beta\,\mathrm{Cov}(X,Z)$$</div>
+          <p>也就是</p>
+          <div class="essay-eq">$$\beta=\frac{\mathrm{Cov}(Y,Z)}{\mathrm{Cov}(X,Z)}$$</div>
+          <p>写成回归更直观。第一阶段是 \(X=\pi Z+v\)，看 Z 对 X 的效应 π。约简式是 \(Y=\gamma Z+e\)，直接看 Z 对 Y 的效应 γ。两者之间有 \(\gamma=\beta\pi\)，所以 \(\beta=\gamma/\pi\)。样本里，工具变量估计就是把这两段效应相除：</p>
+          <div class="essay-eq">$$\hat\beta=\hat\gamma/\hat\pi$$</div>
+          <p>若抽签让人平均多读 0.2 年、平均多赚 800 元，一年大约就是 800 除以 0.2，等于 4000 元。</p>
+          <p>F 打分的是这个除法的分母。第一阶段 F 检验的是 π 是否为 0，也就是 Z 有没有推动 X。只有一个工具时，F 等于第一阶段 t 值的平方。t 衡量的是：估计出来的 π，相对于它的不确定程度有多大。关系刚能看出来时，F 往往只有三四。到 10，算比较清楚。到 100，已经非常清楚。</p>
+          <p>F 在总体里对应一个量，叫浓度参数，记作 \(\mu^2\)。它衡量的是：工具在 X 里造成的外生变动，相对于第一阶段噪音有多大。一个工具时，样本 F 的期望大约是 \(1+\mu^2\)，所以 F 是浓度参数的样本版。\(\mu^2\) 大，\(\hat\pi\) 估得准，除法稳定。\(\mu^2\) 小，分母又靠近 0 又晃，\(\hat\gamma/\hat\pi\) 仍然是两个估计量之比，但这个比值的抽样分布不再近似正态。</p>
+          <p>麻烦主要不在点估计本身。恰好一个工具对一个内生变量时，\(\hat\beta\) 大致还是中位无偏的：估计出来的那个数字，中位上大致还对着真值，往往可以看。靠不住的是按正态分布去说把握。常用的规则是：把 \(\hat\beta\) 除以它的标准误（标准误表示这个估计有多不确定），得到 t。若 |t| 大于 1.96，就称「在 5% 水平上显著」。这句话的意思是，假如其实没有效果，这样下结论大约每 20 次只会说错 1 次。</p>
+          <p>可是这个 1.96 并不总是对应 5%。实际拒绝率由两个量决定。一个是浓度参数，样本里就是 F。另一个是内生性有多强，也就是 u 与第一阶段残差 v 的相关系数 ρ。\(\mu^2\) 很大时，实际拒绝率会靠近 5%，1.96 可以用。\(\mu^2\) 小且 |ρ| 大时，实际拒绝率会明显高于 5%。你以为大约 20 次才说错 1 次，实际可能 10 次里就说错 1 次。ρ 事先不知道，所以下面这些标准都按最不利的情况来定，也就是 |ρ| 接近 1。</p>
+          <p>于是会问：F 要到多大，才能继续用 1.96？这不是三个不同的问题，只是对同一条关系取了不同的松紧。后来出现 10、16、100，是因为大家对「实际拒绝率最高能到多少」收得越来越紧。</p>
+          <p>1997 年，Staiger 和 Stock 给了一条好记的经验线：样本 F 过 10，就暂且还用 1.96。这时最不利的实际拒绝率大约在 13% 到 15%。他们觉得可以接受。论文里写「F 大于 10，所以不是弱工具」，用的就是这一档。</p>
+          <p>2005 年，Stock 和 Yogo 把这条关系算得更清楚，并且考虑到样本 F 只是 \(\mu^2\) 的含噪观测。要有 95% 的把握说总体浓度已经够大，样本 F 必须明显高于那个总体值。在一个工具、一个内生变量、误差波动大致均匀（同方差）时，常用的两档是：F 过 8.96，才能有把握说最不利拒绝率不超过 15%，和「大于 10」几乎同一档；F 过 16.38，才能有把握说不超过 10%。所以 16.38 不是新的 F 定义，只是把可接受的实际拒绝率从大约 15% 收到 10%，并把「样本 F 会晃」算进了门槛。</p>
+          <p>2022 年，Lee、McCrary、Moreira 和 Porter 把可接受的实际拒绝率收到 5%。若还坚持用 1.96，观测到的 F 大约要到 104.7。这就是「F 要过 100」的来历。但这不是在说 F 不到 100 就不能估计。他们真正给出的办法，是让临界值随 F 改变，记作 \(c(F)\)，只在 |t| 大于 \(c(F)\) 时才拒绝，从而把实际拒绝率维持在 5%。这就是 tF。F 刚过 3.84（第一阶段 t 刚过 1.96）时，\(c(F)\) 会非常大。F 等于 10 时，\(c(F)\) 大约是 3.43，相当于把原来的标准误再乘约 1.75。F 到大约 104.7 时，\(c(F)\) 才回到 1.96。前两档是固定 1.96，提高对 F 的要求。这一档是 F 不够大时提高临界值，而不是把 \(\hat\beta=\hat\gamma/\hat\pi\) 丢掉。</p>
+          <p>使用时可以记住这几条。上面这些数字，主要针对一个工具对一个内生变量的情形。若回归用了聚类标准误，或允许误差波动随观测变化，同方差下的 8.96 和 16.38 不能直接套，应看有效 F。读到「F 大于 10，所以显著没问题」，只说明在最不利时，实际拒绝率大概还能压在 15% 附近，不是已经是 5%。F 过了 16 但远不到 100，用 1.96 时最不利仍可能到 10%。只有 F 过了大约 105，继续用 1.96 做 5% 检验才站得住。</p>
+          <p>F 没过这些线，也不等于点估计该扔。这时可以改用 tF，或者改用 Anderson-Rubin 检验：它直接问，在某个试定的 β 下，Z 还能不能预测残差 \(Y-\beta X\)，并不要求第一阶段已经足够强。更稳的习惯是，\(\hat\beta\) 可以看，推断不要先用 F 过关，再自动相信 1.96。</p>
+        </div>
+        <p class="essay-back"><a href="../">返回计量笔记</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xiaoshi Zhou</span>
+      <span><a href="mailto:Xiaoshi.Zhou@cau.edu.cn">Xiaoshi.Zhou@cau.edu.cn</a></span>
+    </footer>
+    <!-- Self-hosted KaTeX. Delimiters match the source: \( \) and $$. -->
+    <script src="../../assets/vendor/katex/katex.min.js"></script>
+    <script src="../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+    <script>
+      (function () {
+        var root = document.querySelector(".essay-body");
+        try {
+          if (root && window.renderMathInElement) {
+            window.renderMathInElement(root, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "\\(", right: "\\)", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        } catch (err) {}
+        document.documentElement.classList.remove("math-wait");
+      })();
+    </script>
+  </body>
+</html>
