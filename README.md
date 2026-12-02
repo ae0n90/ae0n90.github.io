@@ -34,8 +34,9 @@ Then open <http://localhost:8000>.
 - `research/index.html`: research themes
 - `publications/index.html`: selected publications
 - `teaching/index.html`: courses and advising
-- `metrics/index.html`: 计量笔记, one question per essay; `metrics/en/` is the English index
+- `metrics/index.html`: 计量笔记; `metrics/en/` is the English index
 - `metrics/first-stage-f/`: first essay in Chinese; `metrics/first-stage-f/en/` is the English version. Math uses self-hosted KaTeX in `assets/vendor/katex/`
+- `metrics/good-and-bad-controls/`: second essay in Chinese; `metrics/good-and-bad-controls/en/` is the English version. Path diagrams are drawn by `assets/js/path-diagrams.js`, with static pair images in `assets/images/metrics/`
 - `resources/index.html`: replication and teaching resources
 - `learning/index.html`: AI-assisted topic learning hub
 - `learning/structural-estimation/`: seven-module structural estimation course

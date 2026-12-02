@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>控制变量不该与 X 相关吗 | Xiaoshi Zhou</title>
+    <meta name="description" content="读实证论文时，常会看到这样一种说法：「控制变量不应该和 X 相关。」听起来像是在避开共线性。可这个理解有点拧。">
+    <link rel="canonical" href="https://900112.xyz/metrics/good-and-bad-controls/">
+    <link rel="alternate" hreflang="zh-CN" href="https://900112.xyz/metrics/good-and-bad-controls/">
+    <link rel="alternate" hreflang="en" href="https://900112.xyz/metrics/good-and-bad-controls/en/">
+    <link rel="stylesheet" href="../../assets/css/site.css">
+    <script>document.documentElement.classList.add("js");</script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../">Xiaoshi Zhou</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../about/">About</a>
+        <a href="../../research/">Research</a>
+        <a href="../../publications/">Publications</a>
+        <a href="../../teaching/">Teaching</a>
+        <a aria-current="page" href="../">Metrics</a>
+        <a href="../../resources/">Resources</a>
+        <a href="../../learning/">AI Learning</a>
+        <a href="../../cv/">CV</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="essay">
+        <header class="essay-header">
+          <div class="series-kicker">
+            <p class="eyebrow"><a href="../">Metrics</a></p>
+            <p class="lang-switch">
+              <a href="./" hreflang="zh-CN" lang="zh-CN" aria-current="page">中文</a>
+              <span aria-hidden="true">/</span>
+              <a href="en/" hreflang="en" lang="en">English</a>
+            </p>
+          </div>
+          <h1>控制变量不该与 X 相关吗</h1>
+          <p class="essay-meta"><time class="date" datetime="2026-12-03">2026-12-03</time></p>
+        </header>
+        <div class="essay-body">
+          <p>读实证论文时，常会看到这样一种说法：「控制变量不应该和 X 相关。」听起来像是在避开共线性。可这个理解有点拧。一个合格的控制变量，正常情况下既与 X 相关，也与 Y 相关。</p>
+          <p>先把控制是在做什么写清楚。你想知道 X 对 Y 的影响，仍记为 β。比如多读一年书，将来收入会不会更高。这里 Y 是收入，X 是读书年数。回归里加入一个控制变量 Z，并不是把 Z 也当成你这次要解释的原因。它改变的是：你在拿谁和谁比。控制 Z，就是在比较读书年数不同、但 Z 相近的人。</p>
+          <p>什么时候这件事有帮助？当 Z 同时推动读书和收入，例如家庭条件。家庭条件更好的人，往往既能多读一点书，以后收入也更高。不控制它，回归会把这段共同波动记到读书上，β 就会偏。这样的 Z 叫混淆因子。它挡在一条后门路径上：一条并不是「X 引起 Y」、却会让 X 和 Y 一起动的路。控制 Z，是在关后门，不是在切断读书影响收入的通道。写成路径图，就是下面这样。左边是不控制 Z，右边是控制 Z。方框表示这个变量已被控制。</p>
+          <figure class="path-fig" data-diagram="confounder">
+            <div class="path-ui">
+              <div class="path-head">
+                <p class="path-title">好的控制变量：混淆因子</p>
+                <div class="path-toggle" role="group" aria-label="是否控制这个变量">
+                  <button type="button" data-on="0" aria-pressed="true">不控制 Z</button>
+                  <button type="button" data-on="1" aria-pressed="false">控制 Z</button>
+                </div>
+              </div>
+              <ul class="path-legend" aria-label="图例">
+                <li class="is-causal"><i></i>要保留的因果通道</li>
+                <li class="is-back"><i></i>开着的后门</li>
+                <li class="is-blocked"><i></i>被关上或切断的路</li>
+                <li class="is-box"><i></i>方框表示这个变量已被控制</li>
+              </ul>
+              <div class="path-stage"></div>
+              <p class="path-caption" data-on="控制 Z 之后，比较的是 Z 相近的人，后门被关上，留下 X → Y 这条因果通道。这是好的控制变量要做的事。">不控制 Z 时，后门 X ← Z → Y 是开着的。家庭条件这类共同原因，会让 X 和 Y 一起变动，这段波动会被记到 β 上。</p>
+            </div>
+            <img class="path-fallback" src="../../assets/images/metrics/02-confounder-pair-zh.png" alt="好的控制变量：混淆因子。不控制 Z 时后门开着，控制之后后门关上。" width="2160" height="741">
+          </figure>
+          <p>好的控制变量本来就会与 X 相关，也会与 Y 相关。正因为和 X 相关，控制它才会改变，并修正 X 的系数。可是和 X 一起变动，也让回归更难把两者的作用分开，标准误往往会变大。这就是共线性。它确实会出现，但在因果推断里，先要问的是偏差有没有被修对。共线性是精度问题，不是「该不该控制」的第一判据。</p>
+          <p>如果一个变量和 X 无关，它关不了任何经过 X 的后门。控制或不控制，β 的偏差通常都不变。它仍可能改变估计的精度：如果它能解释一部分 Y 的波动，标准误会变小；如此而已。反过来，如果一个变量只和 X 有关，给定 X 以后不再带着关于 Y 的新信息，它对消除偏差没有贡献，还可能把 X 里有用的变异吃掉，让标准误变得更大。</p>
+          <p>那么，什么叫坏的控制变量？最常见的一种是：X 影响了 Z，Z 又影响 Y。Z 处在因果通道的中间，叫中介，也常被称作处理后变量——它是在 X 已经决定之后才形成的。讨论大学会不会提高收入时，职业就是这样一个变量。职业和大学、工资都高度相关，看起来很像该补上的遗漏因素。可是大学会改变一个人进入哪种职业。即便上大学是随机分配的，再按职业去比较，比的也已经不再是原来那两群人。控制职业，等于把「大学通过职业提高收入」这条你本来想算进去的路切断了。系数变小，也不等于去掉干扰以后更纯了。Angrist 和 Pischke 把这类变量称作坏的控制变量（bad controls）：它们本身也可以看成这次比较里的结果。</p>
+          <figure class="path-fig" data-diagram="mediator">
+            <div class="path-ui">
+              <div class="path-head">
+                <p class="path-title">坏的控制变量：中介</p>
+                <div class="path-toggle" role="group" aria-label="是否控制这个变量">
+                  <button type="button" data-on="0" aria-pressed="true">不控制 Z</button>
+                  <button type="button" data-on="1" aria-pressed="false">控制 Z</button>
+                </div>
+              </div>
+              <ul class="path-legend" aria-label="图例">
+                <li class="is-causal"><i></i>要保留的因果通道</li>
+                <li class="is-blocked"><i></i>被关上或切断的路</li>
+                <li class="is-box"><i></i>方框表示这个变量已被控制</li>
+              </ul>
+              <div class="path-stage"></div>
+              <p class="path-caption" data-on="控制 Z 之后，中间通道被切断。若你要的是总效应，估计就偏了。这是最常见的一种坏的控制变量。">不控制 Z 时，X 到 Y 的直接通道和经过 Z 的中间通道都是开着的。两条合在一起，才是总效应。</p>
+            </div>
+            <img class="path-fallback" src="../../assets/images/metrics/02-mediator-pair-zh.png" alt="坏的控制变量：中介。不控制 Z 时直接通道和中间通道都开着；控制之后中间通道被切断。" width="2138" height="739">
+          </figure>
+          <p>这里要先问清楚，你想估计的是什么。如果问题是总效应——把 X 提高一单位，Y 平均会变多少，包括所有中间渠道——中介就不该控制。如果问题改成直接效应——把职业按住以后，大学还剩多少作用——控制职业才可能是对的。但这时还要假定，职业和收入之间没有未被观测到的共同原因。否则职业会变成一个对撞点，控制它反而打开一条新的虚假路径，连直接效应也会偏。把「控制职业以后的大学系数」说成「大学中不被职业解释的那部分效应」，并不准确。</p>
+          <p>坏的控制变量还有别的样子。一种是对撞因子：路上两头的箭头都指向它。它本身并不把两头连起来；你一按它分层，或把它放进回归，两头会被错误地连起来。一个好记的例子是影星。假设才华和外貌本来各自独立，但两者都会提高成为影星的机会。若只看已经成名的人，或者把「是否影星」放进回归，才华和外貌就会呈现虚假的负相关：在影星里，才华稍逊的人往往更靠外貌。</p>
+          <figure class="path-fig" data-diagram="collider"
+            data-talent="才华"
+            data-looks="外貌"
+            data-star="影星">
+            <div class="path-ui">
+              <div class="path-head">
+                <p class="path-title">坏的控制变量：对撞因子</p>
+                <div class="path-toggle" role="group" aria-label="是否控制这个变量">
+                  <button type="button" data-on="0" aria-pressed="true">不控制「是否影星」</button>
+                  <button type="button" data-on="1" aria-pressed="false">控制「是否影星」</button>
+                </div>
+              </div>
+              <ul class="path-legend" aria-label="图例">
+                <li class="is-causal"><i></i>要保留的因果通道</li>
+                <li class="is-spurious"><i></i>被打开的虚假路径</li>
+                <li class="is-box"><i></i>方框表示这个变量已被控制</li>
+              </ul>
+              <div class="path-stage"></div>
+              <p class="path-caption" data-on="只看已经成名的人，或把「是否影星」放进回归，对撞路径被打开，才华和外貌会呈现虚假相关。">才华和外貌都指向「是否影星」，但两者之间没有被打开的路，可以仍然相互独立。</p>
+            </div>
+            <img class="path-fallback" src="../../assets/images/metrics/02-collider-pair-zh.png" alt="坏的控制变量：对撞因子。不控制「是否影星」时才华与外貌可以独立；控制之后出现虚假相关。" width="2136" height="739">
+          </figure>
+          <p>还要注意，并非所有坏的控制变量都出现在处理之后。有的对撞因子在 X 决定之前就已经在了。所以「只控制处理前变量」这条经验规则有用，但既不是必要的，也不是充分的。</p>
+          <p>另一件常和坏的控制变量混在一起的事，其实不是坏的控制变量。有些变量同时影响 X 和 Y，却观测不到，只能进误差项。这会带来内生性，也就是遗漏变量偏差。它是该控制却控制不了的好的控制变量，不是放错位置的坏的控制变量。坏的控制变量是不该放的放进去了；这件事是该放的没放进去。正因为存在这样观测不到的共同原因，随机化、工具变量、双重差分这些研究设计才有用。上一篇讨论的工具变量，处理的就是这类问题。把凡是相关的变量都扔进回归，并不更安全。多加控制，有时是在关后门，有时是在制造坏的控制变量，有时只是在放大已经存在的偏差。</p>
+          <p>使用时可以记住这几条。先写清你要估的是总效应还是直接效应。再问这个变量是共同原因、中间结果，还是对撞。和 X、Y 都相关，不是通行证；箭头的方向才决定它该不该进回归。系数随控制变化，本身既可能是在关后门，也可能是在切断因果通道，或打开虚假路径。变化可以看，但不能自动当成更可靠了。</p>
+        </div>
+        <p class="essay-back"><a href="../">返回计量笔记</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xiaoshi Zhou</span>
+      <span><a href="mailto:Xiaoshi.Zhou@cau.edu.cn">Xiaoshi.Zhou@cau.edu.cn</a></span>
+    </footer>
+    <script src="../../assets/js/path-diagrams.js"></script>
+    <script>
+      document.querySelectorAll(".path-fig:not(.is-ready)").forEach(function (fig) {
+        fig.classList.add("path-static");
+      });
+    </script>
+  </body>
+</html>
