@@ -1358,3 +1358,196 @@ html.math-wait .essay-body {
     padding-top: 0;
   }
 }
+
+/* Path diagrams in the metrics essays. Drawn locally; the pair image is the no-JS view. */
+
+.path-fig {
+  margin: 1.5em 0 0;
+  min-width: 0;
+  --path-causal: var(--ink);
+  --path-back: #9a5410;
+  --path-blocked: #8a847c;
+  --path-spurious: #a33b32;
+  --path-node: var(--paper);
+  --path-node-stroke: var(--ink);
+  --path-box: var(--soft);
+  --path-box-stroke: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not(:has(.course-main, .learning-page)) .path-fig {
+    --path-back: #e4a85c;
+    --path-blocked: #93a099;
+    --path-spurious: #f0aaa2;
+  }
+}
+
+.path-ui {
+  display: none;
+}
+
+html.js .path-ui {
+  display: block;
+}
+
+html.js .path-fallback {
+  display: none;
+}
+
+html.js .path-fig.path-static .path-ui {
+  display: none;
+}
+
+html.js .path-fig.path-static .path-fallback {
+  display: block;
+}
+
+.path-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  margin-bottom: 8px;
+}
+
+.essay-body .path-title {
+  margin: 0;
+  color: var(--ink);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.path-toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 16px;
+}
+
+.path-toggle button {
+  margin: 0;
+  padding: 8px 1px 6px;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  font-weight: 600;
+  line-height: 1.3;
+  cursor: pointer;
+}
+
+.path-toggle button[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.path-toggle button:hover {
+  color: var(--accent-dark);
+}
+
+.path-toggle button[aria-pressed="true"]:hover {
+  color: var(--ink);
+}
+
+.path-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.path-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.path-legend i {
+  display: inline-block;
+  width: 22px;
+  height: 0;
+  border-top: 2.2px solid var(--path-causal);
+}
+
+.path-legend .is-back i {
+  border-top-color: var(--path-back);
+}
+
+.path-legend .is-blocked i {
+  border-top-style: dashed;
+  border-top-color: var(--path-blocked);
+}
+
+.path-legend .is-spurious i {
+  border-top-style: dashed;
+  border-top-color: var(--path-spurious);
+}
+
+.path-legend .is-box i {
+  width: 11px;
+  height: 11px;
+  border: 1.5px solid var(--path-box-stroke);
+  border-radius: 2px;
+  background: var(--path-box);
+}
+
+.path-stage {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 4px 2px 0;
+}
+
+.path-stage svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.path-stage text {
+  fill: var(--ink);
+  font-family: var(--serif);
+  font-weight: 560;
+}
+
+.essay-body .path-caption {
+  margin: 0.8em 0 0;
+  color: var(--ink);
+  line-height: inherit;
+}
+
+.essay-body .path-fig + p {
+  margin-top: 1.35em;
+}
+
+.path-fallback {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+}
+
+@media print {
+  .path-ui {
+    display: none !important;
+  }
+
+  .path-fallback {
+    display: block !important;
+    border: 0;
+    break-inside: avoid;
+  }
+}
