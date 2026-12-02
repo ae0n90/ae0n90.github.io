@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Does the first-stage F have to be larger than 10, 16, or 100? | Xiaoshi Zhou</title>
+    <meta name="description" content="You'll often see this sentence in an empirical paper. &quot;The first-stage F is larger than 10, so the instrument is not weak.&quot; Some people say it has to be larger than 16. Others say 100.">
+    <link rel="canonical" href="https://900112.xyz/metrics/first-stage-f/en/">
+    <link rel="alternate" hreflang="zh-CN" href="https://900112.xyz/metrics/first-stage-f/">
+    <link rel="alternate" hreflang="en" href="https://900112.xyz/metrics/first-stage-f/en/">
+    <link rel="stylesheet" href="../../../assets/css/site.css">
+    <link rel="stylesheet" href="../../../assets/vendor/katex/katex.min.css">
+    <script>document.documentElement.classList.add("math-wait");</script>
+    <noscript><style>html.math-wait .essay-body { opacity: 1; }</style></noscript>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="../../../">Xiaoshi Zhou</a>
+      <nav class="nav" aria-label="Primary navigation">
+        <a href="../../../about/">About</a>
+        <a href="../../../research/">Research</a>
+        <a href="../../../publications/">Publications</a>
+        <a href="../../../teaching/">Teaching</a>
+        <a aria-current="page" href="../../en/">Metrics</a>
+        <a href="../../../resources/">Resources</a>
+        <a href="../../../learning/">AI Learning</a>
+        <a href="../../../cv/">CV</a>
+      </nav>
+    </header>
+
+    <main class="page">
+      <article class="essay">
+        <header class="essay-header">
+          <div class="series-kicker">
+            <p class="eyebrow"><a href="../../en/">Metrics</a></p>
+            <p class="lang-switch">
+              <a href="../" hreflang="zh-CN" lang="zh-CN">中文</a>
+              <span aria-hidden="true">/</span>
+              <a href="./" hreflang="en" lang="en" aria-current="page">English</a>
+            </p>
+          </div>
+          <h1>Does the first-stage F have to be larger than 10, 16, or 100?</h1>
+          <p class="essay-meta"><time class="date" datetime="2026-12-02">2026-12-02</time></p>
+        </header>
+        <div class="essay-body">
+          <p>You'll often see this sentence in an empirical paper. "The first-stage F is larger than 10, so the instrument is not weak." Some people say it has to be larger than 16. Others say 100. These are not three different F statistics. They are three answers to the same question. If you still use the usual 1.96 cutoff for a 5% test, how large does the first-stage F need to be before that test is reasonably reliable?</p>
+          <p>Start with what the instrumental-variables estimator is actually computing. You want the effect of X on Y, written β. Say you want to know whether an extra year of school raises later earnings. Y is earnings and X is years of schooling. People who get more schooling usually differ in other ways too, such as ability or family background. Those differences enter the error term u and move with X. Then X is endogenous. A regression of Y on X, ordinary least squares (OLS), will credit those other differences to β.</p>
+          <p>The way out is an instrumental variable Z. It has to satisfy two conditions. The first is relevance. Z actually moves X. The second is exogeneity. Z does not enter the error u, and it affects Y only through X. If school seats are assigned by lottery, the lottery can serve as Z. It pushes some people to get a little more schooling, but it does not pay wages directly. Write the relationship as</p>
+          <div class="essay-eq">$$Y=\beta X+u$$</div>
+          <p>Exogeneity means that the covariance of Z and u is 0. Covariance measures whether two variables move together. Then</p>
+          <div class="essay-eq">$$\mathrm{Cov}(Y,Z)=\beta\,\mathrm{Cov}(X,Z)$$</div>
+          <p>and so</p>
+          <div class="essay-eq">$$\beta=\frac{\mathrm{Cov}(Y,Z)}{\mathrm{Cov}(X,Z)}$$</div>
+          <p>Regressions make the same idea easier to see. The first stage is \(X=\pi Z+v\), which gives the effect of Z on X, called π. The reduced form is \(Y=\gamma Z+e\), which gives the effect of Z on Y, called γ. The two are linked by \(\gamma=\beta\pi\), so \(\beta=\gamma/\pi\). In the sample, the IV estimate is just the ratio of those two effects:</p>
+          <div class="essay-eq">$$\hat\beta=\hat\gamma/\hat\pi$$</div>
+          <p>If the lottery leads people to get 0.2 more years of school on average and to earn 800 yuan more, a year of school is about 800 divided by 0.2, or 4,000 yuan.</p>
+          <p>F is a score for the denominator of that ratio. The first-stage F tests whether π is 0, that is, whether Z moves X. With a single instrument, F equals the square of the first-stage t statistic. The t statistic asks how large the estimated π is relative to how uncertain it is. When the relationship is just barely visible, F is often only 3 or 4. At 10, it is reasonably clear. At 100, it is very clear.</p>
+          <p>In the population, F corresponds to a quantity called the concentration parameter, written \(\mu^2\). It measures how much exogenous variation the instrument creates in X, relative to first-stage noise. With one instrument, the expected value of the sample F is about \(1+\mu^2\), so F is the sample version of the concentration parameter. When \(\mu^2\) is large, \(\hat\pi\) is estimated precisely and the ratio is stable. When \(\mu^2\) is small, the denominator is both close to 0 and noisy. \(\hat\gamma/\hat\pi\) is still a ratio of two estimators, but the sampling distribution of that ratio is no longer approximately normal.</p>
+          <p>The main problem is usually not the point estimate itself. With exactly one instrument for one endogenous variable, \(\hat\beta\) is still approximately median-unbiased. The number you get still points at the true value in the middle of its distribution, and it is often worth looking at. What you cannot trust is the usual normal approximation for inference. The common rule is to divide \(\hat\beta\) by its standard error (the standard error says how uncertain the estimate is) and call the result t. If |t| is larger than 1.96, the effect is said to be "significant at the 5% level." That phrase means that if there were in fact no effect, this rule would be wrong only about once in 20 times.</p>
+          <p>But 1.96 does not always correspond to 5%. The actual rejection rate depends on two things. One is the concentration parameter, which in the sample is F. The other is how strong the endogeneity is, that is, the correlation ρ between u and the first-stage residual v. When \(\mu^2\) is large, the actual rejection rate is close to 5%, and 1.96 is fine. When \(\mu^2\) is small and |ρ| is large, the actual rejection rate is well above 5%. You think you are wrong about once in 20 times. You may be wrong about once in 10. You do not know ρ in advance, so the cutoffs below are all set for the worst case, where |ρ| is close to 1.</p>
+          <p>So how large does F need to be before you can keep using 1.96? These are not three different questions. They are different tightness settings on the same relationship. The later appearance of 10, 16, and 100 reflects a tightening of how high the actual rejection rate is allowed to go.</p>
+          <p>In 1997, Staiger and Stock offered a memorable rule of thumb. If the sample F exceeds 10, keep using 1.96 for now. In the worst case, the actual rejection rate is then about 13% to 15%. They thought that was acceptable. When a paper says "the first-stage F is larger than 10, so the instrument is not weak," this is the bar it is using.</p>
+          <p>In 2005, Stock and Yogo made the same relationship more precise, and they allowed for the fact that the sample F is only a noisy observation of \(\mu^2\). To be 95% confident that population concentration is already large enough, the sample F has to sit clearly above that population value. With one instrument, one endogenous variable, and roughly even error variance (homoskedasticity), two common thresholds are these. F has to exceed 8.96 before you can be confident that the worst-case rejection rate is no higher than 15%, which is almost the same bar as "larger than 10." F has to exceed 16.38 before you can be confident it is no higher than 10%. So 16.38 is not a new definition of F. It tightens the acceptable actual rejection rate from about 15% to 10%, and it builds the noise in the sample F into the threshold.</p>
+          <p>In 2022, Lee, McCrary, Moreira, and Porter tightened the acceptable actual rejection rate to 5%. If you still insist on using 1.96, the observed F has to be about 104.7. That is where "F has to exceed 100" comes from. It does not mean you cannot estimate when F is below 100. What they actually propose is to let the critical value change with F, written \(c(F)\), and to reject only when |t| is larger than \(c(F)\). That keeps the actual rejection rate at 5%. This is tF. When F has just passed 3.84 (when the first-stage t has just passed 1.96), \(c(F)\) is very large. When F equals 10, \(c(F)\) is about 3.43, which is like multiplying the original standard error by about 1.75. \(c(F)\) returns to 1.96 only when F reaches about 104.7. The first two standards keep 1.96 fixed and raise the bar for F. This one raises the critical value when F is not large enough, instead of throwing out \(\hat\beta=\hat\gamma/\hat\pi\).</p>
+          <p>A few things are worth keeping in mind when you use these numbers. They apply mainly to the case of one instrument and one endogenous variable. If the regression uses clustered standard errors, or allows the error variance to change across observations, you should not apply the homoskedastic cutoffs 8.96 and 16.38 directly. Use the effective F instead. If you read "the first-stage F is larger than 10, so significance is fine," that only means the worst-case actual rejection rate can still be held near 15%. It is not already 5%. If F has passed 16 but is far short of 100, the worst case with 1.96 can still reach 10%. Only when F has passed about 105 is it safe to keep using 1.96 for a 5% test.</p>
+          <p>Failing these cutoffs is also not a reason to discard the point estimate. You can switch to tF, or to the Anderson-Rubin test, which asks directly whether, at a trial value of β, Z still predicts the residual \(Y-\beta X\). That test does not require the first stage to be strong enough already. A more reliable habit is this. The point estimate \(\hat\beta\) can still be looked at. For inference, do not first check that F has passed a cutoff and then automatically trust 1.96.</p>
+        </div>
+        <p class="essay-back"><a href="../../en/">Back to Metrics notes</a></p>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <span>© 2026 Xiaoshi Zhou</span>
+      <span><a href="mailto:Xiaoshi.Zhou@cau.edu.cn">Xiaoshi.Zhou@cau.edu.cn</a></span>
+    </footer>
+    <!-- Self-hosted KaTeX. Delimiters match the source: \( \) and $$. -->
+    <script src="../../../assets/vendor/katex/katex.min.js"></script>
+    <script src="../../../assets/vendor/katex/contrib/auto-render.min.js"></script>
+    <script>
+      (function () {
+        var root = document.querySelector(".essay-body");
+        try {
+          if (root && window.renderMathInElement) {
+            window.renderMathInElement(root, {
+              delimiters: [
+                { left: "$$", right: "$$", display: true },
+                { left: "\\(", right: "\\)", display: false }
+              ],
+              throwOnError: false
+            });
+          }
+        } catch (err) {}
+        document.documentElement.classList.remove("math-wait");
+      })();
+    </script>
+  </body>
+</html>

@@ -1156,3 +1156,205 @@ h1 {
     break-inside: avoid;
   }
 }
+
+/* Metrics essays: a narrow reading column, not the course pages. */
+
+.essay {
+  max-width: 40em;
+}
+
+.essay-header {
+  margin-bottom: 2.1em;
+}
+
+.series-kicker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 16px;
+}
+
+.page-header .series-kicker .eyebrow,
+.essay-header .series-kicker .eyebrow {
+  margin: 0 0 14px;
+  color: var(--accent);
+  font-family: var(--sans);
+  font-size: 0.75rem;
+  font-weight: 650;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.page-header .lang-switch,
+.essay-header .lang-switch {
+  margin: 0 0 14px;
+  max-width: none;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.lang-switch a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.lang-switch a[aria-current="page"] {
+  color: var(--ink);
+}
+
+.lang-switch a:hover {
+  color: var(--accent-dark);
+}
+
+.lang-switch [aria-hidden="true"] {
+  margin-inline: 0.4em;
+  color: var(--line-strong);
+  font-weight: 400;
+}
+
+.essay h1 {
+  font-size: clamp(1.7rem, 3.1vw, 2.15rem);
+  line-height: 1.35;
+  font-weight: 560;
+  letter-spacing: 0;
+}
+
+.essay-header .eyebrow a {
+  color: inherit;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.22em;
+}
+
+.essay-meta {
+  margin: 0.85em 0 0;
+}
+
+.essay-body {
+  line-height: 1.8;
+}
+
+html[lang="en"] .essay-body {
+  line-height: 1.7;
+}
+
+.essay-body p {
+  margin: 0;
+  text-indent: 0;
+  overflow-wrap: break-word;
+}
+
+.essay-body p + p,
+.essay-eq + p {
+  margin-top: 1.2em;
+}
+
+.essay-body p + .essay-eq,
+.essay-eq + .essay-eq {
+  margin-top: 1.35em;
+}
+
+.essay-eq {
+  margin: 0;
+}
+
+html.math-wait .essay-body {
+  opacity: 0;
+}
+
+.essay code {
+  padding: 0.05em 0.32em;
+  border-radius: 3px;
+  background: var(--soft);
+  color: var(--ink);
+  font-family: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+}
+
+.essay .katex {
+  color: inherit;
+  font-size: 1.05em;
+  line-height: 1;
+}
+
+.essay .katex-display {
+  margin: 0.15em 0;
+  overflow: hidden;
+  text-align: center;
+}
+
+.essay .katex-display > .katex {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0.1em 0 0.35em;
+  overflow-x: auto;
+  overflow-y: hidden;
+  color: inherit;
+  font-size: 1.12em;
+  line-height: 1.2;
+  text-align: initial;
+}
+
+.essay-back {
+  margin: 2.6em 0 0;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+}
+
+.essay-index {
+  max-width: 40em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line-strong);
+}
+
+.essay-index li {
+  display: grid;
+  grid-template-columns: 7.4rem minmax(0, 1fr);
+  gap: 2px 28px;
+  padding-block: 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.essay-index time {
+  padding-top: 0.28em;
+  line-height: 1.6;
+}
+
+.essay-index h2 {
+  margin: 0 0 6px;
+  font-size: 1.12rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.essay-index h2 a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.essay-index h2 a:hover {
+  color: var(--accent-dark);
+}
+
+.essay-index p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .essay-index li {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .essay-index time {
+    padding-top: 0;
+  }
+}
