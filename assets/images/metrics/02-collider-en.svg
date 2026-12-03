@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 344.0" width="420" height="344.0" role="img">
+  <title>Do not control for stardom / Control for stardom</title>
+  <style>
+@font-face {
+    font-family: "Source Serif 4";
+    font-style: normal;
+    font-weight: 400 700;
+    src: url("../../fonts/source-serif-4-normal-latin.woff2") format("woff2");
+  }
+  :root {
+    color-scheme: light dark;
+    --bg: #f5f7f3;
+    --ink: #1d2822;
+    --muted: #56655c;
+    --accent: #2f6a57;
+    --soft: #e6f0e9;
+    --path-causal: var(--ink);
+    --path-back: #6e4a36;
+    --path-blocked: #7d8a82;
+    --path-spurious: #8c4a48;
+    --path-node: var(--bg);
+    --path-node-stroke: #1d2822b8;
+    --path-box: var(--soft);
+    --path-box-stroke: var(--accent);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #111714;
+      --ink: #e3eae5;
+      --muted: #9eaca3;
+      --accent: #86c2aa;
+      --soft: #1d2b25;
+      --path-back: #c4a07a;
+      --path-blocked: #8a9890;
+      --path-spurious: #c98984;
+      --path-node-stroke: #e3eae5b8;
+    }
+  }
+  svg { background: transparent; }
+  text { fill: var(--ink); font-family: "Source Serif 4", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif; font-weight: 560; }
+  .state-label { fill: var(--muted); font-family: ui-sans-serif, system-ui, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; font-size: 8px; font-weight: 600; }
+  .path-edge { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .path-edge.is-causal { stroke: var(--path-causal); stroke-width: 1.85; }
+  .path-edge.is-back { stroke: var(--path-back); stroke-width: 1.85; }
+  .path-edge.is-blocked { stroke: var(--path-blocked); stroke-width: 1.5; stroke-dasharray: 5 4.5; }
+  .path-edge.is-spurious { stroke: var(--path-spurious); stroke-width: 1.65; stroke-dasharray: 5.5 4.5; }
+  .path-slash { fill: none; stroke: var(--path-blocked); stroke-width: 1.5; stroke-linecap: round; }
+  .path-box { fill: var(--path-box); stroke: var(--path-box-stroke); stroke-width: 1.25; }
+  .path-node { fill: var(--path-node); stroke: var(--path-node-stroke); stroke-width: 1.35; }
+  .path-tip { fill: context-stroke; }
+  </style>
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9.4" refY="5" markerWidth="6.2" markerHeight="6.2" orient="auto" markerUnits="userSpaceOnUse">
+      <path class="path-tip" d="M 0.4 1.7 L 10 5 L 0.4 8.3 Z" fill="context-stroke"/>
+    </marker>
+  </defs>
+  <text class="state-label" x="8" y="15">Do not control for stardom</text>
+  <g transform="translate(0 22.0)"><line class="path-edge is-causal" x1="132.16" y1="65.64" x2="182.52" y2="91.75" marker-end="url(#arr)"/><line class="path-edge is-causal" x1="290.36" y1="64.33" x2="237.48" y2="91.75" marker-end="url(#arr)"/><rect class="path-node" x="61.5" y="33.0" width="81" height="34" rx="17.0"/><text x="102.0" y="50.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Talent</text><rect class="path-node" x="282.5" y="33.0" width="71" height="34" rx="17.0"/><text x="318.0" y="50.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Looks</text><rect class="path-node" x="179.0" y="89.0" width="62" height="34" rx="17.0"/><text x="210.0" y="106.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Star</text></g>
+  <text class="state-label" x="8" y="187.0">Control for stardom</text>
+  <g transform="translate(0 194.0)"><rect class="path-box" x="166.0" y="76.0" width="88.0" height="60.0" rx="11"/><line class="path-edge is-causal" x1="132.16" y1="65.64" x2="182.52" y2="91.75" marker-end="url(#arr)"/><line class="path-edge is-causal" x1="290.36" y1="64.33" x2="237.48" y2="91.75" marker-end="url(#arr)"/><path class="path-edge is-spurious" d="M 143.76 35.31 Q 210.0 12.0 279.98 36.62"/><rect class="path-node" x="61.5" y="33.0" width="81" height="34" rx="17.0"/><text x="102.0" y="50.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Talent</text><rect class="path-node" x="282.5" y="33.0" width="71" height="34" rx="17.0"/><text x="318.0" y="50.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Looks</text><rect class="path-node" x="179.0" y="89.0" width="62" height="34" rx="17.0"/><text x="210.0" y="106.0" text-anchor="middle" dominant-baseline="central" font-size="13.5" dy="0.02em">Star</text></g>
+</svg>
