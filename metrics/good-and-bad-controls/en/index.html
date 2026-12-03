@@ -43,7 +43,7 @@
         <div class="essay-body">
           <p>You'll often see this claim in empirical work. "A control variable should not be correlated with X." It sounds like a way to avoid collinearity. This gets the usual case backward. A good control variable is usually correlated with both X and Y.</p>
           <p>Start with what a control is actually doing. You want the effect of X on Y, again written β. Say you want to know whether an extra year of school raises later earnings. Y is earnings and X is years of schooling. Adding a control variable Z to the regression is not the same as asking for the effect of Z. It changes who is being compared with whom. To control for Z is to compare people with different schooling but similar values of Z.</p>
-          <p>When does that help? When Z pushes both schooling and earnings, family background being a typical example. People from better-off families often get more schooling and later earn more. Leave Z out, and the regression credits that shared movement to schooling, so β is biased. Such a Z is a confounder. It sits on a back-door path: a path that is not "X causes Y" and yet makes X and Y move together. Controlling for Z closes that back door. It does not cut the causal path from schooling to earnings. In a path diagram, that looks like this. The left panel leaves Z uncontrolled; the right panel controls for it. A box around a variable means it is being held fixed.</p>
+          <p>When does that help? When Z pushes both schooling and earnings, family background being a typical example. People from better-off families often get more schooling and later earn more. Leave Z out, and the regression credits that shared movement to schooling, so β is biased. Such a Z is a confounder. It sits on a back-door path: a path that is not "X causes Y" and yet makes X and Y move together. Controlling for Z closes that back door. It does not cut the causal path from schooling to earnings. In a path diagram, that looks like this. You can switch between leaving Z uncontrolled and controlling for it. A box around a variable means it is being held fixed.</p>
           <figure class="path-fig" data-diagram="confounder">
             <div class="path-ui">
               <div class="path-head">
@@ -54,15 +54,15 @@
                 </div>
               </div>
               <ul class="path-legend" aria-label="Legend">
-                <li class="is-causal"><i></i>Causal path to keep</li>
+                <li class="is-causal"><i></i>Causal path</li>
                 <li class="is-back"><i></i>Open back door</li>
-                <li class="is-blocked"><i></i>Closed or blocked path</li>
-                <li class="is-box"><i></i>A box means the variable is held fixed</li>
+                <li class="is-blocked"><i></i>Blocked path</li>
+                <li class="is-box"><i></i>Fixed</li>
               </ul>
               <div class="path-stage"></div>
               <p class="path-caption" data-on="After controlling for Z, the comparison is among people with similar Z. The back door is closed, and the causal path X → Y remains. That is what a good control variable does.">When Z is not controlled, the back-door path X ← Z → Y is open. A common cause such as family background makes X and Y move together, and that shared movement is credited to β.</p>
             </div>
-            <img class="path-fallback" src="../../../assets/images/metrics/02-confounder-pair-en.png" alt="A good control variable: a confounder. The back door is open when Z is not controlled, and closed after it is." width="2104" height="773">
+            <img class="path-fallback" src="../../../assets/images/metrics/02-confounder-en.svg" alt="A good control variable: a confounder. The back door is open when Z is not controlled, and closed after it is." width="840" height="640">
           </figure>
           <p>A good control variable is correlated with X, and correlated with Y. It's precisely because Z moves with X that controlling for it changes, and corrects, the coefficient on X. But because the two move together, the regression also has a harder time separating their roles, and the standard error often rises. That is collinearity. It does appear. In causal work, though, the first question is whether the bias has been fixed. Collinearity is a precision problem. It's not the first test of whether a variable should be a control.</p>
           <p>If a variable is uncorrelated with X, it cannot close any back door that runs through X. Including it or leaving it out usually does not change the bias in β. It may still change precision. If it accounts for some of the variation in Y, the standard error can get smaller. That is all. In the other direction, if a variable is related only to X, and given X it carries no new information about Y, it does not help with bias. It may even eat variation in X and make the standard error larger still.</p>
@@ -77,14 +77,14 @@
                 </div>
               </div>
               <ul class="path-legend" aria-label="Legend">
-                <li class="is-causal"><i></i>Causal path to keep</li>
-                <li class="is-blocked"><i></i>Closed or blocked path</li>
-                <li class="is-box"><i></i>A box means the variable is held fixed</li>
+                <li class="is-causal"><i></i>Causal path</li>
+                <li class="is-blocked"><i></i>Blocked path</li>
+                <li class="is-box"><i></i>Fixed</li>
               </ul>
               <div class="path-stage"></div>
               <p class="path-caption" data-on="After controlling for Z, the intermediate path is blocked. If you want the total effect, the estimate is now biased. This is the most common bad control variable.">When Z is not controlled, both the direct path from X to Y and the intermediate path through Z are open. Together they are the total effect.</p>
             </div>
-            <img class="path-fallback" src="../../../assets/images/metrics/02-mediator-pair-en.png" alt="A bad control variable: a mediator. Both paths are open when Z is not controlled; controlling for Z blocks the intermediate path." width="2138" height="737">
+            <img class="path-fallback" src="../../../assets/images/metrics/02-mediator-en.svg" alt="A bad control variable: a mediator. Both paths are open when Z is not controlled; controlling for Z blocks the intermediate path." width="840" height="552">
           </figure>
           <p>You have to be clear about what you are trying to estimate. If the question is the total effect—how much Y changes, on average, if X is raised by one unit, including every intermediate channel—then a mediator should not be controlled. If the question is instead the direct effect—how much of the college effect remains after occupation is held fixed—then controlling for occupation may be right. Even then you need an extra assumption: that occupation and earnings do not share an unobserved common cause. Otherwise occupation becomes a collider. Controlling for it opens a new spurious path, and even the direct effect is biased. It's also not accurate to describe the college coefficient after controlling for occupation as "the part of the college effect that is not explained by occupation."</p>
           <p>Bad control variables take other forms too. One is a collider: a variable at which arrows from both sides of a path meet. By itself it does not connect the two sides. Once you stratify on it, or put it in the regression, the two sides become wrongly linked. A memorable example is movie stars. Suppose talent and looks are independent, but both raise the chance of becoming a star. If you look only at people who are already famous, or you control for whether someone is a star, talent and looks will appear negatively correlated. Among stars, those with a little less talent will more often have gotten there on looks.</p>
@@ -101,14 +101,14 @@
                 </div>
               </div>
               <ul class="path-legend" aria-label="Legend">
-                <li class="is-causal"><i></i>Causal path to keep</li>
-                <li class="is-spurious"><i></i>Spurious path that has been opened</li>
-                <li class="is-box"><i></i>A box means the variable is held fixed</li>
+                <li class="is-causal"><i></i>Causal path</li>
+                <li class="is-spurious"><i></i>Spurious path</li>
+                <li class="is-box"><i></i>Fixed</li>
               </ul>
               <div class="path-stage"></div>
               <p class="path-caption" data-on="If you look only at people who are already famous, or you put stardom into the regression, the collider path opens, and talent and looks will appear to be related.">Talent and looks both point into stardom, but no path between them has been opened. The two can still be independent.</p>
             </div>
-            <img class="path-fallback" src="../../../assets/images/metrics/02-collider-pair-en.png" alt="A bad control variable: a collider. Talent and looks can remain independent if stardom is not controlled; controlling for it opens a spurious association." width="2115" height="737">
+            <img class="path-fallback" src="../../../assets/images/metrics/02-collider-en.svg" alt="A bad control variable: a collider. Talent and looks can remain independent if stardom is not controlled; controlling for it opens a spurious association." width="840" height="688">
           </figure>
           <p>Not every bad control variable comes after treatment. Some colliders are already in place before X is determined. The rule of thumb "only control for pre-treatment variables" is useful, but it is neither necessary nor sufficient.</p>
           <p>Another problem is often mixed in with bad control variables, and it is not a bad control variable. Some variables affect both X and Y but cannot be observed, so they go into the error term. That produces endogeneity, which is omitted-variable bias. These are good control variables you cannot include, not bad control variables you included by mistake. A bad control variable is a variable that should have been left out and was put in. This is a variable that should have been included and was left out. Unobserved common causes are the reason research designs such as randomization, instrumental variables, and difference-in-differences are useful. The instrumental variables in the previous essay are a way to deal with this problem. Throwing every correlated variable into the regression is not safer. Adding more controls sometimes closes a back door, sometimes creates a bad control variable, and sometimes only amplifies a bias that is already there.</p>
