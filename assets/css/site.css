@@ -1161,6 +1161,7 @@ h1 {
 
 .essay {
   max-width: 40em;
+  margin-inline: auto;
 }
 
 .essay-header {
