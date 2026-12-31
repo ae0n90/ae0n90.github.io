@@ -95,24 +95,105 @@
     return expValue / (1 + expValue);
   }
 
+  const CANVAS_FONT = '13px "Source Serif 4", "Songti SC", "Noto Serif CJK SC", "Source Han Serif SC", Georgia, serif';
+  const canvasRedraws = [];
+
   function canvasContext(id) {
     const canvas = document.getElementById(id);
     if (!canvas) return null;
-    return { canvas, context: canvas.getContext("2d") };
+    if (!canvas.dataset.logicalWidth) {
+      canvas.dataset.logicalWidth = String(canvas.getAttribute("width") || canvas.width || 760);
+      canvas.dataset.logicalHeight = String(canvas.getAttribute("height") || canvas.height || 260);
+      canvas.style.aspectRatio = `${canvas.dataset.logicalWidth} / ${canvas.dataset.logicalHeight}`;
+    }
+    const logicalWidth = Number(canvas.dataset.logicalWidth) || 760;
+    const logicalHeight = Number(canvas.dataset.logicalHeight) || 260;
+    const cssWidth = Math.max(1, canvas.clientWidth || canvas.parentElement?.clientWidth || logicalWidth);
+    const cssHeight = Math.max(1, canvas.clientHeight || cssWidth * (logicalHeight / logicalWidth));
+    const dpr = Math.min(3, Math.max(1, window.devicePixelRatio || 1));
+    const pixelWidth = Math.max(1, Math.round(cssWidth * dpr));
+    const pixelHeight = Math.max(1, Math.round(cssHeight * dpr));
+    if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+      canvas.width = pixelWidth;
+      canvas.height = pixelHeight;
+    }
+    const context = canvas.getContext("2d");
+    context.setTransform(dpr, 0, 0, dpr, 0, 0);
+    context.imageSmoothingEnabled = true;
+    return { canvas, context, width: cssWidth, height: cssHeight, dpr };
+  }
+
+  function watchDevicePixelRatio(redraw) {
+    const media = window.matchMedia(`(resolution: ${window.devicePixelRatio || 1}dppx)`);
+    const onChange = () => {
+      redraw();
+      watchDevicePixelRatio(redraw);
+    };
+    if (typeof media.addEventListener === "function") media.addEventListener("change", onChange, { once: true });
+    else if (typeof media.addListener === "function") media.addListener(onChange);
+  }
+
+  function bindCanvasRedraw(id, redraw) {
+    const canvas = document.getElementById(id);
+    if (!canvas || typeof redraw !== "function") return;
+    canvasRedraws.push(redraw);
+    let lastWidth = 0;
+    let lastHeight = 0;
+    let lastDpr = 0;
+    const redrawIfNeeded = () => {
+      const nextWidth = canvas.clientWidth;
+      const nextHeight = canvas.clientHeight;
+      const nextDpr = window.devicePixelRatio || 1;
+      if (nextWidth === lastWidth && nextHeight === lastHeight && nextDpr === lastDpr) return;
+      lastWidth = nextWidth;
+      lastHeight = nextHeight;
+      lastDpr = nextDpr;
+      redraw();
+    };
+    if (typeof ResizeObserver === "function") {
+      const observer = new ResizeObserver(() => {
+        redrawIfNeeded();
+      });
+      observer.observe(canvas);
+    } else {
+      window.addEventListener("resize", redrawIfNeeded);
+    }
+    watchDevicePixelRatio(redrawIfNeeded);
   }
 
   function drawAxes(context, width, height, xLabel, yLabel) {
     context.strokeStyle = "#cfd8d1";
     context.lineWidth = 1;
     context.beginPath();
-    context.moveTo(48, 16);
+    context.moveTo(48, 36);
     context.lineTo(48, height - 34);
     context.lineTo(width - 16, height - 34);
     context.stroke();
     context.fillStyle = "#617067";
-    context.font = "13px system-ui, sans-serif";
-    context.fillText(xLabel, width - 92, height - 10);
+    context.font = CANVAS_FONT;
+    context.fillText(xLabel, Math.max(52, width - 108), height - 10);
     context.fillText(yLabel, 8, 20);
+  }
+
+  function drawLegend(context, width, items) {
+    context.font = width < 520 ? '11px "Source Serif 4", "Songti SC", "Noto Serif CJK SC", Georgia, serif' : CANVAS_FONT;
+    let x = Math.max(56, width - 12);
+    items.slice().reverse().forEach((item) => {
+      const labelWidth = context.measureText(item.label).width;
+      x -= labelWidth;
+      context.fillStyle = "#3d4b44";
+      context.fillText(item.label, x, 16);
+      x -= width < 520 ? 22 : 28;
+      context.strokeStyle = item.color;
+      context.lineWidth = 2;
+      context.setLineDash(item.dash || []);
+      context.beginPath();
+      context.moveTo(x, 12);
+      context.lineTo(x + (width < 520 ? 16 : 22), 12);
+      context.stroke();
+      context.setLineDash([]);
+      x -= 10;
+    });
   }
 
   function initMethodGuide() {
@@ -138,7 +219,6 @@
   function initCoinLab() {
     const output = document.getElementById("coin-output");
     if (!output) return;
-    const chart = canvasContext("coin-canvas");
     let flips = [];
     let random = seededRandom(20260804);
 
@@ -146,14 +226,13 @@
       const heads = flips.reduce((sum, value) => sum + value, 0);
       output.textContent = flips.length
         ? `已抛 ${flips.length} 次；正面 ${heads} 次；样本频率 ${(heads / flips.length).toFixed(3)}。`
-        : "点击按钮开始。红线是理论概率 0.5，蓝线是累计样本频率。";
+        : "点击按钮开始。虚线是理论概率 0.5，实线是累计样本频率。";
+      const chart = canvasContext("coin-canvas");
       if (!chart) return;
-      const { canvas, context } = chart;
-      const width = canvas.width;
-      const height = canvas.height;
+      const { context, width, height } = chart;
       context.clearRect(0, 0, width, height);
       drawAxes(context, width, height, "抛掷次数", "正面频率");
-      const y = (value) => height - 34 - value * (height - 58);
+      const y = (value) => height - 34 - value * (height - 78);
       context.strokeStyle = "#b85f32";
       context.setLineDash([6, 5]);
       context.beginPath();
@@ -161,6 +240,10 @@
       context.lineTo(width - 16, y(0.5));
       context.stroke();
       context.setLineDash([]);
+      drawLegend(context, width, [
+        { label: "理论 0.5", color: "#b85f32", dash: [6, 5] },
+        { label: "样本频率", color: "#326b91" }
+      ]);
       if (flips.length < 2) return;
       let runningHeads = 0;
       context.strokeStyle = "#326b91";
@@ -188,6 +271,7 @@
       random = seededRandom(20260804);
       draw();
     });
+    bindCanvasRedraw("coin-canvas", draw);
     draw();
   }
 
@@ -215,9 +299,7 @@
   function drawSeries(id, values, color, secondValues) {
     const chart = canvasContext(id);
     if (!chart) return;
-    const { canvas, context } = chart;
-    const width = canvas.width;
-    const height = canvas.height;
+    const { context, width, height } = chart;
     context.clearRect(0, 0, width, height);
     drawAxes(context, width, height, "时间", "数值");
     const combined = secondValues ? values.concat(secondValues) : values;
@@ -225,19 +307,29 @@
     const max = Math.max(...combined);
     const span = Math.max(max - min, 0.001);
     const x = (index) => 48 + (index / (values.length - 1)) * (width - 64);
-    const y = (value) => height - 34 - ((value - min) / span) * (height - 58);
-    function line(series, stroke) {
+    const y = (value) => height - 34 - ((value - min) / span) * (height - 78);
+    function line(series, stroke, dash) {
       context.strokeStyle = stroke;
       context.lineWidth = 1.8;
+      context.setLineDash(dash || []);
       context.beginPath();
       series.forEach((value, index) => {
         if (index === 0) context.moveTo(x(index), y(value));
         else context.lineTo(x(index), y(value));
       });
       context.stroke();
+      context.setLineDash([]);
     }
-    if (secondValues) line(secondValues, "#8a948e");
-    line(values, color);
+    if (secondValues) {
+      line(secondValues, "#3d4b44", [6, 4]);
+      line(values, color);
+      drawLegend(context, width, [
+        { label: "真实序列", color: "#3d4b44", dash: [6, 4] },
+        { label: "模拟序列", color: color }
+      ]);
+    } else {
+      line(values, color);
+    }
   }
 
   function initAr1Lab() {
@@ -258,6 +350,7 @@
     }
     rhoInput.addEventListener("input", update);
     sigmaInput.addEventListener("input", update);
+    bindCanvasRedraw("ar-canvas", update);
     update();
   }
 
@@ -265,19 +358,19 @@
     const button = document.getElementById("hill-start");
     if (!button) return;
     const output = document.getElementById("hill-output");
-    const chart = canvasContext("hill-canvas");
     let path = [];
+    let currentPoint = null;
     const objective = (x) => -((x - 2) ** 2) + 5;
 
     function draw(current) {
+      currentPoint = current;
+      const chart = canvasContext("hill-canvas");
       if (!chart) return;
-      const { canvas, context } = chart;
-      const width = canvas.width;
-      const height = canvas.height;
+      const { context, width, height } = chart;
       context.clearRect(0, 0, width, height);
       drawAxes(context, width, height, "候选参数", "目标函数");
       const xScale = (value) => 48 + ((value + 3) / 10) * (width - 64);
-      const yScale = (value) => height - 34 - ((value + 20) / 27) * (height - 58);
+      const yScale = (value) => height - 34 - ((value + 20) / 27) * (height - 78);
       context.strokeStyle = "#326b91";
       context.lineWidth = 2;
       context.beginPath();
@@ -299,6 +392,9 @@
         context.beginPath();
         context.arc(xScale(current), yScale(objective(current)), 7, 0, Math.PI * 2);
         context.fill();
+        context.strokeStyle = "#1d2822";
+        context.lineWidth = 1.5;
+        context.stroke();
       }
     }
 
@@ -322,6 +418,7 @@
       }
       iterate();
     });
+    bindCanvasRedraw("hill-canvas", () => draw(currentPoint));
     draw(null);
   }
 
@@ -329,21 +426,19 @@
     const input = document.getElementById("mle-p");
     if (!input) return;
     const output = document.getElementById("mle-output");
-    const chart = canvasContext("mle-canvas");
     const likelihood = (p) => p ** 7 * (1 - p) ** 3;
     const maximum = likelihood(0.7);
     function update() {
       const p = Number(input.value);
       document.getElementById("mle-p-value").textContent = p.toFixed(2);
       output.textContent = `候选 p=${p.toFixed(2)}；似然核=${likelihood(p).toExponential(3)}；相对最大似然=${(100 * likelihood(p) / maximum).toFixed(1)}%。`;
+      const chart = canvasContext("mle-canvas");
       if (!chart) return;
-      const { canvas, context } = chart;
-      const width = canvas.width;
-      const height = canvas.height;
+      const { context, width, height } = chart;
       context.clearRect(0, 0, width, height);
       drawAxes(context, width, height, "正面概率 p", "相对似然");
       const x = (value) => 48 + value * (width - 64);
-      const y = (value) => height - 34 - value * (height - 58);
+      const y = (value) => height - 34 - value * (height - 78);
       context.strokeStyle = "#326b91";
       context.lineWidth = 2;
       context.beginPath();
@@ -354,16 +449,44 @@
         else context.lineTo(x(candidate), pointY);
       }
       context.stroke();
+      context.strokeStyle = "#b85f32";
+      context.lineWidth = 1.4;
+      context.setLineDash([5, 4]);
+      context.beginPath();
+      context.moveTo(x(p), 36);
+      context.lineTo(x(p), height - 34);
+      context.stroke();
+      context.setLineDash([]);
+      context.strokeStyle = "#1d4a3c";
+      context.lineWidth = 2;
+      context.beginPath();
+      context.arc(x(0.7), y(1), 6, 0, Math.PI * 2);
+      context.stroke();
       context.fillStyle = "#b85f32";
       context.beginPath();
-      context.arc(x(p), y(likelihood(p) / maximum), 7, 0, Math.PI * 2);
+      context.arc(x(p), y(likelihood(p) / maximum), 6, 0, Math.PI * 2);
       context.fill();
+      context.font = CANVAS_FONT;
+      const currentLabel = `p=${p.toFixed(2)}`;
+      const currentLabelWidth = context.measureText(currentLabel).width;
+      let labelX = x(p) + 10;
+      if (labelX + currentLabelWidth > width - 16) labelX = x(p) - currentLabelWidth - 10;
+      let labelY = y(likelihood(p) / maximum) - 10;
+      if (labelY < 48 || Math.abs(p - 0.7) < 0.04) labelY = y(likelihood(p) / maximum) + 18;
+      context.fillStyle = "#b85f32";
+      context.fillText(currentLabel, labelX, labelY);
+      drawLegend(context, width, [
+        { label: "似然曲线", color: "#326b91" },
+        { label: "当前 p", color: "#b85f32", dash: [5, 4] },
+        { label: "最大值", color: "#1d4a3c" }
+      ]);
     }
     input.addEventListener("input", update);
     document.getElementById("mle-auto").addEventListener("click", () => {
       input.value = "0.70";
       update();
     });
+    bindCanvasRedraw("mle-canvas", update);
     update();
   }
 
@@ -407,6 +530,7 @@
     });
     rhoInput.addEventListener("input", update);
     sigmaInput.addEventListener("input", update);
+    bindCanvasRedraw("smm-canvas", update);
     update();
   }
 
@@ -417,7 +541,6 @@
     const subsidyInput = document.getElementById("mech-subsidy");
     const estimateOutput = document.getElementById("mech-estimate-output");
     const policyOutput = document.getElementById("mech-policy-output");
-    const chart = canvasContext("mech-canvas");
     const random = seededRandom(20260804);
     const observations = [];
     const trueParameters = { alpha: -1.4, beta: 0.75 };
@@ -466,14 +589,13 @@
     }
 
     function drawPolicy(alpha, beta, currentSubsidy) {
+      const chart = canvasContext("mech-canvas");
       if (!chart) return;
-      const { canvas, context } = chart;
-      const width = canvas.width;
-      const height = canvas.height;
+      const { context, width, height } = chart;
       context.clearRect(0, 0, width, height);
       drawAxes(context, width, height, "补贴率", "预测采纳率");
       const x = (value) => 48 + (value / 0.5) * (width - 64);
-      const y = (value) => height - 34 - value * (height - 58);
+      const y = (value) => height - 34 - value * (height - 78);
       context.strokeStyle = "#326b91";
       context.lineWidth = 2.5;
       context.beginPath();
@@ -538,6 +660,7 @@
     alphaInput.addEventListener("input", update);
     betaInput.addEventListener("input", update);
     subsidyInput.addEventListener("input", update);
+    bindCanvasRedraw("mech-canvas", update);
     update();
   }
 

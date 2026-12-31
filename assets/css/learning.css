@@ -616,6 +616,7 @@
   color: var(--learn-blue);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-weight: 800;
+  font-variant-numeric: tabular-nums;
   text-align: right;
 }
 
@@ -634,6 +635,7 @@
   border-radius: 4px;
   font: inherit;
   cursor: pointer;
+  touch-action: manipulation;
 }
 
 .learning-button,
@@ -673,6 +675,7 @@
   color: var(--learn-ink);
   font-family: "SFMono-Regular", Consolas, monospace;
   font-size: 0.86rem;
+  font-variant-numeric: tabular-nums;
   line-height: 1.65;
   white-space: pre-wrap;
 }
