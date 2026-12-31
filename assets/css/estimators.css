@@ -1,0 +1,299 @@
+/* Pilot typography and lab layout for learning/structural-estimation/estimators/.
+   Scoped so the rest of the course and site keep their current chrome. */
+
+.estimators-pilot .course-main {
+  --est-prose: 640px;
+  --est-wide: 800px;
+  --est-ink: #1d2822;
+  --est-muted: #4f5d55;
+  font-family: var(--serif);
+  color: var(--est-ink);
+}
+
+.estimators-pilot .course-hero {
+  margin-bottom: 3.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+.estimators-pilot .course-hero h1 {
+  max-width: var(--est-prose);
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.estimators-pilot .course-hero p {
+  max-width: var(--est-prose);
+  color: var(--est-muted);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.estimators-pilot .content-section {
+  margin: 0 0 4.25rem;
+}
+
+.estimators-pilot .content-section > h2 {
+  max-width: var(--est-prose);
+  margin: 0 0 0.55rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  color: var(--est-ink);
+  font-family: var(--serif);
+  font-size: clamp(1.45rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.28;
+}
+
+.estimators-pilot .content-section > h3,
+.estimators-pilot .lab h3,
+.estimators-pilot .concept-card h2 {
+  font-family: var(--serif);
+}
+
+.estimators-pilot .content-section p,
+.estimators-pilot .content-section li {
+  max-width: var(--est-prose);
+  color: var(--est-muted);
+  line-height: 1.82;
+}
+
+.estimators-pilot .content-section p {
+  margin: 0 0 1.05em;
+}
+
+.estimators-pilot .content-section ul,
+.estimators-pilot .content-section ol {
+  max-width: var(--est-prose);
+}
+
+.estimators-pilot .section-kicker {
+  margin: 2.6rem 0 0.45rem;
+}
+
+.estimators-pilot .content-section:first-of-type .section-kicker,
+.estimators-pilot .course-hero + .content-section .section-kicker {
+  margin-top: 0;
+}
+
+.estimators-pilot code {
+  font-size: 0.875em;
+  font-variant-numeric: tabular-nums;
+}
+
+.estimators-pilot .formula-box,
+.estimators-pilot .table-wrap,
+.estimators-pilot .lab,
+.estimators-pilot .pathway-strip,
+.estimators-pilot .concept-grid {
+  max-width: var(--est-wide);
+}
+
+.estimators-pilot .formula-box {
+  margin: 1.35rem 0 1.5rem;
+  padding: 0.15rem 0 0.15rem 1rem;
+  border: 0;
+  border-left: 2px solid #c5d2c8;
+  background: transparent;
+  color: var(--est-ink);
+  font-size: 0.92rem;
+}
+
+.estimators-pilot .table-wrap {
+  margin: 1.4rem 0 1.6rem;
+  border: 0;
+  background: transparent;
+}
+
+.estimators-pilot .learning-table {
+  min-width: 640px;
+  font-family: var(--serif);
+  font-size: 0.95rem;
+}
+
+.estimators-pilot .learning-table caption {
+  padding: 0 0 0.7rem;
+  font-weight: 600;
+}
+
+.estimators-pilot .learning-table th,
+.estimators-pilot .learning-table td {
+  padding: 0.7rem 0.85rem 0.7rem 0;
+  border-top: 1px solid #e4ebe5;
+  background: transparent;
+}
+
+.estimators-pilot .learning-table th {
+  color: var(--est-ink);
+  font-weight: 600;
+}
+
+.estimators-pilot .callout,
+.estimators-pilot .callout.warning,
+.estimators-pilot .callout.blue {
+  max-width: var(--est-prose);
+  margin: 1.45rem 0;
+  padding: 0.1rem 0 0.1rem 0.95rem;
+  border: 0;
+  border-left: 2px solid #8aa396;
+  background: transparent;
+  color: var(--est-muted);
+}
+
+.estimators-pilot .callout strong {
+  color: var(--est-ink);
+}
+
+.estimators-pilot .pathway-strip {
+  gap: 1.4rem 1.6rem;
+  margin: 1.5rem 0 1.8rem;
+}
+
+.estimators-pilot .path-step {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.estimators-pilot .path-step::after {
+  right: -1.05rem;
+  color: #8aa396;
+  font-weight: 600;
+}
+
+.estimators-pilot .path-step strong {
+  color: var(--est-ink);
+  font-family: var(--serif);
+}
+
+.estimators-pilot .concept-grid {
+  gap: 1.7rem 2rem;
+  margin: 1.4rem 0 0.4rem;
+}
+
+.estimators-pilot .concept-card {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.estimators-pilot .concept-card h2 {
+  margin: 0.2rem 0 0.4rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+}
+
+.estimators-pilot .concept-card .concept-tag {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  background: transparent;
+  color: #6a7a70;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.estimators-pilot .lab {
+  margin: 1.8rem 0 1.6rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.estimators-pilot .lab h3 {
+  max-width: var(--est-prose);
+  margin: 0.15rem 0 0.9rem;
+  font-size: 1.18rem;
+  font-weight: 600;
+}
+
+.estimators-pilot .lab canvas {
+  width: 100%;
+  max-width: var(--est-wide);
+  height: auto;
+  margin: 0 0 0.85rem;
+  border: 0;
+  background: #fff;
+  aspect-ratio: 760 / 260;
+}
+
+.estimators-pilot .lab-output {
+  max-width: var(--est-wide);
+  min-height: 3.5em;
+  margin: 0 0 1.05rem;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--est-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.estimators-pilot #mle-output {
+  min-height: 4.8em;
+}
+
+.estimators-pilot #smm-output {
+  min-height: 6.8em;
+}
+
+.estimators-pilot .control-row {
+  max-width: var(--est-wide);
+  margin: 0.7rem 0;
+}
+
+.estimators-pilot .control-row input[type="range"] {
+  touch-action: pan-y;
+}
+
+.estimators-pilot .control-value,
+.estimators-pilot .lab-output,
+.estimators-pilot .progress-copy {
+  font-variant-numeric: tabular-nums;
+}
+
+.estimators-pilot .button-row {
+  max-width: var(--est-wide);
+  margin: 0.85rem 0 0;
+}
+
+.estimators-pilot .learning-button,
+.estimators-pilot .completion-button {
+  touch-action: manipulation;
+}
+
+.estimators-pilot .module-footer {
+  max-width: var(--est-wide);
+  margin-top: 3.4rem;
+  padding-top: 1.6rem;
+  border-top: 0;
+}
+
+.estimators-pilot .module-footer p {
+  max-width: var(--est-prose);
+}
+
+@media (max-width: 760px) {
+  .estimators-pilot .course-hero h1 {
+    font-size: clamp(1.85rem, 8.4vw, 2.45rem);
+  }
+
+  .estimators-pilot .content-section {
+    margin-bottom: 3.3rem;
+  }
+
+  .estimators-pilot .pathway-strip,
+  .estimators-pilot .concept-grid {
+    gap: 1.35rem;
+  }
+
+  .estimators-pilot .path-step::after {
+    display: none;
+  }
+
+  .estimators-pilot .learning-table {
+    min-width: 560px;
+  }
+}

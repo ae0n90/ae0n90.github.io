@@ -5,9 +5,10 @@
     <title>4. 估计方法：MLE、GMM、SMM 与间接推断 | 结构估计入门</title>
     <meta name="description" content="最大似然估计、广义矩估计、模拟矩估计与间接推断的原理与比较。">
     <link rel="canonical" href="https://900112.xyz/learning/structural-estimation/estimators/">
-    <link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/learning.css">
+    <link rel="preload" href="../../../assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="../../../assets/css/site.css"><link rel="stylesheet" href="../../../assets/css/learning.css"><link rel="stylesheet" href="../../../assets/css/estimators.css">
   </head>
-  <body>
+  <body class="estimators-pilot">
     <header class="site-header"><a class="brand" href="../../../">Xiaoshi Zhou</a><nav class="nav" aria-label="Primary navigation"><a href="../../../about/">About</a><a href="../../../research/">Research</a><a href="../../../publications/">Publications</a><a href="../../../teaching/">Teaching</a><a href="../../../metrics/">Metrics</a><a href="../../../resources/">Resources</a><a aria-current="page" href="../../">AI Learning</a><a href="../../../cv/">CV</a></nav></header>
     <div class="course-shell">
       <aside class="course-sidebar" aria-label="课程目录"><span class="course-label">Structural estimation</span><h2>结构估计入门</h2><div class="course-progress"><div class="progress-track" aria-hidden="true"><div class="progress-value" data-course-progress-bar></div></div><div class="progress-copy" data-course-progress>已完成 0 / 7 个模块</div></div><ol class="course-nav"><li><a href="../"><span class="nav-index">⌂</span><span>课程首页</span></a></li><li><a data-course-nav-module="why" href="../why-structure/"><span class="nav-index"><span>1</span></span><span>何时需要结构模型</span></a></li><li><a data-course-nav-module="model" href="../model-building/"><span class="nav-index"><span>2</span></span><span>模型的设定</span></a></li><li><a data-course-nav-module="math" href="../math-foundations/"><span class="nav-index"><span>3</span></span><span>数学预备知识</span></a></li><li><a aria-current="page" data-course-nav-module="estimators" href="./"><span class="nav-index"><span>4</span></span><span>估计方法</span></a></li><li><a data-course-nav-module="cases" href="../development-cases/"><span class="nav-index"><span>5</span></span><span>发展经济学中的应用</span></a></li><li><a data-course-nav-module="hands-on" href="../hands-on/"><span class="nav-index"><span>6</span></span><span>实例：农机服务采纳模型</span></a></li><li><a href="../step-by-step/"><span class="nav-index"><span>6A</span></span><span>logit 结构模型的推导与估计</span></a></li><li><a href="../sem-bridge/"><span class="nav-index"><span>6B</span></span><span>结构方程模型</span></a></li><li><a data-course-nav-module="next" href="../next-steps/"><span class="nav-index"><span>7</span></span><span>自测与阅读建议</span></a></li></ol></aside>
@@ -48,8 +49,10 @@
           <div class="formula-box">L(p) = p⁷(1-p)³，　log L(p) = 7 log p + 3 log(1-p)</div>
           <p>若只记录“7 正 3 反”而不管顺序，还要乘以组合数 C(10,7)。组合数与 p 无关，因此最大值点仍为 p=0.7，只是似然函数的数值不同。</p>
           <div class="lab"><p class="lab-label">实验 1</p><h3>似然函数随 p 的变化</h3>
+            <canvas id="mle-canvas" width="760" height="260" role="img" aria-label="硬币正面概率与相对似然曲线。实线为似然曲线，虚线标出当前候选 p，空心圆标出最大值点。"></canvas>
+            <div class="lab-output" id="mle-output" aria-live="polite"></div>
             <div class="control-row"><label for="mle-p">候选正面概率 p</label><input id="mle-p" type="range" min="0.01" max="0.99" step="0.01" value="0.45"><span class="control-value" id="mle-p-value">0.45</span></div>
-            <div class="button-row"><button class="learning-button" id="mle-auto" type="button">求最大值</button></div><div class="lab-output" id="mle-output" aria-live="polite"></div><canvas id="mle-canvas" width="760" height="260" role="img" aria-label="硬币正面概率与相对似然曲线"></canvas>
+            <div class="button-row"><button class="learning-button" id="mle-auto" type="button">求最大值</button></div>
           </div>
           <p>二元 logit 模型的似然函数是每个农户实际选择的概率之积（计算时取对数后相加），原理与上例相同。选择概率由效用函数与随机项的分布假设推导得到。</p>
         </section>
@@ -71,9 +74,11 @@
           <div class="formula-box">m_data = 数据矩，　m_sim(θ) = 模拟矩<br>Q(θ) = [m_data - m_sim(θ)]′ W [m_data - m_sim(θ)]</div>
           <p>下例用 AR(1) 序列的标准差和一阶自相关系数估计 ρ 与 σ。两个参数都会影响这两个矩，识别依赖于参数到矩的整个映射，而不是每个矩各对应一个参数。</p>
           <div class="lab"><p class="lab-label">实验 2</p><h3>用 SMM 估计 AR(1) 参数</h3>
+            <canvas id="smm-canvas" width="760" height="260" role="img" aria-label="真实与模拟 AR1 序列对比。虚线为真实序列，实线为模拟序列。"></canvas>
+            <div class="lab-output" id="smm-output" aria-live="polite"></div>
             <div class="control-row"><label for="smm-rho">ρ（候选持久性）</label><input id="smm-rho" type="range" min="0.35" max="0.96" step="0.01" value="0.55"><span class="control-value" id="smm-rho-value">0.55</span></div>
             <div class="control-row"><label for="smm-sigma">σ（候选冲击标准差）</label><input id="smm-sigma" type="range" min="0.1" max="0.55" step="0.01" value="0.42"><span class="control-value" id="smm-sigma-value">0.42</span></div>
-            <div class="button-row"><button class="learning-button" id="smm-search" type="button">网格搜索最小矩距离</button></div><div class="lab-output" id="smm-output" aria-live="polite"></div><canvas id="smm-canvas" width="760" height="260" role="img" aria-label="真实与模拟 AR1 序列对比"></canvas>
+            <div class="button-row"><button class="learning-button" id="smm-search" type="button">网格搜索最小矩距离</button></div>
           </div>
           <div class="callout blue"><strong>共同随机数：</strong>在不同候选参数下使用同一组模拟冲击，可以避免目标函数因模拟噪声而不规则跳动。实际研究中还应检查模拟次数对估计结果的影响。</div>
         </section>
