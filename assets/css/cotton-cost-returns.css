@@ -1,0 +1,67 @@
+/* Components used only by reports/cotton-cost-returns/.
+   Everything else comes from grain-cost-returns.css. */
+
+.cotton-report .sec-lead { color: var(--g-ink); font-size: 1.04rem; }
+
+.cotton-report .strategy-grid,
+.cotton-report .paradox-box {
+  width: min(100%, var(--g-prose));
+  margin: 1.5rem auto 1.8rem;
+}
+.cotton-report .strategy-grid { display: grid; gap: 1.6rem; }
+.cotton-report .strat-card { padding-top: 1rem; border-top: 1px solid var(--g-line); }
+.cotton-report .strat-kicker {
+  color: var(--g-accent);
+  font-family: var(--sans);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.cotton-report .strat-metric { margin: 0.25rem 0 0.45rem; color: var(--g-muted); font-size: 0.92rem; }
+.cotton-report .strat-card p { margin: 0; font-size: 0.98rem; }
+
+.cotton-report .paradox-box { padding-left: 0.95rem; border-left: 2px solid var(--g-accent); }
+.cotton-report .paradox-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.4rem;
+  color: var(--g-ink);
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+.cotton-report .paradox-box p { font-size: 0.98rem !important; }
+.cotton-report .paradox-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cotton-report .paradox-item small,
+.cotton-report .paradox-item span { display: block; color: var(--g-muted); font-size: 0.82rem; line-height: 1.5; }
+.cotton-report .paradox-item b { color: var(--g-ink); font-size: 1.2rem; font-weight: 600; }
+
+.cotton-report .fig-top .fig-tools { margin: 0.7rem 0 0; }
+.cotton-report .bridge-controls,
+.cotton-report .prov-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem 1rem;
+  margin: 0.45rem 0;
+  color: var(--g-muted);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+}
+.cotton-report .bridge-controls select {
+  padding: 0.2rem 0.4rem;
+  border: 1px solid var(--g-line-strong);
+  background: var(--g-sheet);
+  color: var(--g-ink);
+  font: inherit;
+}
+.cotton-report .prov-lbl { color: var(--g-ink); font-weight: 650; }
+.cotton-report .prov-nat { cursor: pointer; }
+.cotton-report .bridge-sum { margin: 0.6rem 0 0.8rem; color: var(--g-muted); font-size: 0.9rem; line-height: 1.65; }
+.cotton-report table.fixed-wrap thead th { white-space: normal; }
+.cotton-report .cite-list a { overflow-wrap: anywhere; }
+
+@media (max-width: 560px) {
+  .cotton-report .paradox-grid { grid-template-columns: 1fr; }
+}

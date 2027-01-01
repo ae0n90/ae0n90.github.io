@@ -35,15 +35,16 @@ Then open <http://localhost:8000>.
 - `publications/index.html`: selected publications
 - `reports/index.html`: 数据与报告
 - `reports/grain-cost-returns/`: interactive report on grain production costs and returns (generated file, no data downloads)
-- `teaching/index.html`: courses, course materials, and advising
+- `reports/cotton-cost-returns/`: interactive report on cotton production costs and returns (generated file, no data downloads); shares `assets/css/grain-cost-returns.css`
+- `teaching/index.html`: courses, course materials, student learning tools, and advising
 - `agpolicy/`: 《农业政策概论》 HTML lecture decks
-- `methods/index.html`: 方法与笔记, including econometrics notes, tutorials, and tools
+- `methods/index.html`: 方法与笔记, including econometrics notes and the structural estimation tutorial
 - `metrics/first-stage-f/`: first essay in Chinese; `metrics/first-stage-f/en/` is the English version. Math uses self-hosted KaTeX in `assets/vendor/katex/`
 - `metrics/good-and-bad-controls/`: second essay in Chinese; `metrics/good-and-bad-controls/en/` is the English version. Path diagrams are drawn by `assets/js/path-diagrams.js`, with stacked SVG fallbacks in `assets/images/metrics/`
 - `metrics/en/`: English notes index
 - `learning/structural-estimation/`: seven-module structural estimation course
 - `cv/index.html`: CV and external profile links
-- Old URLs `/learning/`, `/learning/grain-cost-returns/`, `/metrics/`, and `/resources/` redirect to the new Reports and Methods pages
+- Old URLs `/learning/`, `/learning/grain-cost-returns/`, `/learning/cotton-cost-returns/`, `/metrics/`, and `/resources/` redirect to the new Reports and Methods pages
 - `assets/css/site.css`: site design
 - Homepage "Recent" list: built by `assets/js/site.js` from items on the Research and Publications pages that carry a `data-date="YYYY-MM-DD"` attribute; items drop off automatically after three months
 - `assets/fonts/`: self-hosted Source Serif 4 (SIL OFL 1.1), so no external font host is needed in mainland China
