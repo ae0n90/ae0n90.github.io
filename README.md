@@ -40,6 +40,7 @@ Then open <http://localhost:8000>.
 - `resources/index.html`: replication and teaching resources
 - `learning/index.html`: AI-assisted topic learning hub
 - `learning/structural-estimation/`: seven-module structural estimation course
+- `learning/grain-cost-returns/`: interactive report on grain production costs and returns (generated file, no data downloads)
 - `cv/index.html`: CV and external profile links
 - `assets/css/site.css`: site design
 - Homepage "Recent" list: built by `assets/js/site.js` from items on the Research and Publications pages that carry a `data-date="YYYY-MM-DD"` attribute; items drop off automatically after three months
