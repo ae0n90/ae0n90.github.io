@@ -11,244 +11,30 @@
 <meta property="og:description" content="基于《全国农产品成本收益资料汇编》的1990–2025年粮食成本收益交互报告：成本结构、LMDI分解、品种与分省差异、中美比较。">
 <meta property="og:url" content="https://900112.xyz/learning/grain-cost-returns/">
 <title>中国粮食生产成本收益变化趋势（1990–2025） | AI Learning</title>
-<style>
-:root {
-  --navy: #16324F;
-  --navy-dark: #0E2238;
-  --teal: #216E75;
-  --amber: #B87B1E;
-  --terra: #B5493E;
-  --ink: #1A2530;
-  --body: #2C3947;
-  --muted: #667584;
-  --line: #E3E8EE;
-  --line-strong: #CBD5E0;
-  --bg: #F3F5F7;
-  --paper: #FFFFFF;
-  --soft: #F8FAFC;
-  --teal-soft: #F2F8F8;
-  --amber-soft: #FDF8EE;
-  --navy-soft: #F3F6FA;
-  --serif: "Songti SC", "Noto Serif SC", "STSong", "Source Han Serif SC", Georgia, serif;
-  --sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, sans-serif;
-}
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0; background: var(--bg); color: var(--body);
-  font-family: var(--sans); font-size: 15.5px; line-height: 1.88;
-  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
-}
-a { color: var(--navy); text-decoration: none; }
-
-/* 顶部阅读进度条 */
-.read-progress { position: fixed; top: 0; left: 0; width: 0%; height: 3px; background: linear-gradient(90deg, var(--teal), var(--navy)); z-index: 100; transition: width .08s linear; }
-
-/* 主网格：精致侧栏 + 舒展内容区 */
-.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); max-width: 1400px; margin: 0 auto; background: var(--paper); box-shadow: 0 0 32px rgba(14,34,56,.05); min-height: 100vh; }
-
-/* 侧边目录：克制纸感 */
-.sidebar { position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #FAFBFD; border-right: 1px solid var(--line); padding: 28px 16px 28px; display: flex; flex-direction: column; }
-.side-brand { font-family: var(--serif); font-size: 15px; font-weight: 700; color: var(--navy); letter-spacing: .04em; padding: 0 8px 14px; border-bottom: 1px solid var(--line-strong); margin-bottom: 14px; }
-.side-brand small { display: block; font-family: var(--sans); font-weight: 400; color: var(--muted); font-size: 11px; letter-spacing: .02em; margin-top: 4px; }
-.sidebar nav { flex: 1; }
-.sidebar nav a { display: block; padding: 6px 10px 6px 11px; border-left: 2px solid transparent; border-radius: 0 5px 5px 0; color: #4A5B6D; font-size: 12.8px; line-height: 1.48; margin-bottom: 2px; transition: all .14s ease; }
-.sidebar nav a:hover { background: #EEF3F8; color: var(--navy); }
-.sidebar nav a.active { background: #EAF1F7; border-left-color: var(--teal); color: var(--navy); font-weight: 700; }
-.sidebar nav a.lvl2 { padding-left: 22px; font-size: 11.8px; color: #718191; }
-.sidebar nav a.lvl2.active { color: var(--teal); background: #F1F7F8; }
-.side-actions { margin-top: 16px; padding: 14px 6px 0; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 7px; }
-.side-tip { font-size: 10.8px; color: #8A97A5; line-height: 1.55; margin-top: 2px; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 5px; border: 1px solid #CFD9E3; background: #fff; color: var(--navy); border-radius: 5px; padding: 6px 12px; font-size: 12px; font-weight: 500; cursor: pointer; font-family: inherit; transition: all .14s ease; }
-.btn:hover { border-color: var(--navy); background: var(--navy-soft); }
-.btn.active, .btn-primary { background: var(--navy); color: #fff; border-color: var(--navy); }
-.btn-primary:hover { background: var(--navy-dark); }
-.btn-sm { padding: 4px 10px; font-size: 11.8px; border-radius: 4px; }
-.mobile-nav { display: none; }
-
-.main { min-width: 0; padding-bottom: 84px; }
-
-/* 封面区：出版物编排感 */
-.hero { background: linear-gradient(135deg, #102438 0%, #173552 62%, #1E4964 100%); color: #fff; padding: 50px 56px 64px; position: relative; border-top: 4px solid var(--amber); }
-.hero-kicker { font-size: 11.8px; letter-spacing: .12em; text-transform: uppercase; color: #A9C2D8; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
-.hero-kicker::before { content: ""; display: inline-block; width: 22px; height: 2px; background: var(--amber); }
-.hero h1 { margin: 0 0 14px; font-family: var(--serif); font-size: 34px; line-height: 1.32; letter-spacing: .015em; font-weight: 700; color: #fff; max-width: 880px; }
-.hero-sub { font-size: 15.5px; color: #D4E1EE; margin: 0 0 26px; max-width: 820px; line-height: 1.72; font-weight: 400; }
-.hero-meta { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 22px; border-top: 1px solid rgba(255,255,255,.16); padding-top: 18px; font-size: 12px; color: #C2D3E3; }
-.hero-meta div { line-height: 1.55; }
-.hero-meta b { display: block; color: #8FAAC3; font-size: 10.8px; font-weight: 600; letter-spacing: .05em; margin-bottom: 2px; }
-
-/* 关键指标带：宽敞的 3x2 矩阵，杜绝标题折字 */
-.kpi-band { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; padding: 0 56px; margin-top: -34px; position: relative; z-index: 3; }
-.kpi { background: #fff; border: 1px solid var(--line); border-top: 3px solid var(--navy); border-radius: 7px; padding: 16px 18px 14px; box-shadow: 0 8px 22px rgba(14,34,56,.06); display: flex; flex-direction: column; justify-content: space-between; }
-.kpi.teal { border-top-color: var(--teal); } .kpi.terra { border-top-color: var(--terra); } .kpi.amber { border-top-color: var(--amber); }
-.kpi-label { font-size: 12.2px; color: var(--muted); font-weight: 500; line-height: 1.4; }
-.kpi-val { font-size: 26px; font-weight: 800; color: var(--navy); margin: 6px 0 4px; line-height: 1.15; font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
-.kpi.terra .kpi-val { color: var(--terra); }
-.kpi.teal .kpi-val { color: var(--teal); }
-.kpi-val small { font-size: 12.5px; font-weight: 600; color: var(--muted); margin-left: 3px; }
-.kpi-sub { font-size: 11.8px; color: #5C6C7D; line-height: 1.5; }
-
-/* 内容区：宽图窄文出版级节奏 */
-.content { padding: 24px 56px 0; }
-section { margin-top: 52px; scroll-margin-top: 26px; }
-#summary { margin-top: 34px; }
-
-/* 正文段落与列表控制在舒适的 800px 栏宽（约44字/行） */
-.content p, .content ul.tight, .content ol.tight, .content .callout, .content .formula, .content .timeline { max-width: 820px; }
-
-h2 { font-family: var(--serif); font-size: 25px; color: var(--navy); line-height: 1.38; margin: 0 0 20px; padding-bottom: 12px; border-bottom: 1.5px solid var(--navy); display: flex; align-items: baseline; gap: 12px; font-weight: 700; letter-spacing: .01em; }
-h2 .sec-num { font-family: var(--sans); font-size: 11.5px; color: var(--teal); letter-spacing: .1em; font-weight: 700; text-transform: uppercase; }
-h3 { font-size: 18px; color: var(--navy); margin: 34px 0 12px; padding-left: 11px; border-left: 3px solid var(--teal); line-height: 1.45; font-weight: 700; max-width: 820px; }
-h4 { margin: 0; font-size: 15px; color: var(--navy); font-weight: 700; line-height: 1.45; }
-p { margin: 0 0 14px; text-align: left; }
-ul.tight, ol.tight { margin: 10px 0 18px; padding-left: 20px; }
-ul.tight li, ol.tight li { margin-bottom: 10px; line-height: 1.84; }
-.lead { font-size: 16px; color: var(--ink); line-height: 1.85; padding: 14px 18px; background: var(--soft); border-left: 3px solid var(--navy); border-radius: 0 6px 6px 0; margin-bottom: 22px; }
-strong { color: var(--ink); font-weight: 700; }
-.pos { color: #1A6B67; font-weight: 600; } .neg { color: #B54337; font-weight: 600; } .muted { color: var(--muted); }
-.small { font-size: 12px; color: var(--muted); }
-
-/* 核心发现：2x3 网格卡片，一屏总览 */
-.summary-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 16px 0 22px; }
-.finding { padding: 16px 18px; background: #FAFBFD; border: 1px solid var(--line); border-radius: 7px; display: flex; flex-direction: column; gap: 7px; transition: border-color .15s ease; }
-.finding:hover { border-color: #C3D0DD; }
-.finding-head { display: flex; align-items: baseline; gap: 9px; }
-.finding-num { font-family: Georgia, serif; font-size: 13px; font-weight: 700; color: var(--teal); letter-spacing: .04em; flex-shrink: 0; }
-.finding h4 { font-size: 14.5px; color: var(--navy); line-height: 1.45; }
-.finding p { margin: 0; font-size: 13.6px; line-height: 1.76; color: #394858; max-width: none; }
-
-/* 提示框：克制眉标风格 */
-.callout { border-radius: 0 6px 6px 0; padding: 15px 20px; margin: 20px 0 22px; font-size: 14px; line-height: 1.82; }
-.callout p:last-child, .callout ul:last-child { margin-bottom: 0; }
-.callout .ct { font-weight: 700; margin-bottom: 7px; font-size: 13.5px; letter-spacing: .02em; display: flex; align-items: center; gap: 8px; }
-.ct-tag { font-size: 11px; letter-spacing: .06em; padding: 1px 6px; border-radius: 3px; font-weight: 700; }
-.callout.insight { background: var(--teal-soft); border-left: 3px solid var(--teal); }
-.callout.insight .ct { color: #19565C; }
-.callout.insight .ct-tag { background: rgba(33,110,117,.12); color: #19565C; }
-.callout.broker { background: var(--navy-soft); border-left: 3px solid var(--navy); }
-.callout.broker .ct { color: var(--navy); }
-.callout.broker .ct-tag { background: rgba(22,50,79,.10); color: var(--navy); }
-.callout.warn { background: var(--amber-soft); border-left: 3px solid var(--amber); }
-.callout.warn .ct { color: #8A5A10; }
-.callout.warn .ct-tag { background: rgba(184,123,30,.14); color: #8A5A10; }
-
-.formula { background: #FAFBFD; border: 1px solid var(--line); border-radius: 6px; padding: 13px 18px; margin: 14px 0 18px; font-family: var(--serif); font-size: 15px; color: var(--ink); text-align: center; line-height: 1.95; }
-p code, li code, .callout code { background: #EFF3F7; color: #244666; padding: 1px 5px; border-radius: 3px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
-
-/* 图表容器：轻边界、宽舒留白 */
-.fig { border: 1px solid var(--line); border-radius: 8px; padding: 18px 20px 14px; margin: 24px 0 28px; background: #fff; break-inside: avoid; }
-.fig-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; flex-wrap: wrap; padding-bottom: 6px; border-bottom: 1px solid #F0F3F6; margin-bottom: 6px; }
-.fig-kicker { color: var(--teal); font-weight: 700; font-size: 13.5px; margin-right: 6px; letter-spacing: .02em; }
-.fig-kicker::after { content: "｜"; color: #C5D0DB; margin-left: 4px; font-weight: 400; }
-.fig-sub { font-size: 12.8px; color: #566677; margin: 5px 0 2px; line-height: 1.62; }
-.fig-tools { display: flex; flex-wrap: wrap; gap: 5px; margin-left: auto; align-self: center; }
-.chart { width: 100%; height: 410px; }
-.chart.tall { height: 515px; }
-.chart.mid { height: 370px; }
-.grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; margin: 24px 0 28px; }
-.grid-2 .fig { min-width: 0; margin: 0; }
-.fig-note { font-size: 11.6px; color: var(--muted); border-top: 1px solid #EFF3F6; padding-top: 8px; margin-top: 4px; line-height: 1.65; }
-
-/* 表格：轻盈三线出版风 */
-.tbl-block { margin: 22px 0 30px; }
-.tbl-title { font-weight: 700; color: var(--navy); font-size: 14.5px; margin-bottom: 9px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.tbl-title .tn { color: var(--teal); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; }
-.tbl-title .tn::after { content: "·"; color: #B8C5D2; margin-left: 6px; }
-.table-wrap { overflow-x: auto; border-top: 2px solid var(--navy); border-bottom: 1.5px solid var(--navy); background: #fff; }
-table { width: 100%; border-collapse: collapse; font-size: 12.6px; line-height: 1.58; font-variant-numeric: tabular-nums; }
-thead th { background: #F4F7FA; color: var(--navy); font-weight: 700; text-align: right; padding: 9px 10px; border-bottom: 1px solid var(--line-strong); white-space: nowrap; position: sticky; top: 0; }
-thead th:first-child, th.l, td.l { text-align: left; }
-tbody td { padding: 7.5px 10px; text-align: right; border-bottom: 1px solid #EEF2F6; color: #2A3949; white-space: nowrap; }
-tbody tr:last-child td { border-bottom: none; }
-tbody tr:nth-child(even) { background: #FAFBFD; }
-tbody tr:hover { background: #F0F5FA; }
-table.fixed-wrap td { white-space: normal; vertical-align: top; line-height: 1.68; }
-table.table-tight { font-size: 11.6px; }
-table.table-tight thead th, table.table-tight tbody td { padding: 6.5px 6px; }
-.tbl-note { font-size: 11.6px; color: var(--muted); margin-top: 7px; line-height: 1.68; max-width: 960px; }
-
-/* 折叠明细 */
-details.app { border: 1px solid var(--line); border-radius: 6px; margin: 16px 0 22px; background: #fff; }
-details.app summary { cursor: pointer; padding: 11px 16px; font-weight: 600; color: var(--navy); background: #F8FAFC; border-radius: 6px; font-size: 13.8px; user-select: none; }
-details.app[open] summary { border-radius: 6px 6px 0 0; border-bottom: 1px solid var(--line); }
-details.app .det-body { padding: 14px 18px 16px; }
-
-/* 七阶段时间轴 */
-.timeline { border-left: 2px solid #D4DFE9; margin: 20px 0 26px 8px; padding-left: 22px; }
-.stage-card { position: relative; padding: 2px 0 18px; }
-.stage-card:last-child { padding-bottom: 2px; }
-.stage-card::before { content: ""; position: absolute; left: -28px; top: 7px; width: 10px; height: 10px; border-radius: 50%; background: #fff; border: 2.5px solid var(--teal); }
-.stage-tag { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; flex-wrap: wrap; }
-.stage-tag b { color: var(--navy); font-size: 14.5px; font-variant-numeric: tabular-nums; }
-.stage-tag span { font-size: 12.5px; color: var(--teal); font-weight: 600; }
-.stage-body { font-size: 14.2px; line-height: 1.82; color: #314152; }
-.stage-body b { color: var(--ink); }
-
-.matrix-pill { display: inline-block; padding: 1px 7px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-right: 4px; }
-.pill-up { background: #E7F4F1; color: #1A685C; } .pill-down { background: #FCECEB; color: #A63C32; } .pill-mid { background: #FDF3DF; color: #8F5E10; } .pill-neu { background: #EEF2F6; color: #4E5E70; }
-
-.footer { margin: 54px 56px 0; padding-top: 20px; border-top: 1px solid var(--line-strong); font-size: 12px; color: var(--muted); line-height: 1.8; max-width: 820px; }
-.refs { font-size: 13px; line-height: 1.82; max-width: 820px; }
-.refs li { margin-bottom: 8px; }
-
-@media (max-width: 1180px) {
-  .hero, .content { padding-left: 34px; padding-right: 34px; }
-  .kpi-band { padding: 0 34px; }
-  .hero-meta { grid-template-columns: repeat(2, 1fr); }
-  .sidebar { width: 212px; }
-  .layout { grid-template-columns: 212px minmax(0,1fr); }
-}
-@media (max-width: 960px) {
-  .layout { display: block; }
-  .sidebar { display: none; }
-  .mobile-nav { display: block; position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.97); border-bottom: 1px solid var(--line); padding: 8px 16px; }
-  .mobile-nav select { width: 100%; padding: 7px 10px; border: 1px solid #C7D3E0; border-radius: 5px; color: var(--navy); font-weight: 600; background: #fff; font-size: 13px; }
-  .hero, .content { padding-left: 20px; padding-right: 20px; }
-  .hero { padding-top: 34px; padding-bottom: 42px; }
-  .hero h1 { font-size: 25px; }
-  .kpi-band { padding: 0 20px; grid-template-columns: repeat(2, 1fr); margin-top: 16px; }
-  .summary-grid, .grid-2 { grid-template-columns: 1fr; }
-  .hero-meta { grid-template-columns: 1fr; }
-  .footer { margin-left: 20px; margin-right: 20px; }
-}
-@media print {
-  body { background: #fff; font-size: 11px; line-height: 1.6; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .layout { display: block; box-shadow: none; max-width: none; }
-  .sidebar, .mobile-nav, .fig-tools, .side-actions, .no-print, .read-progress { display: none !important; }
-  .hero { padding: 22px 24px; } .hero h1 { font-size: 22px; }
-  .kpi-band { padding: 0 24px; margin-top: 12px; grid-template-columns: repeat(3,1fr); }
-  .content { padding: 8px 24px 0; }
-  .content p, .content ul.tight, .content ol.tight, .content .callout, .content .formula, .content .timeline { max-width: none; }
-  h2 { font-size: 16px; margin-top: 20px; break-after: avoid; } h3 { font-size: 13.5px; break-after: avoid; }
-  .chart { height: 310px !important; } .chart.tall { height: 390px !important; }
-  .grid-2, .summary-grid { grid-template-columns: 1fr 1fr; }
-  .fig { padding: 10px 12px; margin: 12px 0; }
-  table { font-size: 10px; } thead th { position: static; }
-  thead { display: table-header-group; }
-  details.app .det-body { display: block !important; }
-}
-.site-bar{display:flex;justify-content:space-between;gap:16px;max-width:1400px;margin:0 auto;padding:10px 20px;background:#fff;border-bottom:1px solid var(--line);font-size:13px}.site-bar a:hover{text-decoration:underline}
-</style>
+<link rel="preload" href="../../assets/fonts/source-serif-4-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<link rel="stylesheet" href="../../assets/css/grain-cost-returns.css">
 </head>
-<body>
+<body class="grain-report">
 <div class="read-progress no-print" id="read-progress"></div>
-<nav class="site-bar no-print" aria-label="站点导航"><a href="../../">Xiaoshi Zhou</a><a href="../">← AI Learning</a></nav>
+<header class="site-header no-print"><a class="brand" href="../../">Xiaoshi Zhou</a><nav class="nav" aria-label="Primary navigation"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../teaching/">Teaching</a><a href="../../metrics/">Metrics</a><a href="../../resources/">Resources</a><a aria-current="page" href="../">AI Learning</a><a href="../../cv/">CV</a></nav></header>
+<nav class="report-crumb no-print" aria-label="面包屑"><a href="https://900112.xyz/">900112.xyz</a><span>/</span><a href="../">learning/</a><span>/</span><span>grain-cost-returns</span></nav>
 <div class="mobile-nav no-print">
-  <select onchange="if(this.value) document.getElementById(this.value).scrollIntoView()">
-    <option value="">跳转到章节…</option>
-    <option value="summary">主要发现</option>
-    <option value="method">一、数据来源与统计口径</option>
-    <option value="longrun">二、1990–2025年收益演变与阶段划分</option>
-    <option value="cost">三、成本结构变迁与要素分解</option>
-    <option value="margin">四、单位成本线、现金收益与价格弹性</option>
-    <option value="variety">五、品种分化与粮豆比价</option>
-    <option value="region">六、区域差异：分省截面与2006–2025年演变</option>
-    <option value="global">七、中美四大粮油成本与盈利比较</option>
-    <option value="broker">八、产业链观察、跟踪框架与数据边界</option>
-    <option value="appendix">附录：数据表、质量核验与参考资料</option>
-  </select>
+  <details>
+    <summary>跳转到章节</summary>
+    <nav>
+      <a href="#summary" data-target="summary">主要发现</a>
+      <a href="#method" data-target="method">一、数据来源与统计口径</a>
+      <a href="#longrun" data-target="longrun">二、1990–2025年收益演变与阶段划分</a>
+      <a href="#cost" data-target="cost">三、成本结构变迁与要素分解</a>
+      <a href="#margin" data-target="margin">四、单位成本线、现金收益与价格弹性</a>
+      <a href="#variety" data-target="variety">五、品种分化与粮豆比价</a>
+      <a href="#region" data-target="region">六、区域差异：分省截面与2006–2025年演变</a>
+      <a href="#global" data-target="global">七、中美四大粮油成本与盈利比较</a>
+      <a href="#broker" data-target="broker">八、产业链观察、跟踪框架与数据边界</a>
+      <a href="#appendix" data-target="appendix">附录：数据表、质量核验与参考资料</a>
+    </nav>
+  </details>
 </div>
 <div class="layout">
   <aside class="sidebar no-print">
@@ -275,11 +61,11 @@ details.app .det-body { padding: 14px 18px 16px; }
     <div class="side-actions">
       <button class="btn btn-sm" onclick="window.print()">打印 / 另存 PDF</button>
       <button class="btn btn-sm" onclick="window.scrollTo({top:0,behavior:'smooth'})">返回顶部</button>
-      <div class="side-tip">图表右上角可保存高清 PNG，多数长序列图支持区间与指标切换。</div>
+      <div class="side-tip">图表可保存高清 PNG，多数长序列图支持区间与指标切换。</div>
     </div>
   </aside>
   <main class="main">
-    <header class="hero" id="top">
+    <header class="report-hero" id="top">
       <div class="hero-kicker">专题研究报告 · 农业经济与大宗商品</div>
       <h1>中国粮食生产成本收益变化趋势：<br>从连续盈利到全成本口径反复亏损</h1>
       <p class="hero-sub">基于《全国农产品成本收益资料汇编》同口径面板的长周期实证、要素分解与产业链观察</p>
@@ -377,10 +163,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 1</span>三种粮食平均亩均产值、总成本与成本利润率（1990–2025）</h4><div class="fig-sub">名义口径下产值与成本同向扩张；切至2025年不变价后，2013年以后成本与产值的间距明显小于此前。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig1_overview" data-action="nom">名义金额（元）</button><button class="btn btn-sm" data-chart-btn="fig1_overview" data-action="real">实际金额（2025年CPI不变价）</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 1</span>三种粮食平均亩均产值、总成本与成本利润率（1990–2025）</h4><div class="fig-sub">名义口径下产值与成本同向扩张；切至2025年不变价后，2013年以后成本与产值的间距明显小于此前。</div></div></div>
       <div id="fig1_overview" data-cid="fig1_overview" class="chart"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig1_overview" data-action="nom">名义金额（元）</button><button class="btn btn-sm" data-chart-btn="fig1_overview" data-action="real">实际金额（2025年CPI不变价）</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。注：实际值以世界银行WDI居民消费价格指数（指标代码FP.CPI.TOTL）折算为2025年不变价，即 实际值_t = 名义值_t × (CPI_2025 / CPI_t)。剔除CPI后仅消除总体消费物价因素，不等同于采用农资或土地租金专项平减指数。虚线标示2004年（稻谷最低收购价启动）与2016年（玉米临储退出）两个政策节点，仅作背景参照。</div>
     </div>
       
@@ -423,10 +208,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 3</span>稻谷、小麦、玉米与三种粮食平均亩均净利润（1990–2025）</h4><div class="fig-sub">小麦在1998–2003年连亏6年，玉米在2015–2019年连亏5年、2024–2025年再亏2年，稻谷仅2022年和2024年为负。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig3_crops_profit" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig3_crops_profit" data-y0="2010">2010–2025</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 3</span>稻谷、小麦、玉米与三种粮食平均亩均净利润（1990–2025）</h4><div class="fig-sub">小麦在1998–2003年连亏6年，玉米在2015–2019年连亏5年、2024–2025年再亏2年，稻谷仅2022年和2024年为负。</div></div></div>
       <div id="fig3_crops_profit" data-cid="fig3_crops_profit" class="chart"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig3_crops_profit" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig3_crops_profit" data-y0="2010">2010–2025</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。横轴为年份，纵轴为每亩净利润（元/亩）。</div>
     </div>
       
@@ -447,11 +231,10 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 4</span>三种粮食平均总成本构成演化（1990–2025）</h4><div class="fig-sub">土地成本占比由6.56%升至26.30%；人工成本占比在2013–2016年居首，2025年降至28.49%。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig4_cost_share" data-action="pct">结构占比（%）</button><button class="btn btn-sm" data-chart-btn="fig4_cost_share" data-action="abs">绝对金额（元/亩）</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 4</span>三种粮食平均总成本构成演化（1990–2025）</h4><div class="fig-sub">土地成本占比由6.56%升至26.30%；人工成本占比在2013–2016年居首，2025年降至28.49%。</div></div></div>
       <div id="fig4_cost_share" data-cid="fig4_cost_share" class="chart"></div>
-      <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。总成本=物质与服务费用+人工成本+土地成本，右上角可切换占比与金额视图。</div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig4_cost_share" data-action="pct">结构占比（%）</button><button class="btn btn-sm" data-chart-btn="fig4_cost_share" data-action="abs">绝对金额（元/亩）</button></span></div>
+      <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。总成本=物质与服务费用+人工成本+土地成本，图下可切换占比与金额视图。</div>
     </div>
       
     <div class="tbl-block">
@@ -477,10 +260,9 @@ details.app .det-body { padding: 14px 18px 16px; }
     </div>
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 6</span>人工成本变动的LMDI因素分解</h4><div class="fig-sub">青绿色柱为综合日工价变动对应的金额，赭红色柱为用工数量变动对应的金额。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig5b_lmdi" data-action="90">1990–2025</button><button class="btn btn-sm" data-chart-btn="fig5b_lmdi" data-action="10">2010–2025</button><button class="btn btn-sm" data-chart-btn="fig5b_lmdi" data-action="20">2020–2025</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 6</span>人工成本变动的LMDI因素分解</h4><div class="fig-sub">青绿色柱为综合日工价变动对应的金额，赭红色柱为用工数量变动对应的金额。</div></div></div>
       <div id="fig5b_lmdi" data-cid="fig5b_lmdi" class="chart mid"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig5b_lmdi" data-action="90">1990–2025</button><button class="btn btn-sm" data-chart-btn="fig5b_lmdi" data-action="10">2010–2025</button><button class="btn btn-sm" data-chart-btn="fig5b_lmdi" data-action="20">2020–2025</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。首末深蓝柱为期初与期末人工成本总额，中间两柱之和等于人工成本净变动额。</div>
     </div></div>
       
@@ -513,10 +295,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 8</span>物质与服务费用重点子项走势（1990–2025）</h4><div class="fig-sub">化肥费2023年以后回落，租赁作业费（以机械作业费为主）长期上升、2025年略降，种子费持续上升。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig7_material" data-action="amt">金额（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig7_material" data-action="share">占物服比重（%）</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 8</span>物质与服务费用重点子项走势（1990–2025）</h4><div class="fig-sub">化肥费2023年以后回落，租赁作业费（以机械作业费为主）长期上升、2025年略降，种子费持续上升。</div></div></div>
       <div id="fig7_material" data-cid="fig7_material" class="chart"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig7_material" data-action="amt">金额（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig7_material" data-action="share">占物服比重（%）</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。租赁作业费为一级汇总项（含机械作业费、排灌费、畜力费），机械作业费以虚线标示，两线不可加总。</div>
     </div>
       
@@ -546,10 +327,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       <div class="grid-2">
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 10</span>三种粮食平均每50公斤售价、总成本与现金成本（1990–2025，元）</h4><div class="fig-sub">2024、2025年售价均低于全成本线、高于现金成本线；2025年两者差距由7.50元缩小到2.19元。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig9_unit_cost" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig9_unit_cost" data-y0="2010">2010–2025</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 10</span>三种粮食平均每50公斤售价、总成本与现金成本（1990–2025，元）</h4><div class="fig-sub">2024、2025年售价均低于全成本线、高于现金成本线；2025年两者差距由7.50元缩小到2.19元。</div></div></div>
       <div id="fig9_unit_cost" data-cid="fig9_unit_cost" class="chart"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig9_unit_cost" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig9_unit_cost" data-y0="2010">2010–2025</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。直接采用表列“每50公斤主产品”块，1990–2025全部为原生电子表数据。</div>
     </div>
     <div class="fig ">
@@ -631,11 +411,10 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 14</span>四类细分稻种亩均净利润走势（1990–2025，元/亩）</h4><div class="fig-sub">中籼稻36年均为正；早籼稻2018–2024年连续为负、2025年转正；晚籼稻2021年以来小幅亏损；粳稻仅2024年为负。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig12_rice_types" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig12_rice_types" data-y0="2010">2010–2025</button><button class="btn btn-sm" data-zoom-btn="fig12_rice_types" data-y0="2015">2015–2025</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 14</span>四类细分稻种亩均净利润走势（1990–2025，元/亩）</h4><div class="fig-sub">中籼稻36年均为正；早籼稻2018–2024年连续为负、2025年转正；晚籼稻2021年以来小幅亏损；粳稻仅2024年为负。</div></div></div>
       <div id="fig12_rice_types" data-cid="fig12_rice_types" class="chart"></div>
-      <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。四种细分稻种均为36年亩均序列，右上角可切换年份窗口。早籼稻2025年原书表间不一致，见表1。</div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-zoom-btn="fig12_rice_types" data-y0="1990">全期 1990–2025</button><button class="btn btn-sm" data-zoom-btn="fig12_rice_types" data-y0="2010">2010–2025</button><button class="btn btn-sm" data-zoom-btn="fig12_rice_types" data-y0="2015">2015–2025</button></span></div>
+      <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。四种细分稻种均为36年亩均序列，图下可切换年份窗口。早籼稻2025年原书表间不一致，见表1。</div>
     </div>
       
     <div class="tbl-block">
@@ -677,10 +456,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 16</span>2025年20个玉米主产省成本收益格局（可切换条形/散点）</h4><div class="fig-sub">7省盈利，新疆、辽宁、内蒙古居前；切换散点图（气泡大小对应人工成本），可对照各省土地成本与净利润。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig13_corn_region" data-action="bar">省份净利润排序（条形）</button><button class="btn btn-sm" data-chart-btn="fig13_corn_region" data-action="scatter">土地成本×利润散点</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 16</span>2025年20个玉米主产省成本收益格局（可切换条形/散点）</h4><div class="fig-sub">7省盈利，新疆、辽宁、内蒙古居前；切换散点图（气泡大小对应人工成本），可对照各省土地成本与净利润。</div></div></div>
       <div id="fig13_corn_region" data-cid="fig13_corn_region" class="chart tall"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig13_corn_region" data-action="bar">省份净利润排序（条形）</button><button class="btn btn-sm" data-chart-btn="fig13_corn_region" data-action="scatter">土地成本×利润散点</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。2026版分省表，散点图悬停可查看单产与现金收益。</div>
     </div>
       
@@ -705,10 +483,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 19</span>2006–2025年玉米核心8省要素成本与盈利演变</h4><div class="fig-sub">2025年黑龙江、吉林、新疆土地成本为2006年的5.2–6.6倍，且低于2024年；贵州、四川人工成本为685–1060元。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig14c_corn_panel" data-action="land">土地成本（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig14c_corn_panel" data-action="labor">人工成本（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig14c_corn_panel" data-action="profit">亩净利润（元/亩）</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 19</span>2006–2025年玉米核心8省要素成本与盈利演变</h4><div class="fig-sub">2025年黑龙江、吉林、新疆土地成本为2006年的5.2–6.6倍，且低于2024年；贵州、四川人工成本为685–1060元。</div></div></div>
       <div id="fig14c_corn_panel" data-cid="fig14c_corn_panel" class="chart"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig14c_corn_panel" data-action="land">土地成本（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig14c_corn_panel" data-action="labor">人工成本（元/亩）</button><button class="btn btn-sm" data-chart-btn="fig14c_corn_panel" data-action="profit">亩净利润（元/亩）</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。仅取电子表年份（2006–2016、2018、2024、2025），圆点为实测年份。2017年缺版、2019–2023年仅有扫描件而未纳入；跨缺失年份的连线只用于连接相邻观测点，不代表中间年份的实际走势。</div>
     </div>
 
@@ -762,10 +539,9 @@ details.app .det-body { padding: 14px 18px 16px; }
       
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 20</span>2025年稻谷四类细分品种分省亩均净利润（点击切换稻种）</h4><div class="fig-sub">盈利省数：中籼稻11/13，粳稻10/12，早籼稻4/9，晚籼稻1/9。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig14d_rice_prov" data-action="中籼稻">中籼稻（13省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="粳稻">粳稻（12省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="早籼稻">早籼稻（9省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="晚籼稻">晚籼稻（9省）</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 20</span>2025年稻谷四类细分品种分省亩均净利润（点击切换稻种）</h4><div class="fig-sub">盈利省数：中籼稻11/13，粳稻10/12，早籼稻4/9，晚籼稻1/9。</div></div></div>
       <div id="fig14d_rice_prov" data-cid="fig14d_rice_prov" class="chart mid"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig14d_rice_prov" data-action="中籼稻">中籼稻（13省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="粳稻">粳稻（12省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="早籼稻">早籼稻（9省）</button><button class="btn btn-sm" data-chart-btn="fig14d_rice_prov" data-action="晚籼稻">晚籼稻（9省）</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。覆盖2026版表2-1-1至2-4-1全部主表与续表（43个省级观测）。</div>
     </div>
       
@@ -834,18 +610,16 @@ details.app .det-body { padding: 14px 18px 16px; }
       <div class="grid-2">
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 21</span>中美四大粮油每50公斤售价与总成本（2020–2025，联动切换）</h4><div class="fig-sub">点击品种按钮可切换玉米、小麦、稻谷、大豆，并与右侧图22同步联动。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig15a_us_cn_price" data-action="玉米">玉米</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="小麦">小麦</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="稻谷">稻谷</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="大豆">大豆</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 21</span>中美四大粮油每50公斤售价与总成本（2020–2025，联动切换）</h4><div class="fig-sub">点击品种按钮可切换玉米、小麦、稻谷、大豆，并与右侧图22同步联动。</div></div></div>
       <div id="fig15a_us_cn_price" data-cid="fig15a_us_cn_price" class="chart mid"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig15a_us_cn_price" data-action="玉米">玉米</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="小麦">小麦</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="稻谷">稻谷</button><button class="btn btn-sm" data-chart-btn="fig15a_us_cn_price" data-action="大豆">大豆</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。美国数据源自2026版汇编附录三（按当年平均汇率折算人民币）。</div>
     </div>
     <div class="fig ">
       <div class="fig-top">
-        <div><h4><span class="fig-kicker">图 22</span>中美四大粮油成本利润率对比（2020–2025，%，联动切换）</h4><div class="fig-sub">美国小麦连亏6年（2025年−32.05%），美国稻谷2024年转亏、2025年降至−19.57%；中美玉米与大豆2024–2025年均为负。</div></div>
-        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig15b_us_cn_cpr" data-action="玉米">玉米</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="小麦">小麦</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="稻谷">稻谷</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="大豆">大豆</button></span></div>
-      </div>
+        <div><h4><span class="fig-kicker">图 22</span>中美四大粮油成本利润率对比（2020–2025，%，联动切换）</h4><div class="fig-sub">美国小麦连亏6年（2025年−32.05%），美国稻谷2024年转亏、2025年降至−19.57%；中美玉米与大豆2024–2025年均为负。</div></div></div>
       <div id="fig15b_us_cn_cpr" data-cid="fig15b_us_cn_cpr" class="chart mid"></div>
+        <div class="fig-tools no-print"><span style="display:inline-flex;gap:5px;flex-wrap:wrap;"><button class="btn btn-sm active" data-chart-btn="fig15b_us_cn_cpr" data-action="玉米">玉米</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="小麦">小麦</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="稻谷">稻谷</button><button class="btn btn-sm" data-chart-btn="fig15b_us_cn_cpr" data-action="大豆">大豆</button></span></div>
       <div class="fig-note">资料来源：国家发展改革委价格司等编《全国农产品成本收益资料汇编》各版，经作者整理清洁面板计算。成本利润率=亩净利÷亩总成本×100%；美国2020–2024年数值采用2026版修订值。</div>
     </div></div>
       
@@ -951,7 +725,7 @@ details.app .det-body { padding: 14px 18px 16px; }
     
     </div><!-- /.content -->
     <footer class="footer">
-      <div><strong>研究声明与使用边界：</strong>本报告为基于公开出版物与已整理统计面板的描述性研究，采用会计恒等式分解与LMDI因素分解方法，不作因果推断，不构成对任何股票、期货合约或其他金融工具的买卖要约或投资建议。原始统计资料版权归原编著出版机构所有。报告内全部图表已内嵌为自包含HTML（无需联网即可浏览、悬停交互与切换视图），图表右上角可直接保存高清图片。</div>
+      <div><strong>研究声明与使用边界：</strong>本报告为基于公开出版物与已整理统计面板的描述性研究，采用会计恒等式分解与LMDI因素分解方法，不作因果推断，不构成对任何股票、期货合约或其他金融工具的买卖要约或投资建议。原始统计资料版权归原编著出版机构所有。报告内全部图表已内嵌为自包含HTML（无需联网即可浏览、悬停交互与切换视图），图表可直接保存高清图片。</div>
       <div style="margin-top:6px;">中国粮食生产成本收益变化趋势研究报告 · 样本窗口1990–2025（含1978/1985/1988同口径基准点） · 生成于2027年1月</div>
     </footer>
     </main>
@@ -1005,417 +779,7 @@ var Fr={},Gr={};var Wr,Hr=function(){function t(t,e,n){var i=this;this._sleepAft
 </script>
     <script type="application/json" id="chart-specs-json">{"fig1_overview":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"boundaryGap":true,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"axisTick":{"show":false},"splitLine":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},{"type":"value","axisLabel":{"formatter":"{value}%","color":"#4A5A6A"},"splitLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"产值合计","type":"bar","yAxisIndex":0,"data":[199.15,188.26,207.79,270.91,430.1,545.67,544.37,491.46,463.14,396.25,352.96,390.04,375.26,411.24,591.95,547.6,599.86,666.24,748.81,792.76,899.84,1041.92,1104.82,1099.13,1193.35,1109.59,1013.34,1069.06,1008.18,1078.36,1166.73,1274.04,1442.01,1360.06,1209.79,1231.64],"itemStyle":{"color":"#3B6E8F","opacity":0.8},"barMaxWidth":14,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"总成本","type":"bar","yAxisIndex":0,"data":[142.89,153.93,163.79,178.58,239.37,321.76,388.7,386.05,383.85,370.68,356.18,350.61,370.4,377.03,395.45,425.02,444.9,481.06,562.42,600.41,672.67,791.16,936.42,1026.19,1068.57,1090.04,1093.62,1081.59,1093.77,1108.89,1119.59,1157.22,1252.71,1284.92,1285.85,1254.1],"itemStyle":{"color":"#C25E50","opacity":0.8},"barMaxWidth":14,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"成本利润率","type":"line","yAxisIndex":1,"z":6,"data":[39.37,22.3,26.86,51.7,79.68,69.59,40.05,27.3,20.66,6.9,-0.89,11.25,1.31,9.07,49.69,28.84,34.83,38.49,33.14,32.04,33.77,31.7,17.98,7.11,11.68,1.79,-7.34,-1.16,-7.83,-2.75,4.21,10.09,15.11,5.85,-5.92,-1.79],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#A8B4C0","type":"dashed","width":1},"data":[{"yAxis":0,"label":{"show":false},"lineStyle":{"color":"#7E8B99","type":"solid","width":1.1}},{"xAxis":"2004","label":{"show":true,"formatter":"2004 最低收购价","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}},{"xAxis":"2016","label":{"show":true,"formatter":"2016 玉米临储退出","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}}]}}]},"fig1_overview_real_series":[{"name":"产值合计","type":"bar","yAxisIndex":0,"data":[652.98,596.07,618.6,703.7,899.11,976.7,899.59,790.14,750.41,651.16,578.01,634.17,614.64,666.06,923.42,839.33,904.51,958.44,1016.96,1084.55,1193.16,1308.86,1352.44,1311.11,1396.67,1280.24,1146.26,1190.33,1099.72,1143.13,1207.6,1305.85,1449.41,1363.84,1210.51,1231.64],"itemStyle":{"color":"#3B6E8F","opacity":0.8},"barMaxWidth":14,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"总成本","type":"bar","yAxisIndex":0,"data":[468.51,487.38,487.61,463.87,500.39,575.92,642.34,620.67,621.94,609.14,583.28,570.06,606.68,610.65,616.89,651.45,670.85,692.04,763.83,821.4,891.94,993.85,1146.3,1224.11,1250.63,1257.68,1237.07,1204.28,1193.09,1175.5,1158.8,1186.12,1259.14,1288.49,1286.62,1254.1],"itemStyle":{"color":"#C25E50","opacity":0.8},"barMaxWidth":14,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"成本利润率","type":"line","yAxisIndex":1,"z":6,"data":[39.37,22.3,26.86,51.7,79.68,69.59,40.05,27.3,20.66,6.9,-0.89,11.25,1.31,9.07,49.69,28.84,34.83,38.49,33.14,32.04,33.77,31.7,17.98,7.11,11.68,1.79,-7.34,-1.16,-7.83,-2.75,4.21,10.09,15.11,5.85,-5.92,-1.79],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#A8B4C0","type":"dashed","width":1},"data":[{"yAxis":0,"label":{"show":false},"lineStyle":{"color":"#7E8B99","type":"solid","width":1.1}},{"xAxis":"2004","label":{"show":true,"formatter":"2004 最低收购价","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}},{"xAxis":"2016","label":{"show":true,"formatter":"2016 玉米临储退出","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}}]}}],"fig2_stage":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1990–1997","1998–2003","2004–2012","2013–2015","2016–2020","2021–2022","2023–2025"],"axisLabel":{"color":"#3A4B5C","fontSize":12,"interval":0},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},{"type":"value","axisLabel":{"formatter":"{value}%"},"splitLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"阶段平均净利润","type":"bar","barMaxWidth":56,"data":[{"value":112.83,"itemStyle":{"color":"#2A7F86"},"label":{"position":"top"}},{"value":30.03,"itemStyle":{"color":"#2A7F86"},"label":{"position":"top"}},{"value":187.14,"itemStyle":{"color":"#2A7F86"},"label":{"position":"top"}},{"value":72.42,"itemStyle":{"color":"#2A7F86"},"label":{"position":"top"}},{"value":-32.36,"itemStyle":{"color":"#C25E50"},"label":{"position":"bottom"}},{"value":153.06,"itemStyle":{"color":"#2A7F86"},"label":{"position":"top"}},{"value":-7.79,"itemStyle":{"color":"#C25E50"},"label":{"position":"bottom"}}],"label":{"show":true,"fontSize":12,"color":"#243447","backgroundColor":"rgba(255,255,255,0.90)","padding":[2,4],"borderRadius":3}},{"name":"阶段平均成本利润率","type":"line","yAxisIndex":1,"z":3,"data":[44.61,8.05,33.39,6.86,-2.97,12.6,-0.62],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}}]},"fig3_crops_profit":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"三种粮食平均","type":"line","yAxisIndex":0,"z":3,"data":[[1990,56.26],[1991,34.33],[1992,44.0],[1993,92.33],[1994,190.73],[1995,223.91],[1996,155.67],[1997,105.41],[1998,79.29],[1999,25.58],[2000,-3.22],[2001,39.43],[2002,4.86],[2003,34.21],[2004,196.5],[2005,122.58],[2006,154.96],[2007,185.18],[2008,186.39],[2009,192.35],[2010,227.17],[2011,250.76],[2012,168.4],[2013,72.94],[2014,124.78],[2015,19.55],[2016,-80.28],[2017,-12.53],[2018,-85.59],[2019,-30.53],[2020,47.14],[2021,116.82],[2022,189.3],[2023,75.14],[2024,-76.06],[2025,-22.46]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":3.0,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#A8B4C0","type":"dashed","width":1},"data":[{"yAxis":0,"label":{"show":false},"lineStyle":{"color":"#7E8B99","type":"solid","width":1.1}},{"xAxis":2004,"label":{"show":true,"formatter":"2004 最低收购价","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}},{"xAxis":2016,"label":{"show":true,"formatter":"2016 玉米临储退出","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.9)","padding":[2,4],"borderRadius":3}}]}},{"name":"稻谷","type":"line","yAxisIndex":0,"z":3,"data":[[1990,95.16],[1991,62.37],[1992,67.68],[1993,145.13],[1994,316.65],[1995,311.1],[1996,247.46],[1997,171.75],[1998,155.92],[1999,75.75],[2000,50.07],[2001,81.38],[2002,37.55],[2003,97.3],[2004,285.09],[2005,192.71],[2006,202.37],[2007,229.13],[2008,235.62],[2009,251.2],[2010,309.82],[2011,371.27],[2012,285.73],[2013,154.79],[2014,204.83],[2015,175.4],[2016,141.96],[2017,132.55],[2018,65.89],[2019,20.44],[2020,48.99],[2021,59.99],[2022,-22.67],[2023,58.21],[2024,-13.77],[2025,41.73]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"小麦","type":"line","yAxisIndex":0,"z":3,"data":[[1990,26.93],[1991,6.34],[1992,21.18],[1993,35.63],[1994,82.3],[1995,130.54],[1996,92.9],[1997,74.82],[1998,-6.22],[1999,-12.06],[2000,-28.78],[2001,-27.5],[2002,-52.67],[2003,-30.28],[2004,169.58],[2005,79.35],[2006,117.69],[2007,125.3],[2008,164.51],[2009,150.51],[2010,132.17],[2011,117.92],[2012,21.29],[2013,-12.78],[2014,87.83],[2015,17.41],[2016,-82.15],[2017,6.1],[2018,-159.41],[2019,15.08],[2020,-16.63],[2021,129.1],[2022,425.92],[2023,12.9],[2024,7.46],[2025,-31.37]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"玉米","type":"line","yAxisIndex":0,"z":3,"data":[[1990,46.64],[1991,33.99],[1992,42.34],[1993,95.81],[1994,173.32],[1995,230.09],[1996,123.77],[1997,69.75],[1998,88.23],[1999,11.19],[2000,-6.88],[2001,64.25],[2002,30.82],[2003,62.78],[2004,134.94],[2005,95.54],[2006,144.76],[2007,200.82],[2008,159.22],[2009,175.37],[2010,239.69],[2011,263.09],[2012,197.68],[2013,77.52],[2014,81.82],[2015,-134.18],[2016,-299.7],[2017,-175.79],[2018,-163.34],[2019,-126.77],[2020,107.84],[2021,162.07],[2022,163.25],[2023,154.39],[2024,-222.76],[2025,-77.71]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig4_cost_share":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"boundaryGap":true,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"axisTick":{"show":false},"splitLine":{"show":false}},"yAxis":[{"type":"value","min":0,"max":100,"axisLabel":{"formatter":"{value}%","color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"物质与服务费用","type":"bar","yAxisIndex":0,"data":[58.33,55.8,54.72,55.69,59.5,55.42,52.15,52.47,50.96,51.99,51.34,51.17,51.11,49.5,50.61,49.79,50.52,49.86,51.17,49.53,46.46,45.3,42.53,40.45,39.11,39.0,39.28,40.42,41.1,41.68,41.8,41.97,44.74,44.71,44.18,45.2],"itemStyle":{"color":"#3B6E8F","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost","markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#A8B4C0","type":"dashed","width":1},"data":[{"xAxis":"2013","label":{"show":true,"formatter":"2013–2016 人工占比超物服","rotate":0,"position":"insideEndTop","distance":6,"fontSize":10,"color":"#5A6878","backgroundColor":"rgba(255,255,255,0.88)","padding":[2,4],"borderRadius":3}}]}},{"name":"人工成本","type":"bar","yAxisIndex":0,"data":[35.11,36.95,37.86,36.28,32.17,36.07,39.18,39.63,35.43,34.65,35.47,36.69,35.11,36.51,35.72,35.61,34.14,33.17,31.12,31.38,33.73,35.78,39.72,41.87,41.81,41.03,40.4,39.65,38.34,37.28,36.87,35.77,32.9,31.77,31.09,28.49],"itemStyle":{"color":"#D99A2B","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost"},{"name":"土地成本","type":"bar","yAxisIndex":0,"data":[6.56,7.25,7.42,8.03,8.33,8.51,8.68,7.9,13.6,13.36,13.18,12.14,13.78,13.99,13.67,14.59,15.34,16.97,17.71,19.09,19.81,18.93,17.75,17.67,19.09,19.98,20.32,19.93,20.56,21.03,21.33,22.26,22.36,23.52,24.72,26.3],"itemStyle":{"color":"#8D6E63","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost"}]},"fig4_cost_share_abs_series":[{"name":"物质与服务费用","type":"bar","yAxisIndex":0,"data":[83.35,85.89,89.62,99.46,142.43,178.32,202.69,202.57,195.62,192.72,182.87,179.39,189.32,186.64,200.12,211.63,224.75,239.87,287.78,297.4,312.49,358.36,398.28,415.12,417.88,425.07,429.57,437.18,449.55,462.24,468.01,485.73,560.47,574.51,568.13,566.9],"itemStyle":{"color":"#3B6E8F","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost"},{"name":"人工成本","type":"bar","yAxisIndex":0,"data":[50.17,56.88,62.01,64.78,77.01,116.07,152.29,153.0,136.01,128.43,126.35,128.65,130.05,137.66,141.26,151.37,151.9,159.55,175.02,188.39,226.9,283.05,371.95,429.71,446.75,447.21,441.78,428.83,419.35,413.4,412.76,413.95,412.15,408.25,399.8,357.35],"itemStyle":{"color":"#D99A2B","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost"},{"name":"土地成本","type":"bar","yAxisIndex":0,"data":[9.37,11.16,12.16,14.34,19.93,27.37,33.72,30.48,52.22,49.53,46.96,42.57,51.03,52.73,54.07,62.02,68.25,81.64,99.62,114.62,133.28,149.75,166.19,181.36,203.94,217.76,222.27,215.58,224.87,233.25,238.82,257.54,280.09,302.16,317.92,329.85],"itemStyle":{"color":"#8D6E63","opacity":0.9},"barMaxWidth":28,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"cost"}],"fig5a_labor_trend":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1990","1991","1992","1993","1994","1995","1996","1997","1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"boundaryGap":true,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"axisTick":{"show":false},"splitLine":{"show":false}},"yAxis":[{"type":"value","min":0,"max":20,"axisLabel":{"color":"#3B6E8F"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},{"type":"value","min":0,"max":110,"axisLabel":{"color":"#C25E50"},"splitLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"亩均用工数量","type":"bar","yAxisIndex":0,"data":[17.3,15.8,15.9,15.8,15.1,15.9,15.7,15.3,13.8,12.8,12.2,12.0,11.5,11.1,9.97,9.59,8.68,8.18,7.69,7.22,6.93,6.79,6.43,6.17,5.87,5.61,5.31,5.04,4.81,4.64,4.44,4.33,4.17,4.04,3.86,3.48],"itemStyle":{"color":"#3B6E8F","opacity":0.55},"barMaxWidth":18,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"劳动日工价","type":"line","yAxisIndex":1,"z":3,"data":[2.9,3.6,3.9,4.1,5.1,7.3,9.7,10.0,9.6,9.5,10.0,10.4,11.0,11.2,13.7,15.3,16.9,18.7,21.6,24.8,31.3,40.0,56.0,68.0,74.4,78.0,81.4,83.1,84.89,86.38,89.77,92.2,95.3,96.95,99.92,97.97],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig5b_lmdi":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":20,"right":24,"top":60,"bottom":44,"containLabel":true},"tooltip":{"trigger":"item","backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447"}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}]},"fig5b_lmdi_presets":{"90":{"y0":1990,"y1":2025,"c0":50.17,"eq":-250.91,"ew":558.09,"c1":357.35},"10":{"y0":2010,"y1":2025,"c0":226.9,"eq":-197.83,"ew":328.28,"c1":357.35},"20":{"y0":2020,"y1":2025,"c0":412.76,"eq":-93.65,"ew":38.24,"c1":357.35}},"fig6_land":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"boundaryGap":true,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"axisTick":{"show":false},"splitLine":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},{"type":"value","min":0,"max":35,"axisLabel":{"formatter":"{value}%","color":"#4A5A6A"},"splitLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"自营地折租","type":"bar","yAxisIndex":0,"data":[43.83,43.39,42.06,37.89,45.84,48.99,48.11,56.22,61.61,73.73,89.53,103.31,117.91,132.0,144.38,155.08,171.48,181.35,183.76,177.18,183.58,196.53,194.81,205.22,220.62,236.15,244.84,246.73],"itemStyle":{"color":"#8D6E63","opacity":0.9},"barMaxWidth":24,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"land"},{"name":"流转地租金(亩均分摊)","type":"bar","yAxisIndex":0,"data":[8.39,6.14,4.9,4.68,5.19,3.74,5.96,5.8,6.64,7.91,10.09,11.31,15.37,17.75,21.81,26.28,32.46,36.41,38.51,38.4,41.29,36.72,44.01,52.32,59.47,66.01,73.08,83.12],"itemStyle":{"color":"#D99A2B","opacity":0.9},"barMaxWidth":24,"barGap":"0%","barCategoryGap":"32%","emphasis":{"focus":"series"},"stack":"land"},{"name":"土地成本占总成本比重","type":"line","yAxisIndex":1,"z":6,"data":[13.6,13.36,13.18,12.14,13.78,13.99,13.67,14.59,15.34,16.97,17.71,19.09,19.81,18.93,17.75,17.67,19.09,19.98,20.32,19.93,20.56,21.03,21.33,22.26,22.36,23.52,24.72,26.3],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}}]},"fig7_material":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"化肥费","type":"line","yAxisIndex":0,"z":3,"data":[[1990,27.77],[1991,28.68],[1992,30.01],[1993,33.56],[1994,46.12],[1995,62.79],[1996,72.11],[1997,68.0],[1998,64.43],[1999,62.75],[2000,57.37],[2001,54.76],[2002,57.27],[2003,57.93],[2004,71.44],[2005,84.31],[2006,86.81],[2007,90.8],[2008,118.49],[2009,117.55],[2010,110.94],[2011,128.27],[2012,143.4],[2013,143.31],[2014,132.42],[2015,132.03],[2016,128.93],[2017,130.9],[2018,139.02],[2019,144.08],[2020,143.56],[2021,154.47],[2022,195.8],[2023,197.26],[2024,184.69],[2025,177.05]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"租赁作业费","type":"line","yAxisIndex":0,"z":3,"data":[[1990,17.07],[1991,19.09],[1992,19.58],[1993,22.42],[1994,33.97],[1995,36.7],[1996,41.89],[1997,47.62],[1998,47.5],[1999,49.02],[2000,50.66],[2001,50.3],[2002,49.71],[2003,49.42],[2004,56.72],[2005,63.26],[2006,73.28],[2007,82.98],[2008,96.2],[2009,102.2],[2010,113.19],[2011,131.53],[2012,144.66],[2013,155.42],[2014,166.21],[2015,169.33],[2016,171.84],[2017,172.03],[2018,174.27],[2019,178.52],[2020,179.96],[2021,180.5],[2022,198.18],[2023,200.1],[2024,202.17],[2025,198.13]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"机械作业费","type":"line","yAxisIndex":0,"z":3,"data":[[1990,5.0],[1991,5.99],[1992,6.72],[1993,8.04],[1994,12.49],[1995,13.21],[1996,15.74],[1997,18.44],[1998,20.38],[1999,21.22],[2000,22.85],[2001,22.79],[2002,23.78],[2003,24.09],[2004,31.58],[2005,37.73],[2006,46.73],[2007,54.44],[2008,68.97],[2009,72.6],[2010,84.94],[2011,98.53],[2012,114.48],[2013,124.92],[2014,134.08],[2015,139.6],[2016,142.79],[2017,145.72],[2018,148.81],[2019,151.02],[2020,154.21],[2021,156.72],[2022,171.24],[2023,173.93],[2024,175.29],[2025,168.92]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"种子费","type":"line","yAxisIndex":0,"z":3,"data":[[1990,10.65],[1991,9.45],[1992,9.64],[1993,10.13],[1994,15.82],[1995,22.65],[1996,24.97],[1997,22.63],[1998,20.71],[1999,21.25],[2000,18.94],[2001,18.0],[2002,20.32],[2003,19.07],[2004,21.06],[2005,24.9],[2006,26.29],[2007,27.57],[2008,30.58],[2009,33.58],[2010,39.74],[2011,46.45],[2012,52.05],[2013,55.37],[2014,57.82],[2015,59.43],[2016,60.73],[2017,62.43],[2018,63.28],[2019,64.03],[2020,65.2],[2021,67.39],[2022,73.09],[2023,75.94],[2024,78.54],[2025,79.62]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"农药费","type":"line","yAxisIndex":0,"z":3,"data":[[1990,3.33],[1991,3.63],[1992,3.73],[1993,4.04],[1994,5.85],[1995,7.33],[1996,8.29],[1997,8.3],[1998,8.25],[1999,8.69],[2000,8.12],[2001,8.31],[2002,8.7],[2003,9.22],[2004,11.55],[2005,14.38],[2006,16.15],[2007,18.17],[2008,20.61],[2009,20.66],[2010,22.39],[2011,23.39],[2012,26.21],[2013,26.97],[2014,27.56],[2015,29.15],[2016,29.48],[2017,30.68],[2018,31.37],[2019,33.45],[2020,36.15],[2021,38.69],[2022,42.51],[2023,45.82],[2024,45.38],[2025,48.99]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig7_material_share_series":[{"name":"化肥费占比","type":"line","yAxisIndex":0,"z":3,"data":[[1990,33.32],[1991,33.39],[1992,33.49],[1993,33.74],[1994,32.38],[1995,35.21],[1996,35.58],[1997,33.57],[1998,32.94],[1999,32.56],[2000,31.37],[2001,30.53],[2002,30.25],[2003,31.04],[2004,35.7],[2005,39.84],[2006,38.63],[2007,37.85],[2008,41.17],[2009,39.53],[2010,35.5],[2011,35.79],[2012,36.0],[2013,34.52],[2014,31.69],[2015,31.06],[2016,30.01],[2017,29.94],[2018,30.92],[2019,31.17],[2020,30.67],[2021,31.8],[2022,34.93],[2023,34.34],[2024,32.51],[2025,31.23]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"租赁作业费占比","type":"line","yAxisIndex":0,"z":3,"data":[[1990,20.48],[1991,22.23],[1992,21.85],[1993,22.54],[1994,23.85],[1995,20.58],[1996,20.67],[1997,23.51],[1998,24.28],[1999,25.44],[2000,27.7],[2001,28.04],[2002,26.26],[2003,26.48],[2004,28.34],[2005,29.89],[2006,32.61],[2007,34.59],[2008,33.43],[2009,34.36],[2010,36.22],[2011,36.7],[2012,36.32],[2013,37.44],[2014,39.77],[2015,39.84],[2016,40.0],[2017,39.35],[2018,38.77],[2019,38.62],[2020,38.45],[2021,37.16],[2022,35.36],[2023,34.83],[2024,35.59],[2025,34.95]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"机械作业费占比","type":"line","yAxisIndex":0,"z":3,"data":[[1990,6.0],[1991,6.97],[1992,7.5],[1993,8.08],[1994,8.77],[1995,7.41],[1996,7.77],[1997,9.1],[1998,10.42],[1999,11.01],[2000,12.5],[2001,12.7],[2002,12.56],[2003,12.91],[2004,15.78],[2005,17.83],[2006,20.79],[2007,22.7],[2008,23.97],[2009,24.41],[2010,27.18],[2011,27.49],[2012,28.74],[2013,30.09],[2014,32.09],[2015,32.84],[2016,33.24],[2017,33.33],[2018,33.1],[2019,32.67],[2020,32.95],[2021,32.26],[2022,30.55],[2023,30.27],[2024,30.85],[2025,29.8]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"种子费占比","type":"line","yAxisIndex":0,"z":3,"data":[[1990,12.78],[1991,11.0],[1992,10.76],[1993,10.18],[1994,11.11],[1995,12.7],[1996,12.32],[1997,11.17],[1998,10.59],[1999,11.03],[2000,10.36],[2001,10.03],[2002,10.73],[2003,10.22],[2004,10.52],[2005,11.77],[2006,11.7],[2007,11.49],[2008,10.63],[2009,11.29],[2010,12.72],[2011,12.96],[2012,13.07],[2013,13.34],[2014,13.84],[2015,13.98],[2016,14.14],[2017,14.28],[2018,14.08],[2019,13.85],[2020,13.93],[2021,13.87],[2022,13.04],[2023,13.22],[2024,13.82],[2025,14.04]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"农药费占比","type":"line","yAxisIndex":0,"z":3,"data":[[1990,4.0],[1991,4.23],[1992,4.16],[1993,4.06],[1994,4.11],[1995,4.11],[1996,4.09],[1997,4.1],[1998,4.22],[1999,4.51],[2000,4.44],[2001,4.63],[2002,4.6],[2003,4.94],[2004,5.77],[2005,6.79],[2006,7.19],[2007,7.57],[2008,7.16],[2009,6.95],[2010,7.17],[2011,6.53],[2012,6.58],[2013,6.5],[2014,6.6],[2015,6.86],[2016,6.86],[2017,7.02],[2018,6.98],[2019,7.24],[2020,7.72],[2021,7.97],[2022,7.58],[2023,7.98],[2024,7.99],[2025,8.64]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"fig8_fert":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["1998","1999","2000","2001","2002","2003","2004","2005","2006","2007","2008","2009","2010","2011","2012","2013","2014","2015","2016","2017","2018","2019","2020","2021","2022","2023","2024","2025"],"boundaryGap":true,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"axisTick":{"show":false},"splitLine":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},{"type":"value","axisLabel":{"color":"#C25E50"},"splitLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"每亩化肥金额","type":"bar","yAxisIndex":0,"data":[64.43,62.75,57.37,54.76,57.27,57.93,71.44,84.31,86.81,90.8,118.49,117.55,110.94,128.27,143.4,143.31,132.42,132.03,128.93,130.9,139.02,144.08,143.56,154.47,195.8,197.26,184.69,177.05],"itemStyle":{"color":"#3B6E8F","opacity":0.65},"barMaxWidth":18,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"}},{"name":"隐含化肥折纯单价","type":"line","yAxisIndex":1,"z":5,"data":[3.2805,3.1454,2.8261,2.7657,2.7402,2.8678,3.7325,4.1552,4.1417,4.1901,5.5681,5.4071,4.8277,5.5697,6.1757,6.1139,5.4992,5.4762,5.1717,5.2214,5.5809,5.7288,5.632,6.0482,7.6455,7.5608,7.0091,6.6088],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig9_unit_cost":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"平均出售价格","type":"line","yAxisIndex":0,"z":3,"data":[[1990,26.85],[1991,26.12],[1992,28.43],[1993,35.8],[1994,59.44],[1995,75.11],[1996,72.29],[1997,65.09],[1998,62.05],[1999,53.04],[2000,48.36],[2001,51.5],[2002,49.24],[2003,56.54],[2004,70.73],[2005,67.35],[2006,71.98],[2007,78.82],[2008,83.54],[2009,91.32],[2010,103.78],[2011,115.42],[2012,119.86],[2013,121.13],[2014,124.38],[2015,116.28],[2016,108.39],[2017,111.58],[2018,109.66],[2019,109.44],[2020,122.48],[2021,128.47],[2022,141.52],[2023,133.43],[2024,119.35],[2025,120.32]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":3.0,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"每50公斤总成本","type":"line","yAxisIndex":0,"z":3,"data":[[1990,19.26],[1991,21.36],[1992,22.41],[1993,23.6],[1994,33.08],[1995,44.29],[1996,51.62],[1997,51.13],[1998,51.43],[1999,49.62],[2000,48.8],[2001,46.29],[2002,48.6],[2003,51.84],[2004,47.25],[2005,52.27],[2006,53.39],[2007,56.91],[2008,62.75],[2009,69.16],[2010,77.58],[2011,87.64],[2012,101.59],[2013,113.09],[2014,111.37],[2015,114.23],[2016,116.98],[2017,112.89],[2018,118.97],[2019,112.54],[2020,117.53],[2021,116.69],[2022,122.94],[2023,126.06],[2024,126.85],[2025,122.51]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"每50公斤现金成本","type":"line","yAxisIndex":0,"z":3,"data":[[1990,11.24],[1991,11.92],[1992,12.26],[1993,13.14],[1994,19.68],[1995,24.55],[1996,26.92],[1997,26.83],[1998,28.32],[1999,29.44],[2000,27.01],[2001,25.5],[2002,26.71],[2003,27.47],[2004,26.05],[2005,28.14],[2006,29.18],[2007,30.96],[2008,35.09],[2009,37.56],[2010,40.19],[2011,44.28],[2012,48.79],[2013,52.21],[2014,50.33],[2015,51.66],[2016,53.61],[2017,53.28],[2018,57.27],[2019,54.55],[2020,58.07],[2021,58.62],[2022,65.09],[2023,67.22],[2024,67.51],[2025,68.93]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#2A7F86","type":"dashed"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}}]},"fig10_breakeven":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":20,"right":30,"top":82,"bottom":34,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["三种粮食平均","稻谷","小麦","玉米"],"inverse":true,"axisLabel":{"fontSize":12,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"平均出售价格","type":"bar","data":[120.32,137.85,118.76,106.23],"itemStyle":{"color":"#183A59"},"barMaxWidth":18},{"name":"每50公斤总成本","type":"bar","data":[122.51,133.58,121.99,113.14],"itemStyle":{"color":"#C25E50"},"barMaxWidth":18},{"name":"每50公斤现金成本","type":"bar","data":[68.93,86.12,68.7,54.1],"itemStyle":{"color":"#2A7F86"},"barMaxWidth":18}]},"fig11_cash_net":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"现金收益","type":"line","yAxisIndex":0,"z":3,"data":[[1990,115.8],[1991,102.37],[1992,118.17],[1993,171.45],[1994,287.67],[1995,367.35],[1996,341.68],[1997,288.89],[1998,251.76],[1999,176.32],[2000,155.84],[2001,196.92],[2002,171.7],[2003,211.46],[2004,373.94],[2005,318.8],[2006,356.67],[2007,404.58],[2008,434.25],[2009,466.71],[2010,551.35],[2011,642.24],[2012,655.11],[2013,625.34],[2014,710.44],[2015,616.64],[2016,512.11],[2017,558.54],[2018,481.69],[2019,540.89],[2020,613.6],[2021,692.68],[2022,778.73],[2023,674.85],[2024,525.49],[2025,526.02]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"净利润","type":"line","yAxisIndex":0,"z":3,"data":[[1990,56.26],[1991,34.33],[1992,44.0],[1993,92.33],[1994,190.73],[1995,223.91],[1996,155.67],[1997,105.41],[1998,79.29],[1999,25.58],[2000,-3.22],[2001,39.43],[2002,4.86],[2003,34.21],[2004,196.5],[2005,122.58],[2006,154.96],[2007,185.18],[2008,186.39],[2009,192.35],[2010,227.17],[2011,250.76],[2012,168.4],[2013,72.94],[2014,124.78],[2015,19.55],[2016,-80.28],[2017,-12.53],[2018,-85.59],[2019,-30.53],[2020,47.14],[2021,116.82],[2022,189.3],[2023,75.14],[2024,-76.06],[2025,-22.46]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"非现金成本(家庭折价+自营地折租)","type":"line","yAxisIndex":0,"z":3,"data":[[1990,59.54],[1991,68.04],[1992,74.17],[1993,79.12],[1994,96.94],[1995,143.44],[1996,186.01],[1997,183.48],[1998,172.47],[1999,150.74],[2000,159.06],[2001,157.49],[2002,166.84],[2003,177.25],[2004,177.44],[2005,196.22],[2006,201.71],[2007,219.4],[2008,247.86],[2009,274.36],[2010,324.18],[2011,391.48],[2012,486.71],[2013,552.4],[2014,585.66],[2015,597.09],[2016,592.39],[2017,571.07],[2018,567.28],[2019,571.42],[2020,566.46],[2021,575.86],[2022,589.43],[2023,599.71],[2024,601.55],[2025,548.48]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":1.8,"color":"#D99A2B","type":"dashed"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"},"areaStyle":{"color":"#D99A2B","opacity":0.1}}]},"fig12_rice_types":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":1990,"max":2025,"interval":5,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"早籼稻","type":"line","yAxisIndex":0,"z":3,"data":[[1990,59.76],[1991,23.26],[1992,34.48],[1993,101.93],[1994,166.11],[1995,184.48],[1996,162.88],[1997,87.91],[1998,34.42],[1999,14.2],[2000,-23.41],[2001,6.78],[2002,-10.76],[2003,23.77],[2004,184.41],[2005,98.09],[2006,108.39],[2007,141.27],[2008,171.32],[2009,169.06],[2010,99.25],[2011,212.01],[2012,125.37],[2013,60.36],[2014,57.71],[2015,49.83],[2016,1.94],[2017,18.93],[2018,-50.37],[2019,-138.93],[2020,-154.12],[2021,-68.4],[2022,-125.95],[2023,-95.11],[2024,-75.63],[2025,19.65]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.0,"color":"#7C8B9A","type":"solid"},"itemStyle":{"color":"#7C8B9A"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"中籼稻","type":"line","yAxisIndex":0,"z":3,"data":[[1990,102.3],[1991,65.15],[1992,78.72],[1993,158.65],[1994,330.02],[1995,326.62],[1996,303.67],[1997,231.2],[1998,184.71],[1999,74.5],[2000,58.55],[2001,77.89],[2002,39.0],[2003,51.31],[2004,333.43],[2005,233.91],[2006,201.17],[2007,301.41],[2008,339.51],[2009,302.97],[2010,353.04],[2011,428.38],[2012,366.32],[2013,176.06],[2014,197.3],[2015,227.2],[2016,181.68],[2017,151.52],[2018,120.28],[2019,138.69],[2020,209.94],[2021,230.56],[2022,36.19],[2023,228.32],[2024,65.14],[2025,78.62]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"晚籼稻","type":"line","yAxisIndex":0,"z":3,"data":[[1990,67.13],[1991,45.62],[1992,49.13],[1993,157.42],[1994,275.56],[1995,252.51],[1996,179.39],[1997,124.3],[1998,152.92],[1999,55.38],[2000,60.27],[2001,76.85],[2002,28.54],[2003,128.56],[2004,232.87],[2005,130.49],[2006,180.05],[2007,229.28],[2008,210.41],[2009,207.9],[2010,257.02],[2011,325.52],[2012,246.84],[2013,88.56],[2014,192.81],[2015,133.32],[2016,97.47],[2017,103.1],[2018,58.6],[2019,43.36],[2020,10.02],[2021,-7.38],[2022,-28.95],[2023,-23.51],[2024,-30.74],[2025,-32.07]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.0,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"粳稻","type":"line","yAxisIndex":0,"z":3,"data":[[1990,151.8],[1991,115.37],[1992,108.78],[1993,162.15],[1994,396.64],[1995,480.06],[1996,348.84],[1997,241.65],[1998,251.18],[1999,163.32],[2000,105.63],[2001,166.97],[2002,99.03],[2003,179.67],[2004,389.81],[2005,308.52],[2006,319.91],[2007,244.65],[2008,221.4],[2009,325.03],[2010,529.84],[2011,519.33],[2012,404.19],[2013,294.06],[2014,371.48],[2015,290.58],[2016,286.56],[2017,256.39],[2018,136.78],[2019,37.12],[2020,130.04],[2021,83.53],[2022,26.56],[2023,124.98],[2024,-13.67],[2025,102.66]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.0,"color":"#5B6FB5","type":"solid"},"itemStyle":{"color":"#5B6FB5"},"emphasis":{"focus":"series"}}]},"fig13_corn_region":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":20,"right":56,"top":42,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-640,"max":490,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["新疆","辽宁","内蒙古","宁夏","山东","山西","河北","吉林","黑龙江","河南","湖北","重庆","甘肃","江苏","安徽","陕西","四川","广西","云南","贵州"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":374.72,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":233.89,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":233.45,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":80.75,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":43.25,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":39.25,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":30.45,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-75.95,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-123.59,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-186.88,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-209.56,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-212.92,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-234.34,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-259.6,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-335.97,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-380.51,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-403.12,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-466.29,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-476.0,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-499.01,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"fig13_corn_region_scatter":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":20,"right":40,"top":54,"bottom":54,"containLabel":true},"tooltip":{"trigger":"item","backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447"}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","name":"土地成本（元/亩）","nameLocation":"middle","nameGap":32,"min":60,"max":770,"axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"value","name":"每亩净利润（元/亩）","nameLocation":"end","nameGap":10,"min":-600,"max":450,"axisLabel":{"color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"series":[{"name":"主产省份","type":"scatter","data":[{"name":"新疆","value":[562.09,374.72,174.37,826.29,898.7],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"辽宁","value":[480.67,233.89,233.05,851.42,649.19],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"内蒙古","value":[488.95,233.45,117.05,708.52,663.91],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"宁夏","value":[469.17,80.75,352.66,737.68,703.41],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"top","distance":5}},{"name":"山东","value":[272.18,43.25,337.7,534.14,551.19],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"山西","value":[257.49,39.25,410.73,662.66,595.31],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"河北","value":[326.65,30.45,366.56,688.08,535.38],"itemStyle":{"color":"#2A7F86","opacity":0.8},"label":{"position":"top","distance":5}},{"name":"吉林","value":[640.99,-75.95,366.88,714.08,664.07],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"黑龙江","value":[661.52,-123.59,187.22,436.09,571.75],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"河南","value":[351.31,-186.88,335.59,403.7,457.26],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"湖北","value":[146.78,-209.56,534.04,387.92,375.98],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"top","distance":5}},{"name":"重庆","value":[120.03,-212.92,737.68,604.71,394.76],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"甘肃","value":[302.9,-234.34,835.82,784.8,731.12],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"bottom","distance":5}},{"name":"江苏","value":[279.16,-259.6,535.06,476.64,483.79],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"安徽","value":[373.62,-335.97,216.89,122.73,373.38],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"right","distance":5}},{"name":"陕西","value":[140.76,-380.51,737.34,456.72,449.87],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"top","distance":5}},{"name":"四川","value":[142.97,-403.12,685.24,362.55,337.58],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"left","distance":5}},{"name":"广西","value":[190.39,-466.29,742.44,460.93,332.3],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"bottom","distance":5}},{"name":"云南","value":[212.7,-476.0,949.18,637.8,452.09],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"top","distance":5}},{"name":"贵州","value":[116.64,-499.01,1060.01,652.59,436.16],"itemStyle":{"color":"#C25E50","opacity":0.8},"label":{"position":"bottom","distance":5}}],"symbolSize":24,"label":{"show":true,"fontSize":10.5,"color":"#243447"},"markLine":{"silent":true,"symbol":"none","label":{"show":false},"lineStyle":{"color":"#7E8B99","type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}}]},"fig14a_wheat_prov":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-760,"max":200,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["湖北","山东","江苏","河南","内蒙古","河北","安徽","陕西","新疆","山西","四川","宁夏","甘肃"],"inverse":true,"axisLabel":{"fontSize":11,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":14,"data":[{"value":106.64,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":88.58,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-5.54,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-15.27,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-24.55,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-31.76,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-36.52,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-129.83,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-167.02,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-211.3,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-300.97,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-371.49,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-522.3,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"fig14b_soy_prov":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-620,"max":180,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["湖北","河北","内蒙古","辽宁","陕西","四川","河南","安徽","山东","江苏","山西","黑龙江","吉林"],"inverse":true,"axisLabel":{"fontSize":11,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":14,"data":[{"value":118.62,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-27.1,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-83.24,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-105.55,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-123.74,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-129.55,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-130.9,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-147.53,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-228.09,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-311.42,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-421.8,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-434.5,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-443.79,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"fig14c_corn_panel":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":54,"right":34,"top":94,"bottom":42,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":2006,"max":2025,"interval":1,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":28,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":12,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"黑龙江","type":"line","yAxisIndex":0,"z":3,"data":[[2006,99.69],[2007,107.31],[2008,122.17],[2009,150.9],[2010,188.19],[2011,220.81],[2012,269.78],[2013,304.76],[2014,327.48],[2015,344.17],[2016,344.11],[2018,289.61],[2024,694.06],[2025,661.52]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"吉林","type":"line","yAxisIndex":0,"z":3,"data":[[2006,123.26],[2007,167.56],[2008,184.5],[2009,181.75],[2010,223.67],[2011,284.15],[2012,320.19],[2013,324.33],[2014,380.43],[2015,391.38],[2016,367.94],[2018,326.45],[2024,696.8],[2025,640.99]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"内蒙古","type":"line","yAxisIndex":0,"z":3,"data":[[2006,103.58],[2007,123.39],[2008,114.69],[2009,141.86],[2010,165.06],[2011,196.18],[2012,191.91],[2013,216.38],[2014,225.85],[2015,231.21],[2016,236.45],[2018,259.14],[2024,513.42],[2025,488.95]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"新疆","type":"line","yAxisIndex":0,"z":3,"data":[[2006,96.98],[2007,108.45],[2008,118.41],[2009,101.97],[2010,122.68],[2011,155.91],[2012,210.98],[2013,252.05],[2014,241.75],[2015,270.45],[2016,226.37],[2018,218.51],[2024,588.69],[2025,562.09]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#5B6FB5","type":"solid"},"itemStyle":{"color":"#5B6FB5"},"emphasis":{"focus":"series"}},{"name":"山东","type":"line","yAxisIndex":0,"z":3,"data":[[2006,35.34],[2007,53.23],[2008,61.42],[2009,74.22],[2010,90.71],[2011,112.74],[2012,130.94],[2013,140.05],[2014,147.31],[2015,147.15],[2016,150.04],[2018,164.41],[2024,195.65],[2025,272.18]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#D99A2B","type":"dashed"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"河南","type":"line","yAxisIndex":0,"z":3,"data":[[2006,58.89],[2007,86.74],[2008,99.15],[2009,136.14],[2010,143.98],[2011,151.95],[2012,168.93],[2013,182.95],[2014,254.88],[2015,285.07],[2016,287.31],[2018,292.97],[2024,343.01],[2025,351.31]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#8D6E63","type":"dashed"},"itemStyle":{"color":"#8D6E63"},"emphasis":{"focus":"series"}},{"name":"四川","type":"line","yAxisIndex":0,"z":3,"data":[[2006,31.34],[2007,36.51],[2008,44.67],[2009,51.34],[2010,78.06],[2011,82.89],[2012,89.11],[2013,93.03],[2014,103.51],[2015,103.97],[2016,106.79],[2018,109.12],[2024,123.89],[2025,142.97]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#E07A5F","type":"solid"},"itemStyle":{"color":"#E07A5F"},"emphasis":{"focus":"series"}},{"name":"贵州","type":"line","yAxisIndex":0,"z":3,"data":[[2006,40.3],[2007,39.67],[2008,42.97],[2009,43.62],[2010,46.36],[2011,62.99],[2012,94.51],[2013,100.72],[2014,104.75],[2015,111.65],[2016,117.43],[2018,122.69],[2024,110.41],[2025,116.64]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#B5463B","type":"solid"},"itemStyle":{"color":"#B5463B"},"emphasis":{"focus":"series"}}]},"fig14c_corn_panel_modes":{"land":[{"name":"黑龙江","type":"line","yAxisIndex":0,"z":3,"data":[[2006,99.69],[2007,107.31],[2008,122.17],[2009,150.9],[2010,188.19],[2011,220.81],[2012,269.78],[2013,304.76],[2014,327.48],[2015,344.17],[2016,344.11],[2018,289.61],[2024,694.06],[2025,661.52]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"吉林","type":"line","yAxisIndex":0,"z":3,"data":[[2006,123.26],[2007,167.56],[2008,184.5],[2009,181.75],[2010,223.67],[2011,284.15],[2012,320.19],[2013,324.33],[2014,380.43],[2015,391.38],[2016,367.94],[2018,326.45],[2024,696.8],[2025,640.99]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"内蒙古","type":"line","yAxisIndex":0,"z":3,"data":[[2006,103.58],[2007,123.39],[2008,114.69],[2009,141.86],[2010,165.06],[2011,196.18],[2012,191.91],[2013,216.38],[2014,225.85],[2015,231.21],[2016,236.45],[2018,259.14],[2024,513.42],[2025,488.95]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"新疆","type":"line","yAxisIndex":0,"z":3,"data":[[2006,96.98],[2007,108.45],[2008,118.41],[2009,101.97],[2010,122.68],[2011,155.91],[2012,210.98],[2013,252.05],[2014,241.75],[2015,270.45],[2016,226.37],[2018,218.51],[2024,588.69],[2025,562.09]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#5B6FB5","type":"solid"},"itemStyle":{"color":"#5B6FB5"},"emphasis":{"focus":"series"}},{"name":"山东","type":"line","yAxisIndex":0,"z":3,"data":[[2006,35.34],[2007,53.23],[2008,61.42],[2009,74.22],[2010,90.71],[2011,112.74],[2012,130.94],[2013,140.05],[2014,147.31],[2015,147.15],[2016,150.04],[2018,164.41],[2024,195.65],[2025,272.18]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#D99A2B","type":"dashed"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"河南","type":"line","yAxisIndex":0,"z":3,"data":[[2006,58.89],[2007,86.74],[2008,99.15],[2009,136.14],[2010,143.98],[2011,151.95],[2012,168.93],[2013,182.95],[2014,254.88],[2015,285.07],[2016,287.31],[2018,292.97],[2024,343.01],[2025,351.31]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#8D6E63","type":"dashed"},"itemStyle":{"color":"#8D6E63"},"emphasis":{"focus":"series"}},{"name":"四川","type":"line","yAxisIndex":0,"z":3,"data":[[2006,31.34],[2007,36.51],[2008,44.67],[2009,51.34],[2010,78.06],[2011,82.89],[2012,89.11],[2013,93.03],[2014,103.51],[2015,103.97],[2016,106.79],[2018,109.12],[2024,123.89],[2025,142.97]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#E07A5F","type":"solid"},"itemStyle":{"color":"#E07A5F"},"emphasis":{"focus":"series"}},{"name":"贵州","type":"line","yAxisIndex":0,"z":3,"data":[[2006,40.3],[2007,39.67],[2008,42.97],[2009,43.62],[2010,46.36],[2011,62.99],[2012,94.51],[2013,100.72],[2014,104.75],[2015,111.65],[2016,117.43],[2018,122.69],[2024,110.41],[2025,116.64]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#B5463B","type":"solid"},"itemStyle":{"color":"#B5463B"},"emphasis":{"focus":"series"}}],"labor":[{"name":"黑龙江","type":"line","yAxisIndex":0,"z":3,"data":[[2006,76.04],[2007,82.12],[2008,89.12],[2009,104.6],[2010,119.3],[2011,153.71],[2012,190.89],[2013,220.44],[2014,226.18],[2015,219.48],[2016,227.1],[2018,228.3],[2024,218.82],[2025,187.22]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"吉林","type":"line","yAxisIndex":0,"z":3,"data":[[2006,127.73],[2007,135.23],[2008,142.36],[2009,147.99],[2010,188.72],[2011,255.7],[2012,365.56],[2013,411.56],[2014,433.27],[2015,422.86],[2016,406.91],[2018,341.56],[2024,400.32],[2025,366.88]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"内蒙古","type":"line","yAxisIndex":0,"z":3,"data":[[2006,119.74],[2007,133.59],[2008,154.76],[2009,168.67],[2010,178.53],[2011,237.85],[2012,289.04],[2013,303.93],[2014,300.81],[2015,299.92],[2016,244.61],[2018,214.69],[2024,141.79],[2025,117.05]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"新疆","type":"line","yAxisIndex":0,"z":3,"data":[[2006,131.81],[2007,145.44],[2008,160.9],[2009,180.35],[2010,242.83],[2011,250.62],[2012,344.13],[2013,353.98],[2014,363.69],[2015,299.95],[2016,310.38],[2018,289.2],[2024,208.42],[2025,174.37]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#5B6FB5","type":"solid"},"itemStyle":{"color":"#5B6FB5"},"emphasis":{"focus":"series"}},{"name":"山东","type":"line","yAxisIndex":0,"z":3,"data":[[2006,138.28],[2007,153.16],[2008,150.23],[2009,159.03],[2010,187.14],[2011,241.48],[2012,321.5],[2013,390.41],[2014,407.26],[2015,418.39],[2016,395.73],[2018,387.24],[2024,402.79],[2025,337.7]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#D99A2B","type":"dashed"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"河南","type":"line","yAxisIndex":0,"z":3,"data":[[2006,120.9],[2007,123.61],[2008,143.55],[2009,170.01],[2010,206.86],[2011,253.2],[2012,338.91],[2013,371.7],[2014,409.22],[2015,364.88],[2016,335.4],[2018,332.53],[2024,316.57],[2025,335.59]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#8D6E63","type":"dashed"},"itemStyle":{"color":"#8D6E63"},"emphasis":{"focus":"series"}},{"name":"四川","type":"line","yAxisIndex":0,"z":3,"data":[[2006,188.79],[2007,196.5],[2008,267.23],[2009,275.66],[2010,345.38],[2011,440.26],[2012,596.54],[2013,705.84],[2014,757.68],[2015,787.28],[2016,785.45],[2018,814.31],[2024,808.72],[2025,685.24]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#E07A5F","type":"solid"},"itemStyle":{"color":"#E07A5F"},"emphasis":{"focus":"series"}},{"name":"贵州","type":"line","yAxisIndex":0,"z":3,"data":[[2006,232.85],[2007,270.28],[2008,292.07],[2009,343.29],[2010,421.81],[2011,523.22],[2012,735.37],[2013,889.59],[2014,962.6],[2015,948.36],[2016,949.43],[2018,927.74],[2024,1097.3],[2025,1060.01]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#B5463B","type":"solid"},"itemStyle":{"color":"#B5463B"},"emphasis":{"focus":"series"}}],"profit":[{"name":"黑龙江","type":"line","yAxisIndex":0,"z":3,"data":[[2006,185.8],[2007,112.68],[2008,179.4],[2009,149.02],[2010,227.09],[2011,275.57],[2012,227.36],[2013,150.79],[2014,203.3],[2015,-24.12],[2016,-378.56],[2018,-113.23],[2024,-331.61],[2025,-123.59]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"吉林","type":"line","yAxisIndex":0,"z":3,"data":[[2006,76.69],[2007,58.55],[2008,122.44],[2009,40.7],[2010,187.99],[2011,229.97],[2012,160.06],[2013,66.58],[2014,-23.29],[2015,-181.99],[2016,-398.22],[2018,-221.91],[2024,-364.6],[2025,-75.95]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#3B6E8F","type":"solid"},"itemStyle":{"color":"#3B6E8F"},"emphasis":{"focus":"series"}},{"name":"内蒙古","type":"line","yAxisIndex":0,"z":3,"data":[[2006,117.39],[2007,188.78],[2008,181.84],[2009,186.9],[2010,372.36],[2011,382.89],[2012,344.31],[2013,316.24],[2014,376.69],[2015,112.98],[2016,-154.87],[2018,140.55],[2024,43.19],[2025,233.45]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"新疆","type":"line","yAxisIndex":0,"z":3,"data":[[2006,232.4],[2007,379.51],[2008,278.93],[2009,364.5],[2010,367.54],[2011,405.3],[2012,361.22],[2013,106.91],[2014,298.05],[2015,-16.45],[2016,-35.59],[2018,181.6],[2024,-37.44],[2025,374.72]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#5B6FB5","type":"solid"},"itemStyle":{"color":"#5B6FB5"},"emphasis":{"focus":"series"}},{"name":"山东","type":"line","yAxisIndex":0,"z":3,"data":[[2006,238.92],[2007,363.4],[2008,234.48],[2009,380.16],[2010,337.87],[2011,391.33],[2012,276.94],[2013,138.68],[2014,259.22],[2015,-77.39],[2016,-135.48],[2018,-56.45],[2024,-14.31],[2025,43.25]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#D99A2B","type":"dashed"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"}},{"name":"河南","type":"line","yAxisIndex":0,"z":3,"data":[[2006,237.51],[2007,306.19],[2008,209.84],[2009,233.14],[2010,235.07],[2011,281.49],[2012,231.58],[2013,102.82],[2014,85.92],[2015,-65.21],[2016,-221.36],[2018,-184.44],[2024,-230.23],[2025,-186.88]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#8D6E63","type":"dashed"},"itemStyle":{"color":"#8D6E63"},"emphasis":{"focus":"series"}},{"name":"四川","type":"line","yAxisIndex":0,"z":3,"data":[[2006,79.7],[2007,84.01],[2008,262.84],[2009,59.71],[2010,206.0],[2011,190.51],[2012,103.89],[2013,11.93],[2014,-87.63],[2015,-181.36],[2016,-270.23],[2018,-337.67],[2024,-436.77],[2025,-403.12]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":1.9,"color":"#E07A5F","type":"solid"},"itemStyle":{"color":"#E07A5F"},"emphasis":{"focus":"series"}},{"name":"贵州","type":"line","yAxisIndex":0,"z":3,"data":[[2006,-16.96],[2007,62.58],[2008,52.42],[2009,128.56],[2010,157.27],[2011,-285.02],[2012,-128.95],[2013,-614.14],[2014,-366.84],[2015,-459.09],[2016,-542.24],[2018,-445.58],[2024,-603.09],[2025,-499.01]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.4,"color":"#B5463B","type":"solid"},"itemStyle":{"color":"#B5463B"},"emphasis":{"focus":"series"}}]},"fig14d_rice_prov":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-460,"max":350,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["湖南","重庆","福建","四川","江苏","湖北","贵州","广西","安徽","江西","河南","陕西","云南"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":222.71,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":177.68,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":149.04,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":113.96,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":110.73,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":97.49,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":58.97,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":29.89,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":27.36,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":20.54,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":1.56,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-76.85,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-352.82,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"fig14d_rice_prov_modes":{"中籼稻":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-460,"max":350,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["湖南","重庆","福建","四川","江苏","湖北","贵州","广西","安徽","江西","河南","陕西","云南"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":222.71,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":177.68,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":149.04,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":113.96,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":110.73,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":97.49,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":58.97,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":29.89,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":27.36,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":20.54,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":1.56,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-76.85,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-352.82,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"粳稻":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-240,"max":460,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["吉林","内蒙古","安徽","河北","河南","黑龙江","辽宁","山东","云南","江苏","浙江","宁夏"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":356.88,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":278.57,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":259.78,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":127.04,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":113.49,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":92.53,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":58.26,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":57.31,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":8.34,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":4.27,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-21.11,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-116.81,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"早籼稻":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-310,"max":220,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["安徽","江西","湖南","湖北","广东","福建","广西","海南","浙江"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":150.29,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":131.77,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":61.89,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":11.44,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-49.47,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-51.89,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-111.68,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-119.9,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-131.33,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]},"晚籼稻":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":18,"right":56,"top":32,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":-600,"max":120,"axisLabel":{"fontSize":10},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["江西","湖南","湖北","福建","安徽","广西","浙江","广东","海南"],"inverse":true,"axisLabel":{"fontSize":11.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"series":[{"name":"每亩净利润","type":"bar","barMaxWidth":16,"data":[{"value":89.42,"itemStyle":{"color":"#2A7F86"},"label":{"position":"right"}},{"value":-31.57,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-31.9,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-45.6,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-46.34,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-46.56,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-53.08,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-120.96,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}},{"value":-394.1,"itemStyle":{"color":"#C25E50"},"label":{"position":"left"}}],"label":{"show":true,"fontSize":9.8,"color":"#2E3D4F","distance":4}}]}},"fig15a_us_cn_price":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":2020,"max":2025,"interval":1,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":4,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":9,"textStyle":{"fontSize":11}},"series":[{"name":"中国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,115.56],[2021,126.58],[2022,134.75],[2023,129.91],[2024,100.93],[2025,106.23]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"中国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,105.07],[2021,110.93],[2022,119.26],[2023,116.23],[2024,121.48],[2025,113.14]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"美国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,49.01],[2021,64.32],[2022,85.89],[2023,68.43],[2024,55.73],[2025,55.37]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"美国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,51.57],[2021,50.06],[2022,68.1],[2023,67.57],[2024,64.58],[2025,62.66]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"dashed"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig15a_us_cn_price_modes":{"玉米":[{"name":"中国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,115.56],[2021,126.58],[2022,134.75],[2023,129.91],[2024,100.93],[2025,106.23]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"中国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,105.07],[2021,110.93],[2022,119.26],[2023,116.23],[2024,121.48],[2025,113.14]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"美国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,49.01],[2021,64.32],[2022,85.89],[2023,68.43],[2024,55.73],[2025,55.37]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"美国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,51.57],[2021,50.06],[2022,68.1],[2023,67.57],[2024,64.58],[2025,62.66]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"dashed"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"小麦":[{"name":"中国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,114.18],[2021,123.06],[2022,150.35],[2023,126.71],[2024,119.97],[2025,118.76]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"中国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,116.06],[2021,109.48],[2022,109.48],[2023,125.35],[2024,119.23],[2025,121.99]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"美国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,57.83],[2021,79.61],[2022,110.75],[2023,98.36],[2024,71.89],[2025,66.21]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"美国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,76.3],[2021,97.57],[2022,121.26],[2023,121.78],[2024,97.65],[2025,97.44]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"dashed"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"稻谷":[{"name":"中国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,137.54],[2021,135.57],[2022,139.39],[2023,143.73],[2024,139.27],[2025,137.85]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"中国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,132.37],[2021,129.51],[2022,141.75],[2023,137.82],[2024,140.71],[2025,133.58]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"美国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,100.34],[2021,104.31],[2022,126.95],[2023,119.74],[2024,106.96],[2025,92.59]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"美国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,73.56],[2021,83.34],[2022,110.69],[2023,113.84],[2024,108.19],[2025,115.12]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"dashed"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"大豆":[{"name":"中国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,242.97],[2021,290.51],[2022,287.48],[2023,254.55],[2024,197.1],[2025,203.33]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"中国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,265.17],[2021,275.6],[2022,300.97],[2023,315.45],[2024,309.92],[2025,295.34]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#183A59","type":"dashed"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"}},{"name":"美国售价","type":"line","yAxisIndex":0,"z":3,"data":[[2020,122.98],[2021,141.18],[2022,168.3],[2023,164.93],[2024,129.17],[2025,127.17]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}},{"name":"美国单位成本","type":"line","yAxisIndex":0,"z":3,"data":[[2020,115.39],[2021,114.58],[2022,149.28],[2023,158.81],[2024,154.8],[2025,148.2]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.1,"color":"#C25E50","type":"dashed"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig15b_us_cn_cpr":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":2020,"max":2025,"interval":1,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":4,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":12,"textStyle":{"fontSize":11}},"series":[{"name":"中国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,9.98],[2021,14.11],[2022,12.99],[2023,11.77],[2024,-16.92],[2025,-6.1]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"美国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,-4.95],[2021,28.48],[2022,26.12],[2023,1.28],[2024,-13.7],[2025,-11.63]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig15b_us_cn_cpr_modes":{"玉米":[{"name":"中国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,9.98],[2021,14.11],[2022,12.99],[2023,11.77],[2024,-16.92],[2025,-6.1]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"美国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,-4.95],[2021,28.48],[2022,26.12],[2023,1.28],[2024,-13.7],[2025,-11.63]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"小麦":[{"name":"中国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,-1.62],[2021,12.4],[2022,37.34],[2023,1.09],[2024,0.62],[2025,-2.65]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"美国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,-24.22],[2021,-18.4],[2022,-8.66],[2023,-19.24],[2024,-26.38],[2025,-32.05]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"稻谷":[{"name":"中国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,3.91],[2021,4.68],[2022,-1.66],[2023,4.29],[2024,-1.02],[2025,3.2]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"美国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,36.4],[2021,25.16],[2022,14.69],[2023,5.18],[2024,-1.13],[2025,-19.57]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}],"大豆":[{"name":"中国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,-8.37],[2021,5.41],[2022,-4.48],[2023,-19.3],[2024,-36.4],[2025,-31.15]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#183A59","type":"solid"},"itemStyle":{"color":"#183A59"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"美国成本利润率","type":"line","yAxisIndex":0,"z":3,"data":[[2020,6.58],[2021,23.22],[2022,12.75],[2023,3.86],[2024,-16.56],[2025,-14.19]],"showSymbol":true,"symbol":"circle","symbolSize":5.5,"connectNulls":false,"lineStyle":{"width":2.8,"color":"#C25E50","type":"solid"},"itemStyle":{"color":"#C25E50"},"emphasis":{"focus":"series"}}]},"fig15c_us_cn_4crops":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":38,"right":34,"top":84,"bottom":38,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"category","data":["小麦","稻谷","玉米","大豆"],"axisLabel":{"fontSize":12.5,"color":"#243447"},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"yAxis":[{"type":"value","min":0,"max":2.5,"axisLabel":{"formatter":"{value}x","color":"#4A5A6A"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"每50公斤总成本比值(中/美)","type":"bar","yAxisIndex":0,"data":[1.25,1.16,1.81,1.99],"itemStyle":{"color":"#C25E50","opacity":0.9},"barMaxWidth":32,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"},"label":{"show":true,"position":"top","fontSize":10.5,"color":"#243447","distance":5},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#5A6878","type":"dashed","width":1.2},"data":[{"yAxis":1.0,"label":{"show":true,"formatter":"1.0x 持平线","position":"insideEndTop","fontSize":10.5,"color":"#4A5A6A"}}]}},{"name":"平均出售价格比值(中/美)","type":"bar","yAxisIndex":0,"data":[1.79,1.49,1.92,1.6],"itemStyle":{"color":"#D99A2B","opacity":0.88},"barMaxWidth":32,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"},"label":{"show":true,"position":"top","fontSize":10.5,"color":"#243447","distance":5}},{"name":"亩均单产比值(中/美)","type":"bar","yAxisIndex":0,"data":[2.04,0.71,0.66,0.62],"itemStyle":{"color":"#2A7F86","opacity":0.9},"barMaxWidth":32,"barGap":"18%","barCategoryGap":"32%","emphasis":{"focus":"series"},"label":{"show":true,"position":"top","fontSize":10.5,"color":"#243447","distance":5}}]},"fig16_corn_soy":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":58,"right":74,"top":88,"bottom":46,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","min":2015,"max":2025,"interval":1,"axisLabel":{"color":"#4A5A6A","fontSize":11},"axisLine":{"lineStyle":{"color":"#BCC7D1"}},"splitLine":{"show":false},"axisTick":{"show":false}},"yAxis":[{"type":"value","axisLabel":{"color":"#4A5A6A","fontSize":11},"splitLine":{"lineStyle":{"color":"#E4E9EF"}},"axisLine":{"show":false}}],"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"玉米净利润","type":"line","yAxisIndex":0,"z":3,"data":[[2015,-134.18],[2016,-299.7],[2017,-175.79],[2018,-163.34],[2019,-126.77],[2020,107.84],[2021,162.07],[2022,163.25],[2023,154.39],[2024,-222.76],[2025,-77.71]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#D99A2B","type":"solid"},"itemStyle":{"color":"#D99A2B"},"emphasis":{"focus":"series"},"markLine":{"silent":true,"symbol":"none","lineStyle":{"color":"#7E8B99","width":1.1,"type":"solid"},"data":[{"yAxis":0,"label":{"show":false}}]}},{"name":"大豆净利润(非三种粮食口径)","type":"line","yAxisIndex":0,"z":3,"data":[[2015,-115.09],[2016,-209.81],[2017,-130.89],[2018,-192.04],[2019,-194.1],[2020,-60.33],[2021,42.23],[2022,-39.69],[2023,-182.31],[2024,-350.8],[2025,-300.7]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.6,"color":"#2A7F86","type":"solid"},"itemStyle":{"color":"#2A7F86"},"emphasis":{"focus":"series"}},{"name":"大豆土地成本","type":"line","yAxisIndex":0,"z":3,"data":[[2015,257.74],[2016,259.0],[2017,251.29],[2018,258.05],[2019,274.69],[2020,288.24],[2021,345.23],[2022,415.34],[2023,468.75],[2024,489.96],[2025,505.14]],"showSymbol":false,"symbol":"circle","symbolSize":6,"connectNulls":false,"lineStyle":{"width":2.2,"color":"#8D6E63","type":"dashed"},"itemStyle":{"color":"#8D6E63"},"emphasis":{"focus":"series"}}]},"fig17_variety_cost":{"backgroundColor":"#FFFFFF","color":["#183A59","#2A7F86","#D99A2B","#C25E50","#3B6E8F","#8D6E63","#5B6FB5","#7C8B9A"],"textStyle":{"fontFamily":"PingFang SC, Hiragino Sans GB, Microsoft YaHei, sans-serif","color":"#243447","fontSize":12},"grid":{"left":16,"right":40,"top":80,"bottom":36,"containLabel":true},"tooltip":{"trigger":"axis","axisPointer":{"type":"cross","lineStyle":{"color":"#B0BEC5","type":"dashed"},"crossStyle":{"color":"#B0BEC5"}},"backgroundColor":"rgba(255,255,255,0.97)","borderColor":"#D5DEE8","textStyle":{"color":"#243447","fontSize":12}},"toolbox":{"right":6,"top":2,"itemSize":14,"feature":{"saveAsImage":{"title":"保存图片","name":"粮食成本收益图","pixelRatio":2,"backgroundColor":"#fff"}}},"xAxis":{"type":"value","max":100,"axisLabel":{"formatter":"{value}%"},"splitLine":{"lineStyle":{"color":"#E4E9EF"}}},"yAxis":{"type":"category","data":["玉米","小麦","稻谷","大豆(对照)","三种粮食平均"],"inverse":true,"axisLabel":{"fontSize":12},"axisLine":{"lineStyle":{"color":"#BCC7D1"}}},"legend":{"top":30,"left":12,"right":40,"itemWidth":15,"itemHeight":8,"itemGap":14,"textStyle":{"fontSize":11.5,"color":"#243447"}},"series":[{"name":"物质与服务费用","type":"bar","stack":"vc","barMaxWidth":32,"data":[37.9,48.7,49.16,26.72,45.2],"itemStyle":{"color":"#3B6E8F"}},{"name":"人工成本","type":"bar","stack":"vc","barMaxWidth":32,"data":[30.53,25.79,28.97,20.94,28.49],"itemStyle":{"color":"#D99A2B"}},{"name":"土地成本","type":"bar","stack":"vc","barMaxWidth":32,"data":[31.57,25.51,21.88,52.33,26.3],"itemStyle":{"color":"#8D6E63"}}]}}</script>
     <script type="application/json" id="chart-meta-json">{"fig1_overview":{"units":{"产值合计":"元/亩","总成本":"元/亩","成本利润率":"%"},"decimals":2,"isTimeCat":true,"cat_axis":true,"barOnlyAxisPointer":true},"fig2_stage":{"units":{"阶段平均净利润":"元/亩","阶段平均成本利润率":"%"},"decimals":2,"cat_axis":true,"isStage":true,"label_fmt":"toFixed1","horizontal":false,"barOnlyAxisPointer":true},"fig3_crops_profit":{"units":{"三种粮食平均":"元/亩","稻谷":"元/亩","小麦":"元/亩","玉米":"元/亩"},"decimals":2},"fig4_cost_share":{"units":{"物质与服务费用":"%","人工成本":"%","土地成本":"%"},"decimals":2,"isTimeCat":true,"cat_axis":true},"fig5a_labor_trend":{"units":{"亩均用工数量":"日/亩","劳动日工价":"元/日"},"decimals":2,"isTimeCat":true,"cat_axis":true,"barOnlyAxisPointer":true},"fig5b_lmdi":{"units":{},"decimals":2,"wfCustom":true,"wfDefault":"90"},"fig6_land":{"units":{"自营地折租":"元/亩","流转地租金(亩均分摊)":"元/亩","土地成本占总成本比重":"%"},"decimals":2,"isTimeCat":true,"cat_axis":true},"fig7_material":{"units":{"化肥费":"元/亩","租赁作业费":"元/亩","机械作业费":"元/亩","种子费":"元/亩","农药费":"元/亩"},"decimals":2},"fig8_fert":{"units":{"每亩化肥金额":"元/亩","隐含化肥折纯单价":"元/公斤折纯"},"decimals":2,"isTimeCat":true,"cat_axis":true,"barOnlyAxisPointer":true},"fig9_unit_cost":{"units":{"平均出售价格":"元/50公斤","每50公斤总成本":"元/50公斤","每50公斤现金成本":"元/50公斤"},"decimals":2},"fig10_breakeven":{"units":{"平均出售价格":"元/50公斤","每50公斤总成本":"元/50公斤","每50公斤现金成本":"元/50公斤"},"decimals":2,"cat_axis":true,"horizontal":true},"fig11_cash_net":{"units":{"现金收益":"元/亩","净利润":"元/亩","非现金成本(家庭折价+自营地折租)":"元/亩"},"decimals":2},"fig12_rice_types":{"units":{"早籼稻":"元/亩","中籼稻":"元/亩","晚籼稻":"元/亩","粳稻":"元/亩"},"decimals":2},"fig13_corn_region":{"units":{"每亩净利润":"元/亩"},"decimals":2,"cat_axis":true,"horizontal":true,"label_fmt":"toFixed0","barOnlyAxisPointer":true},"fig14a_wheat_prov":{"units":{"每亩净利润":"元/亩"},"decimals":2,"cat_axis":true,"horizontal":true,"label_fmt":"toFixed0","barOnlyAxisPointer":true},"fig14b_soy_prov":{"units":{"每亩净利润":"元/亩"},"decimals":2,"cat_axis":true,"horizontal":true,"label_fmt":"toFixed0","barOnlyAxisPointer":true},"fig14c_corn_panel":{"units":{"黑龙江":"元/亩","吉林":"元/亩","内蒙古":"元/亩","新疆":"元/亩","山东":"元/亩","河南":"元/亩","四川":"元/亩","贵州":"元/亩"},"decimals":1},"fig14d_rice_prov":{"units":{"每亩净利润":"元/亩"},"decimals":2,"cat_axis":true,"horizontal":true,"label_fmt":"toFixed0","barOnlyAxisPointer":true},"fig15a_us_cn_price":{"units":{"中国售价":"元/50公斤","中国单位成本":"元/50公斤","美国售价":"元/50公斤","美国单位成本":"元/50公斤"},"decimals":2},"fig15b_us_cn_cpr":{"units":{"中国成本利润率":"%","美国成本利润率":"%"},"decimals":2},"fig15c_us_cn_4crops":{"units":{"每50公斤总成本比值(中/美)":"倍","平均出售价格比值(中/美)":"倍","亩均单产比值(中/美)":"倍"},"decimals":2,"cat_axis":true,"label_fmt":"toFixed2","barOnlyAxisPointer":true},"fig16_corn_soy":{"units":{"玉米净利润":"元/亩","大豆净利润(非三种粮食口径)":"元/亩","大豆土地成本":"元/亩"},"decimals":2},"fig17_variety_cost":{"units":{"物质与服务费用":"%","人工成本":"%","土地成本":"%"},"decimals":2,"cat_axis":true,"horizontal":true}}</script>
-    <script>
-(function() {
-  window.__JS_ERRORS = [];
-  window.addEventListener('error', function(e) { window.__JS_ERRORS.push(String(e.message || e)); });
-
-  var SPECS = JSON.parse(document.getElementById('chart-specs-json').textContent);
-  var METAS = JSON.parse(document.getElementById('chart-meta-json').textContent);
-  var INST = {};
-  var STATE = {};
-  var PAL = ['#183A59', '#2A7F86', '#D99A2B', '#C25E50', '#3B6E8F', '#8D6E63', '#5B6FB5', '#7C8B9A'];
-
-  function fnum(v, d) {
-    if (v === null || v === undefined || isNaN(v)) return '-';
-    return Number(v).toLocaleString('zh-CN', { minimumFractionDigits: d, maximumFractionDigits: d });
-  }
-  function unitFor(m, sname) {
-    if (m.units && m.units[sname] !== undefined) return m.units[sname];
-    return '';
-  }
-  function makeLabelFormatter(m, seriesName) {
-    return function(p) {
-      var val = (p.data && typeof p.data === 'object' && p.data.actual !== undefined) ? p.data.actual : (Array.isArray(p.value) ? p.value[1] : p.value);
-      if (val === null || val === undefined) return '';
-      var d = m.label_fmt === 'toFixed0' ? 0 : (m.label_fmt === 'toFixed2' ? 2 : 1);
-      if (p.data && p.data.is_delta) return (val > 0 ? '+' : '') + fnum(val, d);
-      if (m.signedLabel && val > 0) return '+' + fnum(val, d);
-      return fnum(val, d);
-    };
-  }
-  function makeTooltip(m, cid) {
-    return function(params) {
-      var list = Array.isArray(params) ? params : [params];
-      list = list.filter(function(p) { return !(m.wf && p.seriesName === '辅助底'); });
-      if (!list.length) return '';
-      var state = STATE[cid] || {};
-      var unitMap = state.unitMap || m.units || {};
-      var dec = m.decimals !== undefined ? m.decimals : 2;
-
-      if (state.scatterCorn) {
-        var v = list[0].value;
-        return '<div style="font-weight:700;margin-bottom:4px;">' + list[0].name + '</div>' +
-          '<div>每亩净利润：<b style="color:' + (v[1] >= 0 ? '#1F6E6C' : '#B5463B') + '">' + fnum(v[1], 2) + ' 元/亩</b></div>' +
-          '<div>土地成本：' + fnum(v[0], 2) + ' 元/亩</div>' +
-          '<div>人工成本：' + fnum(v[2], 2) + ' 元/亩</div>' +
-          '<div>现金收益：' + fnum(v[3], 2) + ' 元/亩</div>' +
-          '<div>主产品单产：' + fnum(v[4], 2) + ' 公斤/亩</div>';
-      }
-      var first = list[0];
-      var title = '';
-      if (m.isTimeCat) title = (first.axisValue || first.name) + ' 年';
-      else if (m.cat_axis || m.horizontal) title = first.name || first.axisValueLabel || first.axisValue;
-      else title = (Array.isArray(first.value) ? first.value[0] : first.axisValue) + ' 年';
-      var out = '<div style="font-weight:700;margin-bottom:5px;border-bottom:1px solid #E8EEF4;padding-bottom:4px;">' + title + '</div>';
-      list.forEach(function(p) {
-        var val = Array.isArray(p.value) ? p.value[1] : p.value;
-        var unit = unitMap[p.seriesName] !== undefined ? unitMap[p.seriesName] : '';
-        var lbl = p.seriesName;
-        if (m.wf) {
-          if (p.data && p.data.actual !== undefined) val = p.data.actual;
-          lbl = p.name;
-        }
-        var prefix = (m.wf && p.data && p.data.is_delta && val > 0) ? '+' : '';
-        if (val !== null && val !== undefined) {
-          out += '<div style="display:flex;justify-content:space-between;gap:22px;margin:2px 0;">' +
-            '<span>' + p.marker + lbl + '</span><b>' + prefix + fnum(val, dec) + (unit ? ' ' + unit : '') + '</b></div>';
-        }
-      });
-      return out;
-    };
-  }
-
-  function buildWfData(p) {
-    var c0 = p.c0, c1 = p.c1, eq = p.eq, ew = p.ew;
-    var l1 = c0 + eq, l2 = l1 + ew;
-    var items = [
-      { name: p.y0 + '年人工成本', low: 0, high: c0, actual: c0, isDelta: false, color: '#183A59' },
-      { name: '用工数量变动效应', low: Math.min(c0, l1), high: Math.max(c0, l1), actual: eq, isDelta: true, color: eq >= 0 ? '#2A7F86' : '#C25E50' },
-      { name: '综合日工价变动效应', low: Math.min(l1, l2), high: Math.max(l1, l2), actual: ew, isDelta: true, color: ew >= 0 ? '#2A7F86' : '#C25E50' },
-      { name: p.y1 + '年人工成本', low: 0, high: c1, actual: c1, isDelta: false, color: '#183A59' }
-    ];
-    items.forEach(function(it) {
-      var txt = (it.isDelta && it.actual > 0 ? '+' : '') + Number(it.actual).toFixed(1);
-      it.labelText = txt.replace('-', '−');
-    });
-    return items;
-  }
-
-  function makeWfSeries(items) {
-    var sdata = items.map(function(it, i) {
-      return { value: [i, it.low, it.high], name: it.name, itemStyle: { color: it.color } };
-    });
-    return {
-      name: '人工成本瀑布', type: 'custom', encode: { x: 0, y: [1, 2] },
-      data: sdata,
-      renderItem: function(params, api) {
-        var idx = params.dataIndex;
-        var it = items[idx];
-        if (!it) return { type: 'group', children: [] };
-        var pLow = api.coord([api.value(0), api.value(1)]);
-        var pHigh = api.coord([api.value(0), api.value(2)]);
-        var yTop = Math.min(pLow[1], pHigh[1]);
-        var h = Math.max(2, Math.abs(pLow[1] - pHigh[1]));
-        var w = 56, x = pLow[0] - w / 2;
-        return { type: 'group', children: [
-          { type: 'rect', shape: { x: x, y: yTop, width: w, height: h, r: 2 }, style: { fill: it.color } },
-          { type: 'text', style: { text: it.labelText, x: x + w / 2, y: yTop - 8, textAlign: 'center', textVerticalAlign: 'bottom', fontSize: 12.5, fontWeight: 700, fill: it.color } }
-        ] };
-      }
-    };
-  }
-
-  function makeWfTip(items) {
-    return function(params) {
-      var it = items[params.dataIndex];
-      if (!it) return '';
-      var v = (it.isDelta && it.actual > 0 ? '+' : '') + Number(it.actual).toFixed(2).replace('-', '−');
-      return '<div style="font-weight:700;margin-bottom:4px;">' + it.name + '</div><div>金额：<b>' + v + ' 元/亩</b></div>';
-    };
-  }
-
-  function initOne(cid) {
-    var el = document.getElementById(cid);
-    if (!el) return;
-    var opt = JSON.parse(JSON.stringify(SPECS[cid]));
-    var m = METAS[cid] || {};
-    if (m.barOnly || m.horizontal || m.barOnlyAxisPointer) {
-      opt.tooltip.axisPointer = { type: 'shadow' };
-    }
-    // 去掉纵轴标题避免与图例重叠（单位在tooltip、副标题与图注中完整标注）
-    var ya = Array.isArray(opt.yAxis) ? opt.yAxis : [opt.yAxis];
-    ya.forEach(function(y) { if (y) delete y.name; });
-    // 数值轴标签去除千分位逗号
-    var xa = Array.isArray(opt.xAxis) ? opt.xAxis : [opt.xAxis];
-    xa.forEach(function(x) {
-      if (x && x.type === 'value') {
-        var prevF = x.axisLabel && x.axisLabel.formatter;
-        if (!(typeof prevF === 'string' && prevF.indexOf('%') >= 0)) {
-          x.axisLabel = Object.assign({}, x.axisLabel || {}, { formatter: function(v) { return String(v).replace(/,/g, ''); } });
-        }
-      }
-    });
-    if (m.isTimeCat && opt.xAxis && opt.xAxis.data) {
-      var catN = opt.xAxis.data.length;
-      opt.xAxis.axisLabel.interval = function(index, value) { return index === 0 || index === catN - 1 || index % 5 === 0; };
-    }
-    if (!m.wfCustom) opt.tooltip.formatter = makeTooltip(m, cid);
-
-    if (m.label_fmt) {
-      opt.series.forEach(function(s) {
-        if (s.type === 'bar' && s.label && s.label.show) {
-          s.label.formatter = makeLabelFormatter(m, s.name);
-        }
-      });
-    }
-
-    if (m.wfCustom) {
-      var wp = SPECS.fig5b_lmdi_presets[m.wfDefault];
-      var witems = buildWfData(wp);
-      var cats = [wp.y0 + '年\n人工成本', '用工数量\n变动效应', '综合日工价\n变动效应', wp.y1 + '年\n人工成本'];
-      opt.xAxis = { type: 'category', data: cats, axisLabel: { interval: 0, fontSize: 11.5, lineHeight: 17, color: '#243447' }, axisLine: { lineStyle: { color: '#BCC7D1' } }, axisTick: { show: false } };
-      opt.series = [makeWfSeries(witems)];
-      opt.tooltip.formatter = makeWfTip(witems);
-    }
-
-    var inst = echarts.init(el, null, { renderer: 'canvas' });
-    inst.setOption(opt);
-    INST[cid] = inst;
-    STATE[cid] = { unitMap: Object.assign({}, m.units || {}), mode: 'default' };
-  }
-
-  function bindToolbars() {
-    document.querySelectorAll('[data-chart-btn]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var cid = btn.getAttribute('data-chart-btn');
-        var act = btn.getAttribute('data-action');
-        btn.parentElement.querySelectorAll('button').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var inst = INST[cid];
-        if (!inst) return;
-        var m = METAS[cid];
-
-        if (cid === 'fig1_overview') {
-          if (act === 'real') {
-            var sr = JSON.parse(JSON.stringify(SPECS.fig1_overview_real_series));
-            sr[2].markLine = SPECS.fig1_overview.series[2].markLine;
-            inst.setOption({ series: sr }, { replaceMerge: ['series'] });
-          } else {
-            inst.setOption({ series: SPECS.fig1_overview.series }, { replaceMerge: ['series'] });
-          }
-        } else if (cid === 'fig4_cost_share') {
-          if (act === 'abs') {
-            inst.setOption({ yAxis: [{ max: null, axisLabel: { formatter: function(v) { return String(v); } } }], series: SPECS.fig4_cost_share_abs_series }, { replaceMerge: ['series'] });
-          } else {
-            inst.setOption({ yAxis: [{ min: 0, max: 100, axisLabel: { formatter: '{value}%' } }], series: SPECS.fig4_cost_share.series }, { replaceMerge: ['series'] });
-          }
-        } else if (cid === 'fig5b_lmdi') {
-          var p = SPECS.fig5b_lmdi_presets[act];
-          var witems = buildWfData(p);
-          var cats = [p.y0 + '年\n人工成本', '用工数量\n变动效应', '综合日工价\n变动效应', p.y1 + '年\n人工成本'];
-          inst.setOption({ xAxis: { data: cats }, series: [makeWfSeries(witems)] });
-          inst.setOption({ tooltip: { formatter: makeWfTip(witems) } });
-        } else if (cid === 'fig7_material') {
-          if (act === 'share') {
-            var ss = SPECS.fig7_material_share_series;
-            inst.setOption({ yAxis: [{ axisLabel: { formatter: '{value}%' } }], series: ss }, { replaceMerge: ['series'] });
-            STATE[cid].unitMap = { '化肥费占比': '%', '租赁作业费占比': '%', '机械作业费占比': '%', '种子费占比': '%', '农药费占比': '%' };
-          } else {
-            inst.setOption({ yAxis: [{ axisLabel: { formatter: function(v) { return String(v); } } }], series: SPECS.fig7_material.series }, { replaceMerge: ['series'] });
-            STATE[cid].unitMap = Object.assign({}, m.units);
-          }
-        } else if (cid === 'fig14c_corn_panel') {
-          var sr = JSON.parse(JSON.stringify(SPECS.fig14c_corn_panel_modes[act]));
-          inst.setOption({ series: sr }, { replaceMerge: ['series'] });
-        } else if (cid === 'fig14d_rice_prov') {
-          var ro = JSON.parse(JSON.stringify(SPECS.fig14d_rice_prov_modes[act]));
-          ro.tooltip = Object.assign({}, ro.tooltip, { axisPointer: { type: 'shadow' }, formatter: makeTooltip(m, cid) });
-          ro.xAxis.axisLabel = Object.assign({}, ro.xAxis.axisLabel || {}, { formatter: function(v) { return String(v).replace(/,/g, ''); } });
-          ro.series[0].label = Object.assign({}, ro.series[0].label || {}, { formatter: function(p) { return fnum(p.value, 0); } });
-          inst.setOption(ro, true);
-        } else if (cid === 'fig15a_us_cn_price') {
-          var srp = JSON.parse(JSON.stringify(SPECS.fig15a_us_cn_price_modes[act]));
-          inst.setOption({ series: srp }, { replaceMerge: ['series'] });
-          // 同步切换右侧成本利润率图
-          if (INST['fig15b_us_cn_cpr']) {
-            var src = JSON.parse(JSON.stringify(SPECS.fig15b_us_cn_cpr_modes[act]));
-            INST['fig15b_us_cn_cpr'].setOption({ series: src }, { replaceMerge: ['series'] });
-            var cprBtns = document.querySelectorAll('[data-chart-btn="fig15b_us_cn_cpr"]');
-            cprBtns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-action') === act); });
-          }
-        } else if (cid === 'fig15b_us_cn_cpr') {
-          var src2 = JSON.parse(JSON.stringify(SPECS.fig15b_us_cn_cpr_modes[act]));
-          inst.setOption({ series: src2 }, { replaceMerge: ['series'] });
-          if (INST['fig15a_us_cn_price']) {
-            var srp2 = JSON.parse(JSON.stringify(SPECS.fig15a_us_cn_price_modes[act]));
-            INST['fig15a_us_cn_price'].setOption({ series: srp2 }, { replaceMerge: ['series'] });
-            var prBtns = document.querySelectorAll('[data-chart-btn="fig15a_us_cn_price"]');
-            prBtns.forEach(function(b) { b.classList.toggle('active', b.getAttribute('data-action') === act); });
-          }
-        } else if (cid === 'fig13_corn_region') {
-          if (act === 'scatter') {
-            var so = JSON.parse(JSON.stringify(SPECS.fig13_corn_region_scatter));
-            so.tooltip = { trigger: 'item', backgroundColor: 'rgba(255,255,255,0.97)', borderColor: '#D5DEE8', textStyle: { color: '#243447', fontSize: 12 }, formatter: makeTooltip(m, cid) };
-            so.series[0].symbolSize = function(val) { return Math.max(11, Math.min(32, 8 + val[2] / 42)); };
-            so.series[0].label = { show: true, fontSize: 10.5, color: '#243447', formatter: function(p) { return p.data.name; } };
-            so.xAxis.axisLabel = { formatter: function(v) { return String(v); } };
-            STATE[cid].scatterCorn = true;
-            inst.setOption(so, true);
-          } else {
-            STATE[cid].scatterCorn = false;
-            var bo = JSON.parse(JSON.stringify(SPECS.fig13_corn_region));
-            bo.tooltip = Object.assign({}, bo.tooltip, { formatter: makeTooltip(METAS[cid], cid) });
-            bo.xAxis.axisLabel = { formatter: function(v) { return String(v); } };
-            bo.series[0].label = { show: true, fontSize: 10.5, color: '#2E3D4F', formatter: function(p) { return fnum(p.value, 0); } };
-            inst.setOption(bo, true);
-          }
-        }
-      });
-    });
-
-    document.querySelectorAll('[data-zoom-btn]').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        var cid = btn.getAttribute('data-zoom-btn');
-        var y0 = Number(btn.getAttribute('data-y0'));
-        btn.parentElement.querySelectorAll('button').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        var m = METAS[cid] || {};
-        if (m.isTimeCat) {
-          var catArr = INST[cid].getOption().xAxis[0].data;
-          var idx = catArr.indexOf(String(y0));
-          INST[cid].setOption({ xAxis: { min: idx >= 0 ? idx : 0, max: catArr.length - 1 } });
-        } else {
-          INST[cid].setOption({ xAxis: { min: y0, max: 2025 } });
-        }
-      });
-    });
-  }
-
-  // 滚动高亮目录
-  function setupSpy() {
-    var links = Array.prototype.slice.call(document.querySelectorAll('.sidebar nav a[data-target]'));
-    var map = {};
-    links.forEach(function(a) { map[a.getAttribute('data-target')] = a; });
-    var obs = new IntersectionObserver(function(entries) {
-      entries.forEach(function(e) {
-        if (e.isIntersecting) {
-          links.forEach(function(a) { a.classList.remove('active'); });
-          var a = map[e.target.id];
-          if (a) a.classList.add('active');
-        }
-      });
-    }, { rootMargin: '-8% 0px -78% 0px', threshold: 0 });
-    Object.keys(map).forEach(function(id) { var el = document.getElementById(id); if (el) obs.observe(el); });
-  }
-
-  function initAll() {
-    document.querySelectorAll('div.chart[data-cid]').forEach(function(el) {
-      var cid = el.getAttribute('data-cid');
-      try { initOne(cid); } catch (err) { window.__JS_ERRORS.push(cid + ': ' + String(err)); }
-    });
-    try { bindToolbars(); } catch (err) { window.__JS_ERRORS.push('toolbar: ' + String(err)); }
-    try { setupSpy(); } catch (err) { window.__JS_ERRORS.push('spy: ' + String(err)); }
-    try {
-      var bar = document.getElementById('read-progress');
-      if (bar) {
-        var upd = function() {
-          var h = document.documentElement.scrollHeight - window.innerHeight;
-          bar.style.width = (h > 0 ? Math.min(100, Math.max(0, window.scrollY / h * 100)) : 0) + '%';
-        };
-        window.addEventListener('scroll', upd, { passive: true });
-        upd();
-      }
-    } catch (err) {}
-
-    // 响应式resize
-    var rTimer = null;
-    window.addEventListener('resize', function() {
-      clearTimeout(rTimer);
-      rTimer = setTimeout(function() {
-        Object.keys(INST).forEach(function(k) { try { INST[k].resize(); } catch (e) {} });
-      }, 120);
-    });
-    if (window.ResizeObserver) {
-      var ro = new ResizeObserver(function() {
-        clearTimeout(rTimer);
-        rTimer = setTimeout(function() { Object.keys(INST).forEach(function(k) { try { INST[k].resize(); } catch (e) {} }); }, 150);
-      });
-      document.querySelectorAll('div.chart[data-cid]').forEach(function(el) { ro.observe(el); });
-    }
-
-    // 打印与折叠表展开适配
-    window.addEventListener('beforeprint', function() {
-      document.querySelectorAll('details.app').forEach(function(d) { d.setAttribute('data-was-open', d.open ? '1' : '0'); d.open = true; });
-      Object.keys(INST).forEach(function(k) { try { INST[k].resize(); } catch (e) {} });
-    });
-    window.addEventListener('afterprint', function() {
-      document.querySelectorAll('details.app').forEach(function(d) { if (d.getAttribute('data-was-open') === '0') d.open = false; });
-      Object.keys(INST).forEach(function(k) { try { INST[k].resize(); } catch (e) {} });
-    });
-
-    // QA状态写入DOM（供无头浏览器dump-dom自动核验）
-    setTimeout(function() {
-      var total = Object.keys(INST).length, ok = 0, canvasOk = 0;
-      Object.keys(INST).forEach(function(k) {
-        var inst = INST[k];
-        var el = inst.getDom();
-        var cvs = el.querySelectorAll('canvas');
-        if (cvs.length && cvs[0].width > 100 && cvs[0].height > 100) canvasOk++;
-        var opt = inst.getOption();
-        if (opt && opt.series && opt.series.length && opt.series.some(function(s) { return s.data && s.data.length > 0; })) ok++;
-      });
-      var qa = { totalContainers: document.querySelectorAll('div.chart[data-cid]').length, initialized: total, seriesNonEmpty: ok, canvasSized: canvasOk, jsErrors: window.__JS_ERRORS };
-      var qparams = new URLSearchParams(window.location.search);
-      if (qparams.get('qa') === '1') {
-        var btns = Array.prototype.slice.call(document.querySelectorAll('[data-chart-btn], [data-zoom-btn]'));
-        var failedBtns = [];
-        btns.forEach(function(b) {
-          try {
-            b.click();
-            var cid = b.getAttribute('data-chart-btn') || b.getAttribute('data-zoom-btn');
-            var inst = INST[cid];
-            var opt = inst && inst.getOption();
-            var hasData = opt && opt.series && opt.series.some(function(sr) { return sr.data && sr.data.length > 0 && sr.type; });
-            if (!hasData) failedBtns.push((b.innerText || '') + '(empty series)');
-          } catch (e) {
-            failedBtns.push((b.innerText || '') + ':' + String(e));
-          }
-        });
-        // 再切回默认视图
-        document.querySelectorAll('[data-chart-btn]').forEach(function(b) { if (b.classList.contains('active')) {} });
-        var overflow = [];
-        document.querySelectorAll('.main, .hero, .fig, h2, h3, p, .grid-2, .tbl-title').forEach(function(el) {
-          var r = el.getBoundingClientRect();
-          if (r.width > 0 && r.right > window.innerWidth + 2) overflow.push(el.tagName + '.' + (el.className || '') + ' right=' + Math.round(r.right));
-        });
-        qa.interactions = { testedButtons: btns.length, failedButtons: failedBtns, overflowCount: overflow.length, overflowSample: overflow.slice(0, 10), viewportWidth: window.innerWidth };
-      }
-      var tag = document.createElement('script');
-      tag.id = 'qa-result-json';
-      tag.type = 'application/json';
-      tag.textContent = JSON.stringify(qa);
-      document.body.appendChild(tag);
-
-      // QA截图锚点支持
-      var params = new URLSearchParams(window.location.search);
-      var shot = params.get('shot');
-      if (shot) {
-        document.documentElement.style.scrollBehavior = 'auto';
-        var mode = params.get('mode');
-        if (mode) { var mb = document.querySelector('[data-action="' + mode + '"]'); if (mb) mb.click(); }
-        var target = document.getElementById(shot);
-        if (target) {
-          window.scrollTo(0, 0);
-          var doScroll = function() {
-            var off = target.classList.contains('chart') ? 112 : 14;
-            var rect = target.getBoundingClientRect();
-            var curY = parseFloat((document.querySelector('.layout').style.transform.match(/-?([0-9.]+)px/) || [0,0])[1]);
-            var absTop = rect.top + curY;
-            document.querySelector('.layout').style.transform = 'translate3d(0,' + (-(Math.max(0, absTop - off))) + 'px,0)';
-          };
-          doScroll();
-          setTimeout(doScroll, 200);
-          setTimeout(doScroll, 450);
-        }
-      }
-    }, 600);
-  }
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function() { setTimeout(initAll, 50); });
-  else setTimeout(initAll, 50);
-})();
-</script>
+    <script src="../../assets/js/grain-cost-returns.js"></script>
     </body>
     </html>
     
