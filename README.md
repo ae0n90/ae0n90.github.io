@@ -34,6 +34,7 @@ Then open <http://localhost:8000>.
 - `research/index.html`: research themes
 - `publications/index.html`: selected publications
 - `teaching/index.html`: courses and advising
+- `agpolicy/`: 《农业政策概论》 HTML lecture decks
 - `metrics/index.html`: 计量笔记; `metrics/en/` is the English index
 - `metrics/first-stage-f/`: first essay in Chinese; `metrics/first-stage-f/en/` is the English version. Math uses self-hosted KaTeX in `assets/vendor/katex/`
 - `metrics/good-and-bad-controls/`: second essay in Chinese; `metrics/good-and-bad-controls/en/` is the English version. Path diagrams are drawn by `assets/js/path-diagrams.js`, with stacked SVG fallbacks in `assets/images/metrics/`
