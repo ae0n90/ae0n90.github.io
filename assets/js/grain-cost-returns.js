@@ -349,9 +349,24 @@
             themedSet(inst, { yAxis: [{ axisLabel: { formatter: function (v) { return String(v); } } }], series: JSON.parse(JSON.stringify(SPECS.fig7_material.series)) }, { replaceMerge: ["series"] });
             STATE[cid].unitMap = Object.assign({}, m.units);
           }
-        } else if (cid === "fig14c_corn_panel") {
-          var sr = JSON.parse(JSON.stringify(SPECS.fig14c_corn_panel_modes[act]));
-          themedSet(inst, { series: sr }, { replaceMerge: ["series"] });
+        } else if (SPECS[cid + "_sets"]) {
+          var sets = SPECS[cid + "_sets"];
+          var sel = STATE[cid].sel || (STATE[cid].sel = sets.init.slice());
+          var kv = act.split(":");
+          sel[Number(kv[0])] = kv[1];
+          var pack = sets.data[sel.join("|")];
+          var um = {};
+          var lines = pack.n.map(function (nm, i) {
+            um[nm] = pack.u;
+            return {
+              name: nm, type: "line", z: 3, showSymbol: sets.symbol, symbol: "circle", symbolSize: 5.5, connectNulls: false,
+              data: pack.v[i].map(function (v, j) { return [pack.y0 + j, v]; }),
+              lineStyle: { width: sets.width, color: pack.c[i] }, itemStyle: { color: pack.c[i] }, emphasis: { focus: "series" }
+            };
+          });
+          if (pack.zero) lines[0].markLine = JSON.parse(JSON.stringify(sets.zeroLine));
+          STATE[cid].unitMap = um;
+          themedSet(inst, { series: lines }, { replaceMerge: ["series"] });
         } else if (cid === "fig14d_rice_prov") {
           var ro = JSON.parse(JSON.stringify(SPECS.fig14d_rice_prov_modes[act]));
           ro.tooltip = Object.assign({}, ro.tooltip, { axisPointer: { type: "shadow" }, formatter: makeTooltip(m, cid) });
