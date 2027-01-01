@@ -10,9 +10,9 @@
   var STATE = {};
   var DPR = 1;
   var FONT = '"Source Serif 4", "Songti SC", "Noto Serif CJK SC", "PingFang SC", "Microsoft YaHei", serif';
-  var INK = "#1d2822";
-  var MUTED = "#56655c";
-  var LINE = "#d9e1da";
+  var INK = "#1f2320";
+  var MUTED = "#5c615c";
+  var LINE = "#e4e0d8";
   var PAL = ["#1d4a3c", "#2f6a57", "#b07a2a", "#9a4338", "#326b91", "#7a6248", "#4d6a8a", "#6d7a72"];
   var COLOR_MAP = {
     "#183A59": "#1d4a3c",
@@ -425,6 +425,7 @@
 
   function setupSpy() {
     var links = Array.prototype.slice.call(document.querySelectorAll(".sidebar nav a[data-target], .mobile-nav a[data-target]"));
+    var current = document.getElementById("read-current");
     var map = {};
     links.forEach(function (a) {
       var id = a.getAttribute("data-target");
@@ -435,7 +436,9 @@
       entries.forEach(function (e) {
         if (e.isIntersecting) {
           links.forEach(function (a) { a.classList.remove("active"); });
-          (map[e.target.id] || []).forEach(function (a) { a.classList.add("active"); });
+          var matched = map[e.target.id] || [];
+          matched.forEach(function (a) { a.classList.add("active"); });
+          if (current && matched[0]) current.textContent = matched[0].textContent;
         }
       });
     }, { rootMargin: "-8% 0px -78% 0px", threshold: 0 });

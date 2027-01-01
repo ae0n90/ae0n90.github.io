@@ -20,8 +20,9 @@
 <header class="site-header no-print"><a class="brand" href="../../">Xiaoshi Zhou</a><nav class="nav" aria-label="Primary navigation"><a href="../../about/">About</a><a href="../../research/">Research</a><a href="../../publications/">Publications</a><a href="../../teaching/">Teaching</a><a href="../../metrics/">Metrics</a><a href="../../resources/">Resources</a><a aria-current="page" href="../">AI Learning</a><a href="../../cv/">CV</a></nav></header>
 <nav class="report-crumb no-print" aria-label="面包屑"><a href="https://900112.xyz/">900112.xyz</a><span>/</span><a href="../">learning/</a><span>/</span><span>grain-cost-returns</span></nav>
 <div class="mobile-nav no-print">
+  <div class="read-bar">
   <details>
-    <summary>跳转到章节</summary>
+    <summary><span class="read-kicker">章节</span><span class="read-current" id="read-current">主要发现</span></summary>
     <nav>
       <a href="#summary" data-target="summary">主要发现</a>
       <a href="#method" data-target="method">一、数据来源与统计口径</a>
@@ -35,6 +36,11 @@
       <a href="#appendix" data-target="appendix">附录：数据表、质量核验与参考资料</a>
     </nav>
   </details>
+  <div class="read-bar-actions">
+    <button type="button" class="text-action" onclick="window.print()">打印</button>
+    <button type="button" class="text-action" onclick="window.scrollTo({top:0,behavior:'smooth'})">顶部</button>
+  </div>
+  </div>
 </div>
 <div class="layout">
   <aside class="sidebar no-print">
@@ -59,8 +65,8 @@
       <a href="#appendix" data-target="appendix">附录：长表、核验与资料</a>
     </nav>
     <div class="side-actions">
-      <button class="btn btn-sm" onclick="window.print()">打印 / 另存 PDF</button>
-      <button class="btn btn-sm" onclick="window.scrollTo({top:0,behavior:'smooth'})">返回顶部</button>
+      <button type="button" class="text-action" onclick="window.print()">打印 / 另存 PDF</button>
+      <button type="button" class="text-action" onclick="window.scrollTo({top:0,behavior:'smooth'})">返回顶部</button>
       <div class="side-tip">图表可保存高清 PNG，多数长序列图支持区间与指标切换。</div>
     </div>
   </aside>
