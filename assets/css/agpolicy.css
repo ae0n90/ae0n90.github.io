@@ -1,0 +1,219 @@
+/* Course index for /agpolicy/. Matches the warm editorial pages on 900112.xyz. */
+
+.agpolicy-page {
+  --ap-ink: #1f2320;
+  --ap-body: #2c302d;
+  --ap-muted: #5c615c;
+  --ap-faint: #747872;
+  --ap-line: #e4e0d8;
+  --ap-line-strong: #cfc9be;
+  --ap-paper: #faf9f6;
+  --ap-sheet: #fffefb;
+  --ap-accent: #2f6a57;
+  --ap-accent-dark: #1d4a3c;
+  --ap-soft: #f3f1ec;
+  margin: 0;
+  background: var(--ap-paper);
+  color: var(--ap-body);
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.75;
+}
+
+.agpolicy-page .site-header,
+.agpolicy-page .site-footer,
+.agpolicy-page .agpolicy-main {
+  width: min(920px, calc(100% - 40px));
+  max-width: none;
+}
+
+.agpolicy-page .site-header {
+  background: transparent;
+}
+
+.agpolicy-crumb {
+  width: min(920px, calc(100% - 40px));
+  margin: 0.9rem auto 0;
+  color: var(--ap-faint);
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.agpolicy-crumb a {
+  color: var(--ap-muted);
+  text-decoration: none;
+}
+
+.agpolicy-crumb a:hover {
+  color: var(--ap-accent-dark);
+  text-decoration: underline;
+}
+
+.agpolicy-crumb span {
+  margin: 0 0.4rem;
+  color: var(--ap-line-strong);
+}
+
+.agpolicy-main {
+  margin: 0 auto;
+  padding: 2.4rem 0 4.5rem;
+}
+
+.agpolicy-hero {
+  max-width: 40rem;
+  margin: 0 0 2.4rem;
+}
+
+.agpolicy-hero .eyebrow {
+  margin-bottom: 0.7rem;
+}
+
+.agpolicy-hero h1 {
+  margin: 0;
+  color: var(--ap-ink);
+  font-size: clamp(2.05rem, 4.6vw, 3.15rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.16;
+}
+
+.agpolicy-hero p {
+  margin: 1rem 0 0;
+  color: var(--ap-muted);
+  font-size: 1.0625rem;
+  line-height: 1.78;
+}
+
+.lecture-list {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.lecture-card {
+  display: grid;
+  grid-template-columns: 4.4rem minmax(0, 1fr) auto;
+  gap: 1.1rem 1.25rem;
+  align-items: start;
+  padding: 1.25rem 1.3rem 1.3rem;
+  border: 1px solid var(--ap-line);
+  border-radius: 14px;
+  background: var(--ap-sheet);
+  color: inherit;
+  text-decoration: none;
+  box-shadow: 0 1px 0 rgba(31, 35, 32, 0.02);
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lecture-card:hover {
+  border-color: var(--ap-line-strong);
+  box-shadow: 0 10px 28px rgba(31, 35, 32, 0.06);
+  transform: translateY(-1px);
+  color: inherit;
+  text-decoration: none;
+}
+
+.lecture-no {
+  color: var(--ap-accent);
+  font-family: var(--sans);
+  font-size: 1.55rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.lecture-card h2 {
+  margin: 0 0 0.4rem;
+  color: var(--ap-ink);
+  font-size: 1.28rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+}
+
+.lecture-card p {
+  margin: 0;
+  color: var(--ap-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+}
+
+.lecture-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.7rem;
+  min-width: 6.5rem;
+  padding-top: 0.15rem;
+}
+
+.lecture-pages {
+  color: var(--ap-faint);
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.lecture-go {
+  color: var(--ap-accent-dark);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.lecture-card:hover .lecture-go {
+  color: var(--ap-accent);
+}
+
+.agpolicy-note {
+  margin: 1.6rem 0 0;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--ap-line);
+  color: var(--ap-faint);
+  font-family: var(--sans);
+  font-size: 0.86rem;
+  line-height: 1.7;
+}
+
+@media (max-width: 720px) {
+  .agpolicy-page .site-header,
+  .agpolicy-page .site-footer,
+  .agpolicy-page .agpolicy-main,
+  .agpolicy-crumb {
+    width: min(920px, calc(100% - 28px));
+  }
+
+  .agpolicy-main {
+    padding: 1.6rem 0 3.2rem;
+  }
+
+  .lecture-card {
+    grid-template-columns: 3.1rem minmax(0, 1fr);
+    gap: 0.75rem 0.9rem;
+    padding: 1.05rem 1rem 1.1rem;
+  }
+
+  .lecture-meta {
+    grid-column: 2;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    min-width: 0;
+    padding-top: 0;
+  }
+
+  .lecture-no {
+    font-size: 1.35rem;
+  }
+
+  .lecture-card h2 {
+    font-size: 1.16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lecture-card {
+    transition: none;
+  }
+}
