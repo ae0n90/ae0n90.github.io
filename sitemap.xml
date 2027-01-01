@@ -13,6 +13,15 @@
     <loc>https://900112.xyz/publications/</loc>
   </url>
   <url>
+    <loc>https://900112.xyz/reports/</loc>
+  </url>
+  <url>
+    <loc>https://900112.xyz/reports/grain-cost-returns/</loc>
+  </url>
+  <url>
+    <loc>https://900112.xyz/reports/cotton-cost-returns/</loc>
+  </url>
+  <url>
     <loc>https://900112.xyz/teaching/</loc>
   </url>
   <url>
@@ -31,7 +40,7 @@
     <loc>https://900112.xyz/agpolicy/lecture-06.html</loc>
   </url>
   <url>
-    <loc>https://900112.xyz/metrics/</loc>
+    <loc>https://900112.xyz/methods/</loc>
   </url>
   <url>
     <loc>https://900112.xyz/metrics/en/</loc>
@@ -49,16 +58,10 @@
     <loc>https://900112.xyz/metrics/good-and-bad-controls/en/</loc>
   </url>
   <url>
-    <loc>https://900112.xyz/resources/</loc>
-  </url>
-  <url>
     <loc>https://900112.xyz/cv/</loc>
   </url>
   <url>
     <loc>https://900112.xyz/notes/</loc>
-  </url>
-  <url>
-    <loc>https://900112.xyz/learning/</loc>
   </url>
   <url>
     <loc>https://900112.xyz/learning/structural-estimation/</loc>
@@ -98,11 +101,5 @@
   </url>
   <url>
     <loc>https://900112.xyz/learning/structural-estimation/advanced/selection-mte/</loc>
-  </url>
-  <url>
-    <loc>https://900112.xyz/learning/grain-cost-returns/</loc>
-  </url>
-  <url>
-    <loc>https://900112.xyz/learning/cotton-cost-returns/</loc>
   </url>
 </urlset>
