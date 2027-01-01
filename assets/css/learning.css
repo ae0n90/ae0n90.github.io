@@ -1,16 +1,17 @@
 :root {
-  --learn-ink: #202923;
-  --learn-muted: #617067;
-  --learn-line: #dbe3dc;
-  --learn-paper: #ffffff;
-  --learn-green: #2f6f5e;
-  --learn-green-dark: #204f43;
-  --learn-green-soft: #eaf3ee;
-  --learn-amber: #b85f32;
-  --learn-amber-soft: #fbefe7;
+  /* Course palette, tuned to the site's warm paper so the course reads as the same publication. */
+  --learn-ink: #1f2320;
+  --learn-muted: #555b55;
+  --learn-line: #e4e0d8;
+  --learn-paper: #fffefb;
+  --learn-green: #2f6a57;
+  --learn-green-dark: #1d4a3c;
+  --learn-green-soft: #edf2ec;
+  --learn-amber: #a85a32;
+  --learn-amber-soft: #f8eee6;
   --learn-blue: #326b91;
-  --learn-blue-soft: #eaf2f7;
-  --learn-code: #17221d;
+  --learn-blue-soft: #eaf1f5;
+  --learn-code: #1b211d;
 }
 
 .learning-page,
@@ -1175,5 +1176,128 @@
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
+  }
+}
+
+/* Editorial alignment with the rest of 900112.xyz: same header grid, serif display
+   type, and flat paper instead of gradient panels. Interactive widgets keep the sans UI face. */
+
+body:has(.course-shell) .site-header,
+body:has(.course-shell) .site-footer {
+  max-width: 1240px;
+}
+
+.course-shell {
+  width: min(1240px, calc(100% - var(--gutter, 20px) - var(--gutter, 20px)));
+  padding-top: 32px;
+}
+
+.course-sidebar {
+  padding: 4px 24px 4px 0;
+  border: 0;
+  border-right: 1px solid var(--learn-line);
+  background: transparent;
+}
+
+.course-sidebar .course-label,
+.course-hero .module-kicker,
+.section-kicker {
+  color: var(--learn-green);
+  font-weight: 650;
+}
+
+.course-sidebar h2 {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.progress-track {
+  height: 3px;
+  background: var(--learn-line);
+}
+
+.course-nav a {
+  border-radius: 4px;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.breadcrumbs {
+  font-size: 0.78rem;
+  letter-spacing: 0.02em;
+}
+
+.breadcrumbs span {
+  color: #cfc9be;
+}
+
+.course-hero {
+  margin-bottom: 48px;
+  padding: 0 0 40px;
+  border: 0;
+  border-bottom: 1px solid var(--learn-line);
+  background: none;
+}
+
+.learning-hero h1,
+.course-hero h1 {
+  max-width: 20em;
+  font-family: var(--serif);
+  font-size: clamp(2.05rem, 4.4vw, 3.15rem);
+  font-weight: 560;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+}
+
+.learning-hero p,
+.course-hero p {
+  max-width: 42rem;
+  font-family: var(--serif);
+  font-size: 1.0625rem;
+  line-height: 1.8;
+}
+
+.learning-outcomes div {
+  background: var(--learn-paper);
+}
+
+.content-section > h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.5rem, 2.6vw, 1.95rem);
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.content-section > h3,
+.content-card h3,
+.lab h3,
+.module-card h3 {
+  font-family: var(--serif);
+  font-weight: 600;
+}
+
+.learning-card,
+.module-card,
+.concept-card,
+.paper-card,
+.resource-card {
+  transition: border-color 0.2s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.module-card:hover,
+.learning-card:hover {
+  border-color: #cfc9be;
+  box-shadow: 0 10px 28px rgba(31, 35, 32, 0.06);
+  transform: translateY(-1px);
+}
+
+.course-main .katex {
+  font-size: 1.06em;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .module-card:hover,
+  .learning-card:hover {
+    transform: none;
   }
 }

@@ -23,7 +23,7 @@
 .agpolicy-page .site-header,
 .agpolicy-page .site-footer,
 .agpolicy-page .agpolicy-main {
-  width: min(920px, calc(100% - 40px));
+  width: min(var(--max), calc(100% - var(--gutter) - var(--gutter)));
   max-width: none;
 }
 
@@ -32,7 +32,7 @@
 }
 
 .agpolicy-crumb {
-  width: min(920px, calc(100% - 40px));
+  width: min(var(--max), calc(100% - var(--gutter) - var(--gutter)));
   margin: 0.9rem auto 0;
   color: var(--ap-faint);
   font-family: var(--sans);
@@ -88,6 +88,7 @@
 .lecture-list {
   display: grid;
   gap: 0.9rem;
+  max-width: 880px;
 }
 
 .lecture-card {
@@ -167,6 +168,7 @@
 }
 
 .agpolicy-note {
+  max-width: 880px;
   margin: 1.6rem 0 0;
   padding-top: 1.15rem;
   border-top: 1px solid var(--ap-line);
@@ -177,13 +179,6 @@
 }
 
 @media (max-width: 720px) {
-  .agpolicy-page .site-header,
-  .agpolicy-page .site-footer,
-  .agpolicy-page .agpolicy-main,
-  .agpolicy-crumb {
-    width: min(920px, calc(100% - 28px));
-  }
-
   .agpolicy-main {
     padding: 1.6rem 0 3.2rem;
   }
