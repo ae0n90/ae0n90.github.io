@@ -45,7 +45,8 @@ Then open <http://localhost:8000>.
 - `learning/structural-estimation/`: seven-module structural estimation course
 - `cv/index.html`: CV and external profile links
 - Old URLs `/learning/`, `/learning/grain-cost-returns/`, `/learning/cotton-cost-returns/`, `/metrics/`, and `/resources/` redirect to the new Reports and Methods pages
-- `assets/css/site.css`: site design
+- `assets/css/site.css`: site design. One warm-paper palette and type scale shared by every page family; the Reports and Methods indexes use the same `.page` frame, `.pub-section` rows, and `.entry-list` entries
+- `assets/js/ui.js`: optional page behaviours (essay reading progress, back-to-top, section reveal, current section in `.page-toc`); respects `prefers-reduced-motion`
 - Homepage "Recent" list: built by `assets/js/site.js` from items on the Research and Publications pages that carry a `data-date="YYYY-MM-DD"` attribute; items drop off automatically after three months
 - `assets/fonts/`: self-hosted Source Serif 4 (SIL OFL 1.1), so no external font host is needed in mainland China
 
