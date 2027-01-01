@@ -12,7 +12,7 @@ academic-homepage/
 
 ## Content Sources
 
-- CAU faculty profile: <https://cem.cau.edu.cn/art/2023/9/28/art_34877_301.html>
+- CAU faculty profile: <https://faculty.cau.edu.cn/zxs101/>
 - Local Zotero library search results for `Xiaoshi Zhou` and `周晓时`
 
 The publication page does not display Zotero item keys. It uses the local Zotero
