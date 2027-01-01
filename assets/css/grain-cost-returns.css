@@ -3,7 +3,7 @@
 
 .grain-report {
   overflow-x: clip;
-  --g-prose: 660px;
+  --g-prose: 680px;
   --g-wide: 1100px;
   --g-ink: #1d2822;
   --g-body: #2c3832;
@@ -404,7 +404,9 @@
 .grain-report .content .callout,
 .grain-report .content .formula,
 .grain-report .content .timeline,
-.grain-report .lead {
+.grain-report .lead,
+.grain-report .summary-grid,
+.grain-report .finding {
   max-width: var(--g-prose);
 }
 
@@ -457,7 +459,7 @@
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.55rem;
-  max-width: var(--g-wide);
+  max-width: var(--g-prose);
   margin: 0.4rem 0 1.8rem;
 }
 
@@ -485,13 +487,15 @@
   font-variant-numeric: tabular-nums;
 }
 
+.grain-report .content .finding h4,
 .grain-report .finding h4 {
-  max-width: var(--g-prose);
+  max-width: none;
   font-size: 1.08rem;
 }
 
+.grain-report .content .finding p,
 .grain-report .finding p {
-  max-width: var(--g-prose);
+  max-width: none;
   margin: 0.35rem 0 0;
   color: var(--g-muted);
   font-size: 0.98rem;
@@ -967,7 +971,13 @@
   }
 
   .grain-report .finding {
-    grid-template-columns: 1.8rem minmax(0, 1fr);
+    grid-template-columns: 1fr;
+    gap: 0.12rem;
+  }
+
+  .grain-report .finding-num {
+    grid-row: auto;
+    padding-top: 0;
   }
 }
 
