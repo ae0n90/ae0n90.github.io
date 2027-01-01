@@ -102,7 +102,7 @@
 
 /* The AI Learning pages carry their own light-only palette in learning.css, so dark mode skips them. */
 @media (prefers-color-scheme: dark) {
-  :root:not(:has(.course-main, .learning-page)) {
+  :root:not(:has(.course-main, .learning-page, .grain-report)) {
     color-scheme: dark;
     --bg: #111714;
     --paper: #18201c;
