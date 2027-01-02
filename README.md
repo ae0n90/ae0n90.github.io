@@ -37,6 +37,7 @@ Then open <http://localhost:8000>.
 - `reports/grain-cost-returns/`: interactive report on grain production costs and returns (generated file, no data downloads)
 - `reports/cotton-cost-returns/`: interactive report on cotton production costs and returns (generated file, no data downloads); shares `assets/css/grain-cost-returns.css`
 - `reports/feed-grain/`: interactive report on feed grain demand and the soybean gap (generated file, no data downloads); charts in `assets/js/feed-grain.js`, ECharts 5.5.1 in `assets/vendor/echarts/`
+- `reports/sheep-industry/`: interactive report on the sheep and mutton industry (generated file, no data downloads); charts in `assets/js/sheep-industry.js`, shares the vendored ECharts
 - `teaching/index.html`: courses, course materials, student learning tools, and advising
 - `agpolicy/`: 《农业政策概论》 HTML lecture decks
 - `methods/index.html`: 方法与笔记, including econometrics notes and the structural estimation tutorial

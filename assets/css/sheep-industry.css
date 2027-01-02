@@ -1,0 +1,10 @@
+/* Additions for reports/sheep-industry/. Base layout: grain-cost-returns.css. */
+.sheep-report .chart.heatmap { height: 340px; }
+.sheep-report .chart.map-tall { height: 640px; }
+.sheep-report .fig-top h4 { margin: 0; }
+.sheep-report .scen-cell-neg { color: var(--g-neg); background: rgba(154, 67, 56, 0.07); }
+.sheep-report .scen-cell-pos { color: var(--g-accent-dark); background: rgba(47, 106, 87, 0.08); }
+.sheep-report table.fixed-wrap td:first-child { min-width: 7em; }
+@media print {
+  .sheep-report .chart.map-tall { height: 520px !important; }
+}
