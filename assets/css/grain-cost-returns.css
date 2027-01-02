@@ -156,6 +156,7 @@
 }
 
 .grain-report .sidebar nav a.lvl2 {
+  padding-block: 0.2rem;
   padding-left: 1.25rem;
   color: var(--g-faint);
   font-size: 0.73rem;
@@ -1044,12 +1045,19 @@
     text-decoration: none;
   }
 
+  .grain-report .mobile-nav a.lvl2 {
+    padding: 0.26rem 0 0.26rem 1.4rem;
+    color: var(--g-faint);
+    font-size: 0.8rem;
+  }
+
   .grain-report .mobile-nav a.active {
     color: var(--g-ink);
     font-weight: 650;
   }
 
-  .grain-report section {
+  .grain-report section,
+  .grain-report h3 {
     scroll-margin-top: 3.4rem;
   }
 }
